@@ -1,0 +1,32 @@
+{
+  "app": "fresh-media-stats",
+  "version": 1,
+  "dataAsOf": "2026-12-09",
+  "followers": { "tt": 12850, "ig": 8620 },
+  "posts": {
+    "tt": [
+      { "caption": "3 hooks that stop the scroll", "date": "2026-12-08", "views": 48200, "likes": 3100, "comments": 210, "shares": 260, "saves": 540, "url": "https://www.tiktok.com/@example/video/1" },
+      { "caption": "How we plan a month of content", "date": "2026-12-05", "views": 12900, "likes": 880, "comments": 64, "shares": 70, "saves": 150, "url": "https://www.tiktok.com/@example/video/2" },
+      { "caption": "This one has a broken date", "date": "not a date", "views": 500, "likes": 10, "comments": 1 }
+    ],
+    "ig": [
+      { "caption": "Behind the scenes of a shoot", "date": "2026-12-07", "views": 9800, "likes": 720, "comments": 45, "type": "Reel", "url": "https://www.instagram.com/p/example1/" },
+      { "caption": "This one has no view count", "date": "2026-12-03", "likes": 50, "comments": 2 }
+    ]
+  },
+  "hashtags": [
+    {
+      "tag": "marketingtips",
+      "posts": [
+        { "platform": "tt", "creator": "@creatorone", "views": 210000, "date": "2026-12-06", "url": "https://www.tiktok.com/@creatorone/video/3" },
+        { "platform": "ig", "creator": "@creatortwo", "views": 54000, "date": "2026-12-02", "url": "https://www.instagram.com/p/example2/" }
+      ]
+    },
+    {
+      "tag": "newtag",
+      "posts": [
+        { "platform": "tt", "creator": "@creatorthree", "views": 15000, "date": "2026-12-04", "url": "https://www.tiktok.com/@creatorthree/video/4" }
+      ]
+    }
+  ]
+}

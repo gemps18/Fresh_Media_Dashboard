@@ -1,0 +1,27 @@
+import { useTranslation } from "react-i18next";
+import PageHeader from "@/components/ui/PageHeader";
+import AccountList from "./AccountList";
+import EditAccount from "./EditAccount";
+import AddAccount from "./AddAccount";
+import Backup from "./Backup";
+import ImportStats from "./ImportStats";
+
+export default function Settings() {
+  const { t } = useTranslation();
+  return (
+    <>
+      <PageHeader title={t("nav.settings")} />
+      <div className="space-y-6">
+        <AccountList />
+        <div className="grid gap-6 xl:grid-cols-2">
+          <EditAccount />
+          <AddAccount />
+        </div>
+        <div id="import-stats" className="scroll-mt-20">
+          <ImportStats />
+        </div>
+        <Backup />
+      </div>
+    </>
+  );
+}

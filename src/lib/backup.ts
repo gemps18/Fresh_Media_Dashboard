@@ -1,0 +1,301 @@
+import { useAccountStore } from "@/store/useAccountStore";
+import { usePlannerStore } from "@/store/usePlannerStore";
+import { useUiStore } from "@/store/useUiStore";
+import { todayISO } from "@/lib/dates";
+import { PRIORITIES, STAGES, normalizeTag } from "@/lib/planner";
+import { PLATFORMS } from "@/lib/stats";
+import type {
+  Account, HashtagPost, Idea, Platform, Post,
+  ResearchItem, ResearchKind, Shot, TrackedHashtag,
+} from "@/types";
+
+const APP_ID = "fresh-media-dashboard";
+const VERSION = 1;
+const RESEARCH_KINDS: readonly ResearchKind[] = [
+  "inspiration", "competitor", "question", "keyword", "hook",
+];
+
+export interface BackupData {
+  app: string;
+  version: number;
+  exportedAt: string;
+  accounts: Account[];
+  activeAccountId: string;
+  ideas: Idea[];
+  notes: Record<string, string>;
+}
+
+export type ParseResult =
+  | { kind: "ok"; data: BackupData }
+  | { kind: "error"; error: "notJson" | "notBackup" | "newer" | "empty" };
+
+/* ---------- Small checks ---------- */
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const str = (v: unknown) => (typeof v === "string" ? v : "");
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const optNum = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const day = (v: unknown) => (isDay(v) ? v : undefined);
+const isPlatform = (v: unknown): v is Platform => v === "tt" || v === "ig" || v === "yt";
+
+function oneOf<T extends string>(list: readonly T[], v: unknown, fallback: T): T {
+  return list.find((x) => x === v) ?? fallback;
+}
+
+/* Only http and https links survive */
+function httpUrl(v: unknown): string | undefined {
+  if (typeof v !== "string") return undefined;
+  try {
+    const url = new URL(v);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/* ---------- Cleaners ---------- */
+
+function cleanPost(v: unknown, platform: Platform, index: number): Post | null {
+  if (!isRecord(v)) return null;
+  const date = v.date;
+  if (!isDay(date)) return null;
+  return {
+    id: str(v.id) || `${platform}-import-${index}`,
+    caption: str(v.caption),
+    date,
+    views: num(v.views),
+    likes: num(v.likes),
+    comments: num(v.comments),
+    shares: optNum(v.shares),
+    saves: optNum(v.saves),
+    type: typeof v.type === "string" ? v.type : undefined,
+    cover: httpUrl(v.cover),
+    url: httpUrl(v.url) ?? "#",
+  };
+}
+
+function cleanHashtagPost(v: unknown): HashtagPost | null {
+  if (!isRecord(v)) return null;
+  const platform = v.platform;
+  const date = v.date;
+  if (!isPlatform(platform) || !isDay(date)) return null;
+  return {
+    platform,
+    creator: str(v.creator),
+    views: num(v.views),
+    date,
+    url: httpUrl(v.url) ?? "#",
+  };
+}
+
+function cleanHashtag(v: unknown): TrackedHashtag | null {
+  if (!isRecord(v)) return null;
+  const tag = str(v.tag).trim().replace(/^#+/, "").replace(/\s+/g, "").toLowerCase();
+  if (!tag) return null;
+  const platforms = [...new Set(arr(v.platforms).filter(isPlatform))];
+  return {
+    tag,
+    platforms: platforms.length > 0 ? platforms : ["tt", "ig"],
+    paused: v.paused === true,
+    posts: arr(v.posts)
+      .map(cleanHashtagPost)
+      .filter((p): p is HashtagPost => p !== null),
+  };
+}
+
+function cleanAccount(v: unknown): Account | null {
+  if (!isRecord(v)) return null;
+  const id = str(v.id).trim();
+  const name = str(v.name).trim();
+  if (!id || !name) return null;
+
+  const handlesIn = isRecord(v.handles) ? v.handles : {};
+  const followersIn = isRecord(v.followers) ? v.followers : {};
+  const postsIn = isRecord(v.posts) ? v.posts : {};
+
+  const handles: Account["handles"] = {};
+  const followers: Account["followers"] = {};
+  const posts: Account["posts"] = { tt: [], ig: [], yt: [] };
+
+  for (const p of PLATFORMS) {
+    const handle = str(handlesIn[p]).replace(/\s+/g, "").replace(/^@+/, "");
+    if (handle) handles[p] = handle;
+    const count = optNum(followersIn[p]);
+    if (count !== undefined) followers[p] = count;
+    posts[p] = arr(postsIn[p])
+      .map((item, i) => cleanPost(item, p, i))
+      .filter((post): post is Post => post !== null);
+  }
+
+  const seen = new Set<string>();
+  const hashtags: TrackedHashtag[] = [];
+  for (const item of arr(v.hashtags)) {
+    const h = cleanHashtag(item);
+    if (h && !seen.has(h.tag)) {
+      seen.add(h.tag);
+      hashtags.push(h);
+    }
+  }
+
+  const notion = httpUrl(v.notionUrl);
+  const goal = Math.round(num(v.postsPerWeekGoal)) || 5;
+
+  return {
+    id,
+    name,
+    niche: str(v.niche),
+    handles,
+    postsPerWeekGoal: Math.min(50, Math.max(1, goal)),
+    dataAsOf: day(v.dataAsOf) ?? todayISO(),
+    followers,
+    posts,
+    hashtags,
+    notionUrl: notion?.startsWith("https://") ? notion : undefined,
+  };
+}
+
+function cleanIdea(v: unknown, accountIds: Set<string>): Idea | null {
+  if (!isRecord(v)) return null;
+  const id = str(v.id).trim();
+  const accountId = str(v.accountId);
+  if (!id || !accountIds.has(accountId)) return null;
+
+  const script: Record<string, unknown> = isRecord(v.script) ? v.script : {};
+
+  const research: ResearchItem[] = [];
+  for (const item of arr(v.research)) {
+    if (!isRecord(item)) continue;
+    const text = str(item.text).trim();
+    if (!text) continue;
+    research.push({
+      id: str(item.id) || crypto.randomUUID(),
+      kind: oneOf(RESEARCH_KINDS, item.kind, "inspiration"),
+      text,
+      url: httpUrl(item.url),
+    });
+  }
+
+  const shots: Shot[] = [];
+  for (const item of arr(v.shots)) {
+    if (!isRecord(item)) continue;
+    const text = str(item.text).trim();
+    if (!text) continue;
+    shots.push({ id: str(item.id) || crypto.randomUUID(), text, done: item.done === true });
+  }
+
+  const tags = [
+    ...new Set(
+      arr(v.tags)
+        .filter((x): x is string => typeof x === "string")
+        .map(normalizeTag)
+        .filter(Boolean),
+    ),
+  ];
+
+  return {
+    id,
+    accountId,
+    title: str(v.title),
+    hook: str(v.hook),
+    platforms: [...new Set(arr(v.platforms).filter(isPlatform))],
+    priority: oneOf(PRIORITIES, v.priority, "medium"),
+    stage: oneOf(STAGES, v.stage, "idea"),
+    tags,
+    dueDate: day(v.dueDate),
+    filmDate: day(v.filmDate),
+    postDate: day(v.postDate),
+    research,
+    script: { hook: str(script.hook), main: str(script.main), cta: str(script.cta) },
+    caption: str(v.caption),
+    shots,
+    createdAt: str(v.createdAt) || new Date().toISOString(),
+  };
+}
+
+/* ---------- Export ---------- */
+
+export function buildBackup(): BackupData {
+  const { accounts, activeAccountId } = useAccountStore.getState();
+  const { ideas, notes } = usePlannerStore.getState();
+  return {
+    app: APP_ID,
+    version: VERSION,
+    exportedAt: new Date().toISOString(),
+    accounts,
+    activeAccountId,
+    ideas,
+    notes,
+  };
+}
+
+export function downloadBackup() {
+  const blob = new Blob([JSON.stringify(buildBackup(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `fresh-media-backup-${todayISO()}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- Import ---------- */
+
+export function parseBackup(text: string): ParseResult {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { kind: "error", error: "notJson" };
+  }
+  if (!isRecord(raw) || raw.app !== APP_ID) return { kind: "error", error: "notBackup" };
+  if (typeof raw.version === "number" && raw.version > VERSION) {
+    return { kind: "error", error: "newer" };
+  }
+
+  const accounts: Account[] = [];
+  const ids = new Set<string>();
+  for (const item of arr(raw.accounts)) {
+    const account = cleanAccount(item);
+    if (account && !ids.has(account.id)) {
+      ids.add(account.id);
+      accounts.push(account);
+    }
+  }
+  if (accounts.length === 0) return { kind: "error", error: "empty" };
+
+  const ideas = arr(raw.ideas)
+    .map((i) => cleanIdea(i, ids))
+    .filter((i): i is Idea => i !== null);
+
+  const notes: Record<string, string> = {};
+  if (isRecord(raw.notes)) {
+    for (const [key, value] of Object.entries(raw.notes)) {
+      if (ids.has(key) && typeof value === "string") notes[key] = value;
+    }
+  }
+
+  const active = str(raw.activeAccountId);
+  return {
+    kind: "ok",
+    data: {
+      app: APP_ID,
+      version: VERSION,
+      exportedAt: str(raw.exportedAt),
+      accounts,
+      activeAccountId: ids.has(active) ? active : accounts[0].id,
+      ideas,
+      notes,
+    },
+  };
+}
+
+export function applyBackup(data: BackupData) {
+  useAccountStore.setState({ accounts: data.accounts, activeAccountId: data.activeAccountId });
+  usePlannerStore.setState({ ideas: data.ideas, notes: data.notes });
+  useUiStore.setState({ selectedIdeaId: null });
+}

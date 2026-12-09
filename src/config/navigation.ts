@@ -1,0 +1,63 @@
+import {
+  LayoutDashboard, Layers, ListVideo,
+  Lightbulb, Search, PenLine, Video, CalendarDays,
+  TrendingUp, Settings,
+  type LucideIcon,
+} from "lucide-react";
+import type { SectionId } from "@/types";
+
+export interface NavItem {
+  id: SectionId;
+  labelKey: string;
+  icon: LucideIcon;
+}
+
+export interface NavGroup {
+  id: string;
+  labelKey: string;
+  items: NavItem[];
+}
+
+export const navGroups: NavGroup[] = [
+  {
+    id: "analytics",
+    labelKey: "nav.groups.analytics",
+    items: [
+      { id: "overview", labelKey: "nav.overview", icon: LayoutDashboard },
+      { id: "platforms", labelKey: "nav.platforms", icon: Layers },
+      { id: "posts", labelKey: "nav.posts", icon: ListVideo },
+    ],
+  },
+  {
+    id: "planner",
+    labelKey: "nav.groups.planner",
+    items: [
+      { id: "ideas", labelKey: "nav.ideas", icon: Lightbulb },
+      { id: "research", labelKey: "nav.research", icon: Search },
+      { id: "develop", labelKey: "nav.develop", icon: PenLine },
+      { id: "film", labelKey: "nav.film", icon: Video },
+      { id: "calendar", labelKey: "nav.calendar", icon: CalendarDays },
+    ],
+  },
+  {
+    id: "trends",
+    labelKey: "nav.groups.trends",
+    items: [{ id: "trends", labelKey: "nav.trends", icon: TrendingUp }],
+  },
+];
+
+/* Pinned at the bottom of the sidebar */
+export const settingsItem: NavItem = {
+  id: "settings",
+  labelKey: "nav.settings",
+  icon: Settings,
+};
+
+/* The four shortcuts in the phone's bottom bar; a fifth "More" button opens the full menu.
+   Change the ids here to pick different shortcuts. */
+export const mobileTabs: NavItem[] = [
+  { id: "overview", labelKey: "nav.overview", icon: LayoutDashboard },
+  { id: "posts", labelKey: "nav.posts", icon: ListVideo },
+  { id: "trends", labelKey: "nav.groups.trends", icon: TrendingUp },
+  { id: "ideas", labelKey: "nav.ideas", icon: Lightbulb },
+];

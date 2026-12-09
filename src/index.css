@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Dark mode is switched by adding the "dark" class to <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (from your template) */
+:root {
+  --canvas: #eeeeee;
+  --surface: #f6f6f9;
+  --ink: #363949;
+  --muted: #7a7f8c;
+
+  --primary: #1976d2;
+  --primary-soft: #cfe8ff;
+  --success: #388e3c;
+  --success-soft: #bbf7d0;
+  --warning: #fbc02d;
+  --warning-soft: #fff2c6;
+  --danger: #d32f2f;
+  --danger-soft: #fecdd3;
+}
+
+/* Dark theme overrides */
+.dark {
+    color-scheme: dark;
+  --canvas: #25252c;
+  --surface: #181a1e;
+  --ink: #fbfbfb;
+  --muted: #9aa0ad;
+}
+
+/* Maps the variables above to Tailwind classes: bg-canvas, text-ink, bg-primary... */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-tiktok: #111111;
+  --color-instagram: #e1306c;
+  --color-youtube: #ff0000;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
