@@ -10,11 +10,20 @@ import { PLATFORM_META } from "@/lib/platforms";
 import { activePlatforms } from "@/lib/stats";
 import { PRIORITIES, STAGES, normalizeTag } from "@/lib/planner";
 import type { Idea, Platform, SectionId, Stage } from "@/types";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 const field =
   "w-full rounded-xl bg-canvas px-4 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40";
 
-function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
+function Field({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string;
+  htmlFor?: string;
+  children: ReactNode;
+}) {
   return (
     <div>
       <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-medium text-muted">
@@ -154,7 +163,10 @@ function PanelBody({ idea, onClose }: { idea: Idea; onClose: () => void }) {
         {idea.tags.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-2">
             {idea.tags.map((tag) => (
-              <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-canvas py-1 pl-3 pr-1.5 text-xs">
+              <span
+                key={tag}
+                className="inline-flex items-center gap-1 rounded-full bg-canvas py-1 pr-1.5 pl-3 text-xs"
+              >
                 #{tag}
                 <button
                   type="button"
@@ -202,39 +214,25 @@ function PanelBody({ idea, onClose }: { idea: Idea; onClose: () => void }) {
       </div>
 
       <div className="border-t border-canvas pt-5">
-        {confirming ? (
-          <div className="space-y-3">
-            <p className="text-sm">{t("planner.confirmDelete")}</p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  removeIdea(idea.id);
-                  onClose();
-                }}
-                className="rounded-full bg-danger px-4 py-1.5 text-sm font-medium text-white"
-              >
-                {t("planner.confirmYes")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirming(false)}
-                className="rounded-full bg-canvas px-4 py-1.5 text-sm font-medium"
-              >
-                {t("planner.cancel")}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            className="flex items-center gap-2 text-sm font-medium text-danger hover:underline"
-          >
-            <Trash2 className="h-4 w-4" />
-            {t("planner.delete")}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className="flex items-center gap-2 text-sm font-medium text-danger hover:underline"
+        >
+          <Trash2 className="h-4 w-4" />
+          {t("planner.delete")}
+        </button>
+        <ConfirmDialog
+          open={confirming}
+          title={t("planner.delete")}
+          message={t("planner.confirmDelete")}
+          confirmLabel={t("planner.confirmYes")}
+          onConfirm={() => {
+            removeIdea(idea.id);
+            onClose();
+          }}
+          onCancel={() => setConfirming(false)}
+        />
       </div>
     </div>
   );

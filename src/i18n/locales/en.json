@@ -28,7 +28,7 @@
     "more": "More"
   },
   "placeholder": "This section is ready to be built. Active account:",
-    "overview": {
+  "overview": {
     "dataAsOf": "Data as of {{date}}",
     "followers": "{{platform}} followers",
     "totalViews": "Views, last 30 days",
@@ -47,7 +47,7 @@
     "notesPlaceholder": "What's working? What should we film this week?",
     "noData": "No post data for this account yet. Import stats to see charts here."
   },
-    "platforms": {
+  "platforms": {
     "followers": "Followers",
     "subscribers": "Subscribers",
     "postsAnalysed": "Posts analysed",
@@ -76,7 +76,7 @@
       "weakFormat": "{{type}} posts average only {{views}} views, your weakest format."
     }
   },
-    "metrics": {
+  "metrics": {
     "date": "Date",
     "views": "Views",
     "likes": "Likes",
@@ -89,7 +89,8 @@
     "errorTitle": "This page ran into a problem",
     "errorBody": "Your saved work wasn't changed. Try again, or go back to Overview.",
     "retry": "Try again",
-    "backToOverview": "Back to Overview"
+    "backToOverview": "Back to Overview",
+    "cancel": "Cancel"
   },
   "posts": {
     "searchPlaceholder": "Search posts...",
@@ -110,7 +111,7 @@
     "verdictBelow": "Below average: this post got {{pct}} fewer views than the typical {{platform}} post.",
     "verdictInline": "In line with your average {{platform}} post."
   },
-    "trends": {
+  "trends": {
     "manage": "Manage hashtags",
     "searchPlaceholder": "Search hashtags or creators...",
     "all": "All",
@@ -142,7 +143,7 @@
     "duplicate": "You're already tracking that hashtag.",
     "refreshNote": "Editing this list only changes what's tracked. New results arrive at your next refresh."
   },
-    "planner": {
+  "planner": {
     "untitled": "Untitled idea",
     "quickTitle": "What's the idea?",
     "quickHook": "Opening hook (optional)",
@@ -209,7 +210,7 @@
     "currentHook": "Current hook",
     "delete": "Delete"
   },
-    "develop": {
+  "develop": {
     "summary": "Progress",
     "stageNow": "Stage",
     "startScripting": "Start scripting",
@@ -277,7 +278,7 @@
     "trackerEmpty": "Nothing here.",
     "trackerNote": "Ideas still in Idea, Scripting or Review aren't shown. Change their stage in Ideas."
   },
-    "calendar": {
+  "calendar": {
     "views": "Calendar views",
     "month": "Month",
     "board": "Board",
@@ -303,7 +304,7 @@
     "openNotion": "Open in Notion",
     "notionHint": "Add your Notion link in Settings to show an Open in Notion button here."
   },
-    "settings": {
+  "settings": {
     "accounts": "Accounts",
     "accountsHint": "Your own brand and your clients. Every page shows the active account.",
     "active": "Active",
@@ -313,6 +314,8 @@
     "lastAccount": "You need at least one account.",
     "removeConfirm": "Remove {{name}}? Its ideas, research, scripts and notes are deleted too.",
     "removeYes": "Yes, remove",
+    "removeTitle": "Remove {{name}}?",
+    "removeBody": "Its ideas, research, scripts and notes are deleted too. This can't be undone.",
     "cancel": "Cancel",
     "editTitle": "Edit {{name}}",
     "addTitle": "Add an account",
@@ -356,51 +359,55 @@
       }
     }
   },
-      "import": {
-      "title": "Import stats",
-      "hint": "Load real numbers into an account from a stats file. Followers, posts and hashtag results are replaced; your ideas, notes and tracked hashtags are never touched.",
-      "target": "Import into",
-      "choose": "Choose stats file",
-      "template": "Download template",
-      "promptTitle": "Prompt for Claude",
-      "promptHint": "Once you've collected your data in Claude (Apify, Claude in Chrome or exports), paste this prompt to get a file in the right layout. The prompt is in English.",
-      "promptLabel": "Prompt for Claude",
-      "copy": "Copy prompt",
-      "copied": "Copied.",
-      "copyFail": "Couldn't copy automatically. Select the text above and copy it.",
-      "previewTitle": "Ready to import into {{name}}",
-      "asOf": "Data as of {{date}}",
-      "raised": "moved forward to match the newest post",
-      "colPlatform": "Platform",
-      "colFollowers": "Followers",
-      "colPosts": "New posts",
-      "colReplaces": "Replaces",
-      "colPeriod": "Period",
-      "keptNote": "Anything that isn't in the file stays as it is.",
-      "noHandle": "{{platform}} has no handle on this account, so its data won't show until you add one above.",
-      "hashtagsLine": "Hashtags: {{updated}} updated, {{added}} new, {{kept}} unchanged.",
-      "hashtagSkipped": "{{n}} hashtag posts were left out because their platform isn't tracked for that hashtag.",
-      "issuesTitle": "Skipped while reading the file",
-      "confirm": "Import into {{name}}",
-      "cancel": "Cancel",
-      "done": "Stats imported into {{name}}. Data as of {{date}}.",
-      "issues": {
-        "badPost": "Entries that aren't posts: {{n}}",
-        "badDate": "Missing or invalid date: {{n}}",
-        "futureDate": "Date in the future: {{n}}",
-        "noViews": "No view count: {{n}}",
-        "duplicate": "Duplicates: {{n}}",
-        "badHashtagPost": "Hashtag posts missing platform, creator, date or views: {{n}}",
-        "truncated": "Lists cut to the newest items: {{n}}"
-      },
-      "errors": {
-        "tooBig": "That file is too large to be a stats file.",
-        "readFail": "The file couldn't be read.",
-        "notJson": "That file isn't valid JSON.",
-        "notStats": "That isn't a Fresh Media stats file. Download the template to see the layout.",
-        "isBackup": "That's a full backup. Use Import backup under Backup and restore instead.",
-        "newer": "That file comes from a newer version of the dashboard.",
-        "empty": "Nothing in that file could be imported."
-      }
+  "import": {
+    "title": "Import stats",
+    "hint": "Load real numbers into an account from a stats file. Followers, posts and hashtag results are replaced; your ideas, notes and tracked hashtags are never touched.",
+    "target": "Import into",
+    "choose": "Choose stats file",
+    "template": "Download template",
+    "promptTitle": "Prompt for Claude",
+    "promptHint": "Once you've collected your data in Claude (Apify, Claude in Chrome or exports), paste this prompt to get a file in the right layout. The prompt is in English.",
+    "promptLabel": "Prompt for Claude",
+    "copy": "Copy prompt",
+    "copied": "Copied.",
+    "copyFail": "Couldn't copy automatically. Select the text above and copy it.",
+    "previewTitle": "Ready to import into {{name}}",
+    "asOf": "Data as of {{date}}",
+    "raised": "moved forward to match the newest post",
+    "colPlatform": "Platform",
+    "colFollowers": "Followers",
+    "colPosts": "New posts",
+    "colReplaces": "Replaces",
+    "colPeriod": "Period",
+    "keptNote": "Anything that isn't in the file stays as it is.",
+    "noHandle": "{{platform}} has no handle on this account, so its data won't show until you add one above.",
+    "hashtagsLine": "Hashtags: {{updated}} updated, {{added}} new, {{kept}} unchanged.",
+    "hashtagSkipped": "{{n}} hashtag posts were left out because their platform isn't tracked for that hashtag.",
+    "issuesTitle": "Skipped while reading the file",
+    "confirm": "Import into {{name}}",
+    "cancel": "Cancel",
+    "done": "Stats imported into {{name}}. Data as of {{date}}.",
+    "issues": {
+      "badPost": "Entries that aren't posts: {{n}}",
+      "badDate": "Missing or invalid date: {{n}}",
+      "futureDate": "Date in the future: {{n}}",
+      "noViews": "No view count: {{n}}",
+      "duplicate": "Duplicates: {{n}}",
+      "badHashtagPost": "Hashtag posts missing platform, creator, date or views: {{n}}",
+      "truncated": "Lists cut to the newest items: {{n}}"
+    },
+    "errors": {
+      "tooBig": "That file is too large to be a stats file.",
+      "readFail": "The file couldn't be read.",
+      "notJson": "That file isn't valid JSON.",
+      "notStats": "That isn't a Fresh Media stats file. Download the template to see the layout.",
+      "isBackup": "That's a full backup. Use Import backup under Backup and restore instead.",
+      "newer": "That file comes from a newer version of the dashboard.",
+      "empty": "Nothing in that file could be imported."
     }
+  },
+  "empty": {
+    "noHandles": "{{name}} has no social handles yet. Add at least one in Settings to start using the analytics pages.",
+    "addHandle": "Add handles"
+  }
 }

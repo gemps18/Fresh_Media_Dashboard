@@ -14,7 +14,9 @@ export default function Settings() {
       <div className="space-y-6">
         <AccountList />
         <div className="grid gap-6 xl:grid-cols-2">
-          <EditAccount />
+          <div id="edit-account" className="scroll-mt-20">
+            <EditAccount />
+          </div>
           <AddAccount />
         </div>
         <div id="import-stats" className="scroll-mt-20">

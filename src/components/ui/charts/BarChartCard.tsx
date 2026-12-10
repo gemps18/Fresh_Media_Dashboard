@@ -1,4 +1,13 @@
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import Card from "../Card";
 
 interface Props {
@@ -14,7 +23,15 @@ interface Props {
 }
 
 export default function BarChartCard({
-  title, subtitle, data, xKey, yKey, label, highlightIndex = -1, formatValue, className,
+  title,
+  subtitle,
+  data,
+  xKey,
+  yKey,
+  label,
+  highlightIndex = -1,
+  formatValue,
+  className,
 }: Props) {
   return (
     <Card className={className}>
@@ -24,7 +41,12 @@ export default function BarChartCard({
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 5, right: 5, bottom: 0, left: 0 }}>
             <CartesianGrid stroke="var(--canvas)" vertical={false} />
-            <XAxis dataKey={xKey} tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis
+              dataKey={xKey}
+              tick={{ fill: "var(--muted)", fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
             <YAxis
               width={44}
               tick={{ fill: "var(--muted)", fontSize: 12 }}
@@ -46,7 +68,10 @@ export default function BarChartCard({
             />
             <Bar dataKey={yKey} radius={[6, 6, 0, 0]}>
               {data.map((_, i) => (
-                <Cell key={i} fill={i === highlightIndex ? "var(--primary)" : "var(--primary-soft)"} />
+                <Cell
+                  key={i}
+                  fill={i === highlightIndex ? "var(--primary)" : "var(--primary-soft)"}
+                />
               ))}
             </Bar>
           </BarChart>

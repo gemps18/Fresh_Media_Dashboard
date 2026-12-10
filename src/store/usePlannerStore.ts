@@ -43,10 +43,8 @@ export const usePlannerStore = create<PlannerState>()(
         set((s) => ({
           ideas: s.ideas.map((i) => (i.id === id ? { ...i, ...patch } : i)),
         })),
-      removeIdea: (id) =>
-        set((s) => ({ ideas: s.ideas.filter((i) => i.id !== id) })),
-      setNote: (accountId, text) =>
-        set((s) => ({ notes: { ...s.notes, [accountId]: text } })),
+      removeIdea: (id) => set((s) => ({ ideas: s.ideas.filter((i) => i.id !== id) })),
+      setNote: (accountId, text) => set((s) => ({ notes: { ...s.notes, [accountId]: text } })),
       removeAccountData: (accountId) =>
         set((s) => {
           const notes = { ...s.notes };

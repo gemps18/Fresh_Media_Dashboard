@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Card from "@/components/ui/Card";
 import { useFormat } from "@/lib/format";
 import { applyBackup, downloadBackup, parseBackup, type BackupData } from "@/lib/backup";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -52,7 +53,11 @@ export default function Backup() {
       <p className="mb-5 max-w-2xl text-sm text-muted">{t("settings.backup.hint")}</p>
 
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={downloadBackup} className={`${button} bg-primary text-white`}>
+        <button
+          type="button"
+          onClick={downloadBackup}
+          className={`${button} bg-primary text-white`}
+        >
           <Download className="h-4 w-4" />
           {t("settings.backup.export")}
         </button>
@@ -86,39 +91,33 @@ export default function Backup() {
         </p>
       )}
 
-      {pending && (
-        <div className="mt-5 rounded-xl bg-canvas p-4">
-          <p className="font-medium">{t("settings.backup.pendingTitle")}</p>
-          <p className="mt-1 text-sm text-muted">
-            {t("settings.backup.summary", {
-              accounts: pending.accounts.length,
-              ideas: pending.ideas.length,
-              date: Number.isNaN(exportedAt) ? "–" : date(exportedAt),
-            })}
-          </p>
-          <p className="mt-2 text-sm">{t("settings.backup.pendingWarn")}</p>
-          <div className="mt-4 flex gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                applyBackup(pending);
-                setPending(null);
-                setDone(true);
-              }}
-              className="rounded-full bg-danger px-4 py-1.5 text-sm font-medium text-white"
-            >
-              {t("settings.backup.replace")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPending(null)}
-              className="rounded-full bg-surface px-4 py-1.5 text-sm font-medium"
-            >
-              {t("settings.cancel")}
-            </button>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={pending !== null}
+        title={t("settings.backup.pendingTitle")}
+        message={
+          pending && (
+            <>
+              <p className="text-muted">
+                {t("settings.backup.summary", {
+                  accounts: pending.accounts.length,
+                  ideas: pending.ideas.length,
+                  date: Number.isNaN(exportedAt) ? "–" : date(exportedAt),
+                })}
+              </p>
+              <p className="mt-2">{t("settings.backup.pendingWarn")}</p>
+            </>
+          )
+        }
+        confirmLabel={t("settings.backup.replace")}
+        onConfirm={() => {
+          if (pending) {
+            applyBackup(pending);
+            setDone(true);
+          }
+          setPending(null);
+        }}
+        onCancel={() => setPending(null)}
+      />
     </Card>
   );
 }

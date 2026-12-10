@@ -49,7 +49,11 @@ export default function Calendar() {
           {t("calendar.openNotion")}
         </a>
       )}
-      <div role="group" aria-label={t("calendar.views")} className="inline-flex rounded-full bg-surface p-1">
+      <div
+        role="group"
+        aria-label={t("calendar.views")}
+        className="inline-flex rounded-full bg-surface p-1"
+      >
         {VIEWS.map(({ id, icon: Icon }) => {
           const label = t(`calendar.${id}`);
           return (
@@ -85,12 +89,23 @@ export default function Calendar() {
 
       {/* Count per stage, also a filter */}
       <div className="mb-6 flex flex-wrap gap-2">
-        <button type="button" aria-pressed={stage === "all"} onClick={() => setStage("all")} className={chip(stage === "all")}>
+        <button
+          type="button"
+          aria-pressed={stage === "all"}
+          onClick={() => setStage("all")}
+          className={chip(stage === "all")}
+        >
           {t("calendar.all")}
           <span className="opacity-70">{ideas.length}</span>
         </button>
         {STAGES.map((s) => (
-          <button key={s} type="button" aria-pressed={stage === s} onClick={() => setStage(s)} className={chip(stage === s)}>
+          <button
+            key={s}
+            type="button"
+            aria-pressed={stage === s}
+            onClick={() => setStage(s)}
+            className={chip(stage === s)}
+          >
             <span
               className="h-2.5 w-2.5 rounded-full ring-2 ring-white/70"
               style={{ backgroundColor: STAGE_COLOR[s] }}

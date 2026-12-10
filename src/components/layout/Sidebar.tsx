@@ -18,7 +18,7 @@ function NavButton({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
       title={t(item.labelKey)}
       aria-current={active ? "page" : undefined}
       className={clsx(
-        "flex h-11 w-full items-center gap-3 whitespace-nowrap rounded-full px-3.5 text-left text-[15px] transition-colors",
+        "flex h-11 w-full items-center gap-3 rounded-full px-3.5 text-left text-[15px] whitespace-nowrap transition-colors",
         active ? "bg-canvas font-medium text-success" : "text-ink hover:bg-canvas/60",
         collapsed && "md:justify-center md:px-0",
       )}
@@ -55,7 +55,7 @@ export default function Sidebar() {
         {/* Logo */}
         <div className="flex h-14 shrink-0 items-center gap-3 px-3.5 text-primary">
           <Zap className="h-7 w-7 shrink-0" />
-          <span className={clsx("whitespace-nowrap text-xl font-bold", collapsed && "md:hidden")}>
+          <span className={clsx("text-xl font-bold whitespace-nowrap", collapsed && "md:hidden")}>
             {t("app.name")}
           </span>
         </div>
@@ -68,7 +68,7 @@ export default function Sidebar() {
             <div key={group.id}>
               <p
                 className={clsx(
-                  "px-4 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-muted",
+                  "px-4 pt-4 pb-1 text-xs font-semibold tracking-wide text-muted uppercase",
                   collapsed && "md:hidden",
                 )}
               >

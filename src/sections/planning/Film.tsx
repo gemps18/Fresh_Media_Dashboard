@@ -44,8 +44,10 @@ function ScriptReference({ idea }: { idea: Idea }) {
         <div className="max-h-[420px] space-y-4 overflow-y-auto pr-1">
           {parts.map((p) => (
             <div key={p.label}>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{p.label}</p>
-              <p className="whitespace-pre-wrap text-sm leading-relaxed">{p.text}</p>
+              <p className="mb-1 text-xs font-semibold tracking-wide text-muted uppercase">
+                {p.label}
+              </p>
+              <p className="text-sm leading-relaxed whitespace-pre-wrap">{p.text}</p>
             </div>
           ))}
         </div>

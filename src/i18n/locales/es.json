@@ -1,11 +1,21 @@
 {
   "app": { "name": "Fresh Media", "title": "Panel de Fresh Media" },
   "nav": {
-    "groups": { "analytics": "Analítica", "planner": "Planificador de contenido", "trends": "Tendencias" },
-    "overview": "Resumen", "platforms": "Plataformas", "posts": "Publicaciones",
-    "ideas": "Ideas", "research": "Investigación", "develop": "Desarrollo",
-    "film": "Grabación", "calendar": "Calendario",
-    "trends": "Temas del momento", "settings": "Ajustes"
+    "groups": {
+      "analytics": "Analítica",
+      "planner": "Planificador de contenido",
+      "trends": "Tendencias"
+    },
+    "overview": "Resumen",
+    "platforms": "Plataformas",
+    "posts": "Publicaciones",
+    "ideas": "Ideas",
+    "research": "Investigación",
+    "develop": "Desarrollo",
+    "film": "Grabación",
+    "calendar": "Calendario",
+    "trends": "Temas del momento",
+    "settings": "Ajustes"
   },
   "account": { "switch": "Cambiar de cuenta" },
   "topbar": {
@@ -18,7 +28,7 @@
     "more": "Más"
   },
   "placeholder": "Esta sección está lista para construirse. Cuenta activa:",
-    "overview": {
+  "overview": {
     "dataAsOf": "Datos a {{date}}",
     "followers": "Seguidores de {{platform}}",
     "totalViews": "Visualizaciones, últimos 30 días",
@@ -37,7 +47,7 @@
     "notesPlaceholder": "¿Qué funciona? ¿Qué deberíamos grabar esta semana?",
     "noData": "Esta cuenta aún no tiene publicaciones. Importa estadísticas para ver los gráficos."
   },
-    "platforms": {
+  "platforms": {
     "followers": "Seguidores",
     "subscribers": "Suscriptores",
     "postsAnalysed": "Publicaciones analizadas",
@@ -66,7 +76,7 @@
       "weakFormat": "Las publicaciones tipo {{type}} promedian solo {{views}} visualizaciones, tu formato más débil."
     }
   },
-    "metrics": {
+  "metrics": {
     "date": "Fecha",
     "views": "Visualizaciones",
     "likes": "Me gusta",
@@ -79,7 +89,8 @@
     "errorTitle": "Esta página ha tenido un problema",
     "errorBody": "Tu trabajo guardado no se ha modificado. Inténtalo de nuevo o vuelve al Resumen.",
     "retry": "Reintentar",
-    "backToOverview": "Volver al Resumen"
+    "backToOverview": "Volver al Resumen",
+    "cancel": "Cancelar"
   },
   "posts": {
     "searchPlaceholder": "Buscar publicaciones...",
@@ -100,7 +111,7 @@
     "verdictBelow": "Por debajo de la media: esta publicación obtuvo un {{pct}} menos de visualizaciones que una publicación típica de {{platform}}.",
     "verdictInline": "En línea con tu publicación media de {{platform}}."
   },
-    "trends": {
+  "trends": {
     "manage": "Gestionar hashtags",
     "searchPlaceholder": "Buscar hashtags o creadores...",
     "all": "Todas",
@@ -132,7 +143,7 @@
     "duplicate": "Ya sigues ese hashtag.",
     "refreshNote": "Editar esta lista solo cambia lo que se sigue. Los nuevos resultados llegan en tu próxima actualización."
   },
-    "planner": {
+  "planner": {
     "untitled": "Idea sin título",
     "quickTitle": "¿Cuál es la idea?",
     "quickHook": "Gancho inicial (opcional)",
@@ -199,7 +210,7 @@
     "currentHook": "Gancho actual",
     "delete": "Eliminar"
   },
-    "develop": {
+  "develop": {
     "summary": "Progreso",
     "stageNow": "Etapa",
     "startScripting": "Empezar el guion",
@@ -267,7 +278,7 @@
     "trackerEmpty": "Nada por aquí.",
     "trackerNote": "Las ideas en Idea, Guion o Revisión no se muestran. Cambia su etapa en Ideas."
   },
-    "calendar": {
+  "calendar": {
     "views": "Vistas del calendario",
     "month": "Mes",
     "board": "Tablero",
@@ -293,7 +304,7 @@
     "openNotion": "Abrir en Notion",
     "notionHint": "Añade tu enlace de Notion en Ajustes para mostrar aquí un botón Abrir en Notion."
   },
-    "settings": {
+  "settings": {
     "accounts": "Cuentas",
     "accountsHint": "Tu propia marca y tus clientes. Todas las páginas muestran la cuenta activa.",
     "active": "Activa",
@@ -303,6 +314,8 @@
     "lastAccount": "Necesitas al menos una cuenta.",
     "removeConfirm": "¿Eliminar {{name}}? También se borrarán sus ideas, investigación, guiones y notas.",
     "removeYes": "Sí, eliminar",
+    "removeTitle": "¿Eliminar {{name}}?",
+    "removeBody": "También se borrarán sus ideas, investigación, guiones y notas. No se puede deshacer.",
     "cancel": "Cancelar",
     "editTitle": "Editar {{name}}",
     "addTitle": "Añadir una cuenta",
@@ -346,51 +359,55 @@
       }
     }
   },
-      "import": {
-      "title": "Importar estadísticas",
-      "hint": "Carga cifras reales en una cuenta desde un archivo de estadísticas. Se reemplazan los seguidores, las publicaciones y los resultados de hashtags; tus ideas, notas y hashtags seguidos no se tocan.",
-      "target": "Importar en",
-      "choose": "Elegir archivo de estadísticas",
-      "template": "Descargar plantilla",
-      "promptTitle": "Prompt para Claude",
-      "promptHint": "Cuando hayas reunido tus datos en Claude (Apify, Claude in Chrome o exportaciones), pega este prompt para obtener un archivo con el formato correcto. El prompt está en inglés.",
-      "promptLabel": "Prompt para Claude",
-      "copy": "Copiar prompt",
-      "copied": "Copiado.",
-      "copyFail": "No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.",
-      "previewTitle": "Listo para importar en {{name}}",
-      "asOf": "Datos a {{date}}",
-      "raised": "adelantada para coincidir con la publicación más reciente",
-      "colPlatform": "Plataforma",
-      "colFollowers": "Seguidores",
-      "colPosts": "Publicaciones nuevas",
-      "colReplaces": "Reemplaza",
-      "colPeriod": "Periodo",
-      "keptNote": "Lo que no esté en el archivo se queda como está.",
-      "noHandle": "{{platform}} no tiene usuario en esta cuenta, así que sus datos no se mostrarán hasta que añadas uno arriba.",
-      "hashtagsLine": "Hashtags: {{updated}} actualizados, {{added}} nuevos, {{kept}} sin cambios.",
-      "hashtagSkipped": "Se omitieron {{n}} publicaciones de hashtags porque su plataforma no se sigue para ese hashtag.",
-      "issuesTitle": "Omitido al leer el archivo",
-      "confirm": "Importar en {{name}}",
-      "cancel": "Cancelar",
-      "done": "Estadísticas importadas en {{name}}. Datos a {{date}}.",
-      "issues": {
-        "badPost": "Entradas que no son publicaciones: {{n}}",
-        "badDate": "Fecha ausente o no válida: {{n}}",
-        "futureDate": "Fecha en el futuro: {{n}}",
-        "noViews": "Sin visualizaciones: {{n}}",
-        "duplicate": "Duplicados: {{n}}",
-        "badHashtagPost": "Publicaciones de hashtags sin plataforma, creador, fecha o visualizaciones: {{n}}",
-        "truncated": "Listas recortadas a lo más reciente: {{n}}"
-      },
-      "errors": {
-        "tooBig": "Ese archivo es demasiado grande para ser de estadísticas.",
-        "readFail": "No se pudo leer el archivo.",
-        "notJson": "Ese archivo no es un JSON válido.",
-        "notStats": "Ese no es un archivo de estadísticas de Fresh Media. Descarga la plantilla para ver el formato.",
-        "isBackup": "Es una copia de seguridad completa. Usa Importar copia en Copia de seguridad y restauración.",
-        "newer": "Ese archivo procede de una versión más reciente del panel.",
-        "empty": "No se pudo importar nada de ese archivo."
-      }
+  "import": {
+    "title": "Importar estadísticas",
+    "hint": "Carga cifras reales en una cuenta desde un archivo de estadísticas. Se reemplazan los seguidores, las publicaciones y los resultados de hashtags; tus ideas, notas y hashtags seguidos no se tocan.",
+    "target": "Importar en",
+    "choose": "Elegir archivo de estadísticas",
+    "template": "Descargar plantilla",
+    "promptTitle": "Prompt para Claude",
+    "promptHint": "Cuando hayas reunido tus datos en Claude (Apify, Claude in Chrome o exportaciones), pega este prompt para obtener un archivo con el formato correcto. El prompt está en inglés.",
+    "promptLabel": "Prompt para Claude",
+    "copy": "Copiar prompt",
+    "copied": "Copiado.",
+    "copyFail": "No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.",
+    "previewTitle": "Listo para importar en {{name}}",
+    "asOf": "Datos a {{date}}",
+    "raised": "adelantada para coincidir con la publicación más reciente",
+    "colPlatform": "Plataforma",
+    "colFollowers": "Seguidores",
+    "colPosts": "Publicaciones nuevas",
+    "colReplaces": "Reemplaza",
+    "colPeriod": "Periodo",
+    "keptNote": "Lo que no esté en el archivo se queda como está.",
+    "noHandle": "{{platform}} no tiene usuario en esta cuenta, así que sus datos no se mostrarán hasta que añadas uno arriba.",
+    "hashtagsLine": "Hashtags: {{updated}} actualizados, {{added}} nuevos, {{kept}} sin cambios.",
+    "hashtagSkipped": "Se omitieron {{n}} publicaciones de hashtags porque su plataforma no se sigue para ese hashtag.",
+    "issuesTitle": "Omitido al leer el archivo",
+    "confirm": "Importar en {{name}}",
+    "cancel": "Cancelar",
+    "done": "Estadísticas importadas en {{name}}. Datos a {{date}}.",
+    "issues": {
+      "badPost": "Entradas que no son publicaciones: {{n}}",
+      "badDate": "Fecha ausente o no válida: {{n}}",
+      "futureDate": "Fecha en el futuro: {{n}}",
+      "noViews": "Sin visualizaciones: {{n}}",
+      "duplicate": "Duplicados: {{n}}",
+      "badHashtagPost": "Publicaciones de hashtags sin plataforma, creador, fecha o visualizaciones: {{n}}",
+      "truncated": "Listas recortadas a lo más reciente: {{n}}"
+    },
+    "errors": {
+      "tooBig": "Ese archivo es demasiado grande para ser de estadísticas.",
+      "readFail": "No se pudo leer el archivo.",
+      "notJson": "Ese archivo no es un JSON válido.",
+      "notStats": "Ese no es un archivo de estadísticas de Fresh Media. Descarga la plantilla para ver el formato.",
+      "isBackup": "Es una copia de seguridad completa. Usa Importar copia en Copia de seguridad y restauración.",
+      "newer": "Ese archivo procede de una versión más reciente del panel.",
+      "empty": "No se pudo importar nada de ese archivo."
     }
+  },
+  "empty": {
+    "noHandles": "{{name}} aún no tiene usuarios de redes. Añade al menos uno en Ajustes para empezar a usar las páginas de analítica.",
+    "addHandle": "Añadir usuarios"
+  }
 }

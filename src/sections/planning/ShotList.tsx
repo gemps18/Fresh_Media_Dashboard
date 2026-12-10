@@ -34,7 +34,9 @@ export default function ShotList({ idea }: { idea: Idea }) {
   return (
     <Card>
       <h3 className="text-xl font-semibold">{t("film.shotList")}</h3>
-      <p className="mb-4 text-sm text-muted">{t("film.shotsDone", { done, total: shots.length })}</p>
+      <p className="mb-4 text-sm text-muted">
+        {t("film.shotsDone", { done, total: shots.length })}
+      </p>
 
       {shots.length > 0 && (
         <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-canvas">
@@ -66,16 +68,26 @@ export default function ShotList({ idea }: { idea: Idea }) {
       ) : (
         <ul className="space-y-2">
           {shots.map((shot, i) => (
-            <li key={shot.id} className="flex items-center gap-3 rounded-xl bg-canvas px-3 py-2.5 text-sm">
+            <li
+              key={shot.id}
+              className="flex items-center gap-3 rounded-xl bg-canvas px-3 py-2.5 text-sm"
+            >
               <input
                 type="checkbox"
                 checked={shot.done}
-                onChange={() => setShots(shots.map((s) => (s.id === shot.id ? { ...s, done: !s.done } : s)))}
+                onChange={() =>
+                  setShots(shots.map((s) => (s.id === shot.id ? { ...s, done: !s.done } : s)))
+                }
                 aria-label={t("film.toggleShot")}
                 className="h-4 w-4 shrink-0 cursor-pointer accent-primary"
               />
               <span className="w-5 shrink-0 text-xs text-muted">{i + 1}</span>
-              <span className={clsx("min-w-0 flex-1 break-words", shot.done && "text-muted line-through")}>
+              <span
+                className={clsx(
+                  "min-w-0 flex-1 break-words",
+                  shot.done && "text-muted line-through",
+                )}
+              >
                 {shot.text}
               </span>
               <button

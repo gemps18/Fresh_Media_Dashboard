@@ -5,14 +5,25 @@ import { todayISO } from "@/lib/dates";
 import { PRIORITIES, STAGES, normalizeTag } from "@/lib/planner";
 import { PLATFORMS } from "@/lib/stats";
 import type {
-  Account, HashtagPost, Idea, Platform, Post,
-  ResearchItem, ResearchKind, Shot, TrackedHashtag,
+  Account,
+  HashtagPost,
+  Idea,
+  Platform,
+  Post,
+  ResearchItem,
+  ResearchKind,
+  Shot,
+  TrackedHashtag,
 } from "@/types";
 
 const APP_ID = "fresh-media-dashboard";
 const VERSION = 1;
 const RESEARCH_KINDS: readonly ResearchKind[] = [
-  "inspiration", "competitor", "question", "keyword", "hook",
+  "inspiration",
+  "competitor",
+  "question",
+  "keyword",
+  "hook",
 ];
 
 export interface BackupData {

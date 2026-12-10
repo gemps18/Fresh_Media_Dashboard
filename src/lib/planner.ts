@@ -1,7 +1,13 @@
 import type { Idea, Platform, Priority, Stage } from "@/types";
 
 export const STAGES: Stage[] = [
-  "idea", "scripting", "needToFilm", "filming", "editing", "review", "posted",
+  "idea",
+  "scripting",
+  "needToFilm",
+  "filming",
+  "editing",
+  "review",
+  "posted",
 ];
 export const PRIORITIES: Priority[] = ["high", "medium", "low"];
 
@@ -44,8 +50,7 @@ export const filterIdeas = (ideas: Idea[], f: IdeaFilters) => {
   );
 };
 
-export const allTags = (ideas: Idea[]) =>
-  [...new Set(ideas.flatMap((i) => i.tags))].sort();
+export const allTags = (ideas: Idea[]) => [...new Set(ideas.flatMap((i) => i.tags))].sort();
 
 /* "#Behind The Scenes" becomes "behind-the-scenes" */
 export const normalizeTag = (s: string) =>

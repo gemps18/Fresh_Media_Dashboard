@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Exported backups and stats files can hold client data
+fresh-media-backup-*.json
+fresh-media-stats*.json
+test-stats.json

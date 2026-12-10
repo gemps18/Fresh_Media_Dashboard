@@ -1,6 +1,15 @@
 import { useState, type FormEvent } from "react";
 import clsx from "clsx";
-import { ExternalLink, Hash, MessageCircle, Quote, Sparkles, Trash2, Users, type LucideIcon } from "lucide-react";
+import {
+  ExternalLink,
+  Hash,
+  MessageCircle,
+  Quote,
+  Sparkles,
+  Trash2,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Card from "@/components/ui/Card";
 import IdeaPicker from "@/components/ui/IdeaPicker";
@@ -135,7 +144,10 @@ function ResearchBoard({ idea }: { idea: Idea }) {
               ) : (
                 <ul className="space-y-2">
                   {items.map((item) => (
-                    <li key={item.id} className="flex items-start gap-2 rounded-xl bg-canvas px-3 py-2.5 text-sm">
+                    <li
+                      key={item.id}
+                      className="flex items-start gap-2 rounded-xl bg-canvas px-3 py-2.5 text-sm"
+                    >
                       <div className="min-w-0 flex-1">
                         <p className="break-words">{item.text}</p>
                         {k === "hook" &&

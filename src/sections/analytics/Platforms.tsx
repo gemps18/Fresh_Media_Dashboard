@@ -1,6 +1,6 @@
 import { useState } from "react";
 import clsx from "clsx";
-import { ExternalLink, Eye, Film, Heart, TrendingDown, TrendingUp, Users } from "lucide-react";
+import { Eye, Film, Heart, TrendingDown, TrendingUp, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/ui/PageHeader";
@@ -14,6 +14,8 @@ import { engagementRate, mean, platformInsights, type Insight } from "@/lib/insi
 import type { Platform } from "@/types";
 import MetricLabel from "@/components/ui/MetricLabel";
 import EmptyStats from "@/components/ui/EmptyStats";
+import DataTable from "@/components/ui/DataTable";
+import PostTitle from "@/components/ui/PostTitle";
 
 function InsightCard({
   title,
@@ -184,56 +186,61 @@ export default function Platforms() {
       {/* Top posts */}
       <Card className="mt-6">
         <h3 className="mb-4 text-xl font-semibold">{t("platforms.topPosts")}</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-canvas text-left text-xs text-muted">
-                <th className="pb-3 font-medium">{t("platforms.colPost")}</th>
-                <th className="pb-3 font-medium"><MetricLabel metric="date" /></th>
-                <th className="pb-3 text-right font-medium"><MetricLabel metric="views" /></th>
-                <th className="pb-3 text-right font-medium"><MetricLabel metric="likes" /></th>
-                <th className="pb-3 text-right font-medium"><MetricLabel metric="comments" /></th>
-                {showShares && (
-                  <>
-                    <th className="pb-3 text-right font-medium"><MetricLabel metric="shares" /></th>
-                    <th className="pb-3 text-right font-medium"><MetricLabel metric="saves" /></th>
-                  </>
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {top.map((post) => (
-                <tr key={post.id} className="border-b border-canvas/60 last:border-0 hover:bg-canvas/50">
-                  <td className="py-3 pr-3">
-                    <div className="flex items-center gap-2">
-                      <span className="max-w-[260px] truncate">{post.caption}</span>
-                      {post.type && (
-                        <span className="rounded-full bg-canvas px-2 py-0.5 text-xs text-muted">
-                          {post.type}
-                        </span>
-                      )}
-                      {post.url !== "#" && (
-                        <a href={post.url} target="_blank" rel="noreferrer" className="text-muted hover:text-primary">
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      )}
-                    </div>
-                  </td>
-                  <td className="whitespace-nowrap py-3 pr-3 text-muted">{date(post.date)}</td>
-                  <td className="py-3 text-right font-medium">{num(post.views)}</td>
-                  <td className="py-3 text-right">{num(post.likes)}</td>
-                  <td className="py-3 text-right">{num(post.comments)}</td>
-                  {showShares && (
-                    <>
-                      <td className="py-3 text-right">{post.shares !== undefined ? num(post.shares) : "–"}</td>
-                      <td className="py-3 text-right">{post.saves !== undefined ? num(post.saves) : "–"}</td>
-                    </>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          caption={t("platforms.topPosts")}
+          rows={top}
+          rowKey={(p) => p.id}
+          minWidth={560}
+          columns={[
+            {
+              key: "post",
+              header: t("platforms.colPost"),
+              cell: (p) => <PostTitle post={p} />,
+            },
+            {
+              key: "date",
+              header: <MetricLabel metric="date" />,
+              cell: (p) => date(p.date),
+              className: "text-muted whitespace-nowrap",
+            },
+            {
+              key: "views",
+              header: <MetricLabel metric="views" />,
+              align: "right",
+              cell: (p) => num(p.views),
+              className: "font-medium",
+            },
+            {
+              key: "likes",
+              header: <MetricLabel metric="likes" />,
+              align: "right",
+              cell: (p) => num(p.likes),
+            },
+            {
+              key: "comments",
+              header: <MetricLabel metric="comments" />,
+              align: "right",
+              cell: (p) => num(p.comments),
+            },
+            ...(showShares
+              ? [
+                  {
+                    key: "shares",
+                    header: <MetricLabel metric="shares" />,
+                    align: "right" as const,
+                    cell: (p: (typeof top)[number]) =>
+                      p.shares !== undefined ? num(p.shares) : "–",
+                  },
+                  {
+                    key: "saves",
+                    header: <MetricLabel metric="saves" />,
+                    align: "right" as const,
+                    cell: (p: (typeof top)[number]) => (p.saves !== undefined ? num(p.saves) : "–"),
+                  },
+                ]
+              : []),
+          ]}
+        />
       </Card>
     </>
   );

@@ -38,9 +38,14 @@ export default function CalendarBoard({
         return (
           <section key={stage} className="w-64 shrink-0 rounded-[20px] bg-surface p-3">
             <div className="mb-3 flex items-center gap-2 px-1">
-              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STAGE_COLOR[stage] }} />
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: STAGE_COLOR[stage] }}
+              />
               <h3 className="text-sm font-semibold">{t(`planner.stages.${stage}`)}</h3>
-              <span className="ml-auto rounded-full bg-canvas px-2 py-0.5 text-xs text-muted">{items.length}</span>
+              <span className="ml-auto rounded-full bg-canvas px-2 py-0.5 text-xs text-muted">
+                {items.length}
+              </span>
             </div>
 
             {items.length === 0 ? (
@@ -52,7 +57,7 @@ export default function CalendarBoard({
                     <button
                       type="button"
                       onClick={() => onOpen(idea.id)}
-                      className="mb-2 block w-full text-left text-sm font-medium leading-snug hover:text-primary"
+                      className="mb-2 block w-full text-left text-sm leading-snug font-medium hover:text-primary"
                     >
                       {idea.title || t("planner.untitled")}
                     </button>

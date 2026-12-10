@@ -19,15 +19,19 @@ export default function FilmDayPlan({ idea }: { idea: Idea }) {
   const planned = ideas.filter((i) => i.filmDate === day);
   const totalShots = planned.reduce((n, i) => n + i.shots.length, 0);
 
-  const nav =
-    "rounded-full bg-canvas p-2 text-ink hover:brightness-95";
+  const nav = "rounded-full bg-canvas p-2 text-ink hover:brightness-95";
 
   return (
     <Card>
       <h3 className="mb-4 text-xl font-semibold">{t("film.dayPlan")}</h3>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setDay(addDays(day, -1))} aria-label={t("film.prevDay")} className={nav}>
+        <button
+          type="button"
+          onClick={() => setDay(addDays(day, -1))}
+          aria-label={t("film.prevDay")}
+          className={nav}
+        >
           <ChevronLeft className="h-4 w-4" />
         </button>
         <input
@@ -37,7 +41,12 @@ export default function FilmDayPlan({ idea }: { idea: Idea }) {
           aria-label={t("film.dayPlan")}
           className="h-10 rounded-full bg-canvas px-4 text-sm text-ink outline-none focus:ring-2 focus:ring-primary/40"
         />
-        <button type="button" onClick={() => setDay(addDays(day, 1))} aria-label={t("film.nextDay")} className={nav}>
+        <button
+          type="button"
+          onClick={() => setDay(addDays(day, 1))}
+          aria-label={t("film.nextDay")}
+          className={nav}
+        >
           <ChevronRight className="h-4 w-4" />
         </button>
         <button
@@ -49,7 +58,8 @@ export default function FilmDayPlan({ idea }: { idea: Idea }) {
         </button>
         {planned.length > 0 && (
           <span className="ml-auto text-sm text-muted">
-            {t("film.ideasCount", { count: planned.length })} · {t("film.shotsCount", { count: totalShots })}
+            {t("film.ideasCount", { count: planned.length })} ·{" "}
+            {t("film.shotsCount", { count: totalShots })}
           </span>
         )}
       </div>
@@ -59,7 +69,10 @@ export default function FilmDayPlan({ idea }: { idea: Idea }) {
       ) : (
         <ul className="space-y-2">
           {planned.map((i) => (
-            <li key={i.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-canvas px-4 py-3 text-sm">
+            <li
+              key={i.id}
+              className="flex flex-wrap items-center gap-3 rounded-xl bg-canvas px-4 py-3 text-sm"
+            >
               <button
                 type="button"
                 onClick={() => setSelected(i.id)}

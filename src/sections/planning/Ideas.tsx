@@ -71,7 +71,7 @@ function IdeaCard({ idea, onOpen }: { idea: Idea; onOpen: () => void }) {
         <PriorityBadge priority={idea.priority} />
         <StageBadge stage={idea.stage} />
       </span>
-      <span className="block text-lg font-semibold leading-snug">
+      <span className="block text-lg leading-snug font-semibold">
         {idea.title || t("planner.untitled")}
       </span>
       {idea.hook && <span className="line-clamp-2 block text-sm text-muted">{idea.hook}</span>}
@@ -215,13 +215,13 @@ export default function Ideas() {
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <label className="relative block w-full sm:max-w-xs">
           <span className="sr-only">{t("planner.searchPlaceholder")}</span>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={filters.query}
             onChange={(e) => setFilter("query", e.target.value)}
             placeholder={t("planner.searchPlaceholder")}
-            className="h-10 w-full rounded-full bg-surface pl-10 pr-4 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
+            className="h-10 w-full rounded-full bg-surface pr-4 pl-10 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
           />
         </label>
         <FilterSelect

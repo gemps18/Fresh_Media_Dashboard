@@ -1,9 +1,16 @@
 export type Platform = "tt" | "ig" | "yt";
 
 export type SectionId =
-  | "overview" | "platforms" | "posts"
-  | "ideas" | "research" | "develop" | "film" | "calendar"
-  | "trends" | "settings";
+  | "overview"
+  | "platforms"
+  | "posts"
+  | "ideas"
+  | "research"
+  | "develop"
+  | "film"
+  | "calendar"
+  | "trends"
+  | "settings";
 
 /* ---------- Stats (replaced on each refresh) ---------- */
 
@@ -54,11 +61,9 @@ export interface Account {
 export type Priority = "high" | "medium" | "low";
 
 export type Stage =
-  | "idea" | "scripting" | "needToFilm" | "filming"
-  | "editing" | "review" | "posted";
+  "idea" | "scripting" | "needToFilm" | "filming" | "editing" | "review" | "posted";
 
-export type ResearchKind =
-  | "inspiration" | "competitor" | "question" | "keyword" | "hook";
+export type ResearchKind = "inspiration" | "competitor" | "question" | "keyword" | "hook";
 
 export interface ResearchItem {
   id: string;

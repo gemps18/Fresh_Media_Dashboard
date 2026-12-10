@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Account } from "@/types";
-import { sampleAccounts } from "@/data/accounts";
+import { initialAccounts } from "@/data/accounts";
 
 interface AccountState {
   accounts: Account[];
@@ -15,11 +15,10 @@ interface AccountState {
 export const useAccountStore = create<AccountState>()(
   persist(
     (set) => ({
-      accounts: sampleAccounts,
-      activeAccountId: sampleAccounts[0].id,
+      accounts: initialAccounts,
+      activeAccountId: initialAccounts[0].id,
       setActiveAccount: (id) => set({ activeAccountId: id }),
-      addAccount: (account) =>
-        set((s) => ({ accounts: [...s.accounts, account] })),
+      addAccount: (account) => set((s) => ({ accounts: [...s.accounts, account] })),
       updateAccount: (id, patch) =>
         set((s) => ({
           accounts: s.accounts.map((a) => (a.id === id ? { ...a, ...patch } : a)),
@@ -30,8 +29,7 @@ export const useAccountStore = create<AccountState>()(
           const accounts = s.accounts.filter((a) => a.id !== id);
           return {
             accounts,
-            activeAccountId:
-              s.activeAccountId === id ? accounts[0].id : s.activeAccountId,
+            activeAccountId: s.activeAccountId === id ? accounts[0].id : s.activeAccountId,
           };
         }),
     }),
@@ -41,6 +39,4 @@ export const useAccountStore = create<AccountState>()(
 
 /* Use this in any section to read the account that is currently selected */
 export const useActiveAccount = () =>
-  useAccountStore(
-    (s) => s.accounts.find((a) => a.id === s.activeAccountId) ?? s.accounts[0],
-  );
+  useAccountStore((s) => s.accounts.find((a) => a.id === s.activeAccountId) ?? s.accounts[0]);

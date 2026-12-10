@@ -39,7 +39,9 @@ export default function FilmSchedule() {
         })}`;
 
   const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: "short" });
-  const weekdays = Array.from({ length: 7 }, (_, i) => weekdayFormat.format(new Date(2024, 0, 1 + i)));
+  const weekdays = Array.from({ length: 7 }, (_, i) =>
+    weekdayFormat.format(new Date(2024, 0, 1 + i)),
+  );
 
   const pill = (active: boolean) =>
     clsx(
@@ -53,7 +55,13 @@ export default function FilmSchedule() {
         <h3 className="mr-auto text-xl font-semibold">{t("film.schedule")}</h3>
         <div className="flex gap-2">
           {(["week", "month"] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={pill(mode === m)}>
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+              className={pill(mode === m)}
+            >
               {t(`film.${m}`)}
             </button>
           ))}
@@ -93,7 +101,7 @@ export default function FilmSchedule() {
 
       <div className="overflow-x-auto">
         <div className="min-w-[640px]">
-          <div className="mb-2 grid grid-cols-7 gap-2 text-center text-xs font-medium capitalize text-muted">
+          <div className="mb-2 grid grid-cols-7 gap-2 text-center text-xs font-medium text-muted capitalize">
             {weekdays.map((w) => (
               <span key={w}>{w}</span>
             ))}
@@ -113,7 +121,12 @@ export default function FilmSchedule() {
                     day === today && "ring-2 ring-primary/60",
                   )}
                 >
-                  <p className={clsx("mb-1 text-xs", day === today ? "font-bold text-primary" : "text-muted")}>
+                  <p
+                    className={clsx(
+                      "mb-1 text-xs",
+                      day === today ? "font-bold text-primary" : "text-muted",
+                    )}
+                  >
                     {fromISO(day).getDate()}
                   </p>
                   <div className="space-y-1">

@@ -26,12 +26,12 @@ export default function TopBar() {
   };
 
   return (
-    <header className="bg-surface sticky top-0 z-20 flex h-14 items-center gap-3 px-4 sm:gap-4">
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 bg-surface px-4 sm:gap-4">
       <button
         type="button"
         onClick={onMenu}
         aria-label={t("topbar.menu")}
-        className="hover:bg-canvas rounded-full p-1.5"
+        className="rounded-full p-1.5 hover:bg-canvas"
       >
         <Menu className="h-6 w-6" />
       </button>
@@ -43,7 +43,7 @@ export default function TopBar() {
           onChange={(e) => setText(e.target.value)}
           placeholder={t("topbar.search")}
           aria-label={t("topbar.search")}
-          className="bg-canvas text-ink placeholder:text-muted focus:ring-primary/40 h-9 w-full rounded-full px-4 text-sm outline-none focus:ring-2"
+          className="h-9 w-full rounded-full bg-canvas px-4 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
         />
       </form>
       <div className="mr-auto sm:hidden" />
@@ -53,7 +53,7 @@ export default function TopBar() {
       <img
         src="/assets/profile-1.jpg"
         alt=""
-        className="bg-canvas h-9 w-9 rounded-full object-cover"
+        className="h-9 w-9 rounded-full bg-canvas object-cover"
       />
     </header>
   );

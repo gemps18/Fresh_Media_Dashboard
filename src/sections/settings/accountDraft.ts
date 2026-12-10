@@ -18,9 +18,7 @@ export interface ParsedDraft {
   notionUrl: string | undefined;
 }
 
-export type DraftResult =
-  | { kind: "ok"; value: ParsedDraft }
-  | { kind: "error"; error: DraftError };
+export type DraftResult = { kind: "ok"; value: ParsedDraft } | { kind: "error"; error: DraftError };
 
 const PLATFORM_LIST: Platform[] = ["tt", "ig", "yt"];
 

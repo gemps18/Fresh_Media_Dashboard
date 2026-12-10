@@ -1,7 +1,14 @@
 import {
-  LayoutDashboard, Layers, ListVideo,
-  Lightbulb, Search, PenLine, Video, CalendarDays,
-  TrendingUp, Settings,
+  LayoutDashboard,
+  Layers,
+  ListVideo,
+  Lightbulb,
+  Search,
+  PenLine,
+  Video,
+  CalendarDays,
+  TrendingUp,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 import type { SectionId } from "@/types";

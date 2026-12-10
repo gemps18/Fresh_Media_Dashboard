@@ -54,18 +54,18 @@ export default function SidePanel({
         aria-modal="true"
         aria-label={title}
         className={clsx(
-          "bg-surface fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col shadow-2xl transition-[transform,visibility] duration-300",
+          "fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-surface shadow-2xl transition-[transform,visibility] duration-300",
           open ? "visible translate-x-0" : "invisible translate-x-full",
         )}
       >
-        <div className="border-canvas flex shrink-0 items-center justify-between border-b px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-canvas px-6 py-4">
           <h2 className="text-xl font-semibold">{title}</h2>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label={t("common.close")}
-            className="hover:bg-canvas rounded-full p-1.5"
+            className="rounded-full p-1.5 hover:bg-canvas"
           >
             <X className="h-5 w-5" />
           </button>

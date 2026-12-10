@@ -17,7 +17,11 @@ const toChoice = (p: Platform[]): Choice =>
 function ChoiceGroup({ value, onChange }: { value: Choice; onChange: (c: Choice) => void }) {
   const { t } = useTranslation();
   return (
-    <div role="group" aria-label={t("trends.platformFor")} className="inline-flex rounded-full bg-surface p-0.5">
+    <div
+      role="group"
+      aria-label={t("trends.platformFor")}
+      className="inline-flex rounded-full bg-surface p-0.5"
+    >
       {CHOICES.map((c) => (
         <button
           key={c}
@@ -77,7 +81,7 @@ export default function HashtagEditor({ open, onClose }: { open: boolean; onClos
         </label>
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <Hash className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+            <Hash className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               id="new-hashtag"
               value={text}
@@ -86,7 +90,7 @@ export default function HashtagEditor({ open, onClose }: { open: boolean; onClos
                 setError("");
               }}
               placeholder={t("trends.addPlaceholder")}
-              className="h-10 w-full rounded-full bg-canvas pl-9 pr-4 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
+              className="h-10 w-full rounded-full bg-canvas pr-4 pl-9 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
             />
           </div>
           <button
@@ -100,7 +104,7 @@ export default function HashtagEditor({ open, onClose }: { open: boolean; onClos
         {error && <p className="text-sm text-danger">{error}</p>}
       </form>
 
-      <h3 className="mb-3 mt-8 text-sm font-semibold text-muted">
+      <h3 className="mt-8 mb-3 text-sm font-semibold text-muted">
         {t("trends.tracked")} ({account.hashtags.length})
       </h3>
       <ul className="space-y-3">
@@ -119,7 +123,10 @@ export default function HashtagEditor({ open, onClose }: { open: boolean; onClos
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <ChoiceGroup value={toChoice(h.platforms)} onChange={(c) => change(h.tag, { platforms: toPlatforms(c) })} />
+              <ChoiceGroup
+                value={toChoice(h.platforms)}
+                onChange={(c) => change(h.tag, { platforms: toPlatforms(c) })}
+              />
 
               {confirming === h.tag ? (
                 <div className="flex items-center gap-2 text-xs">
@@ -134,7 +141,11 @@ export default function HashtagEditor({ open, onClose }: { open: boolean; onClos
                   >
                     {t("trends.confirm")}
                   </button>
-                  <button type="button" onClick={() => setConfirming(null)} className="rounded-full px-2 py-1 hover:bg-surface">
+                  <button
+                    type="button"
+                    onClick={() => setConfirming(null)}
+                    className="rounded-full px-2 py-1 hover:bg-surface"
+                  >
                     {t("trends.cancel")}
                   </button>
                 </div>
@@ -145,7 +156,11 @@ export default function HashtagEditor({ open, onClose }: { open: boolean; onClos
                     onClick={() => change(h.tag, { paused: !h.paused })}
                     className="flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium hover:bg-surface"
                   >
-                    {h.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                    {h.paused ? (
+                      <Play className="h-3.5 w-3.5" />
+                    ) : (
+                      <Pause className="h-3.5 w-3.5" />
+                    )}
                     {h.paused ? t("trends.resume") : t("trends.pause")}
                   </button>
                   <button

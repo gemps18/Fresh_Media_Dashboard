@@ -6,8 +6,14 @@ import { useAccountStore } from "@/store/useAccountStore";
 import { useFormat } from "@/lib/format";
 import { PLATFORM_META } from "@/lib/platforms";
 import {
-  applyStats, claudePrompt, downloadText, parseStatsFile,
-  planImport, statsTemplate, type Issue, type ParsedStats,
+  applyStats,
+  claudePrompt,
+  downloadText,
+  parseStatsFile,
+  planImport,
+  statsTemplate,
+  type Issue,
+  type ParsedStats,
 } from "@/lib/statsImport";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -24,7 +30,9 @@ function IssueList({ issues }: { issues: Issue[] }) {
     <ul className="mt-2 space-y-1.5 text-sm">
       {issues.map((issue) => (
         <li key={issue.code}>
-          <span className="font-medium">{t(`settings.import.issues.${issue.code}`, { n: issue.count })}</span>
+          <span className="font-medium">
+            {t(`settings.import.issues.${issue.code}`, { n: issue.count })}
+          </span>
           {issue.examples.length > 0 && (
             <span className="text-muted"> · {issue.examples.map((e) => `“${e}”`).join(", ")}</span>
           )}
@@ -102,7 +110,8 @@ export default function ImportStats() {
     }
   };
 
-  const button = "flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium hover:brightness-110";
+  const button =
+    "flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium hover:brightness-110";
 
   return (
     <Card>
@@ -129,7 +138,11 @@ export default function ImportStats() {
           </select>
         </label>
 
-        <button type="button" onClick={() => fileRef.current?.click()} className={`${button} bg-primary text-white`}>
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className={`${button} bg-primary text-white`}
+        >
           <Upload className="h-4 w-4" />
           {t("settings.import.choose")}
         </button>
@@ -153,7 +166,9 @@ export default function ImportStats() {
       </div>
 
       <details className="mt-5 rounded-xl bg-canvas p-4">
-        <summary className="cursor-pointer text-sm font-medium">{t("settings.import.promptTitle")}</summary>
+        <summary className="cursor-pointer text-sm font-medium">
+          {t("settings.import.promptTitle")}
+        </summary>
         <p className="mt-3 text-sm text-muted">{t("settings.import.promptHint")}</p>
         <textarea
           readOnly
@@ -207,9 +222,13 @@ export default function ImportStats() {
               <thead>
                 <tr className="border-b border-surface text-left text-xs text-muted">
                   <th className="pb-2 font-medium">{t("settings.import.colPlatform")}</th>
-                  <th className="pb-2 text-right font-medium">{t("settings.import.colFollowers")}</th>
+                  <th className="pb-2 text-right font-medium">
+                    {t("settings.import.colFollowers")}
+                  </th>
                   <th className="pb-2 text-right font-medium">{t("settings.import.colPosts")}</th>
-                  <th className="pb-2 text-right font-medium">{t("settings.import.colReplaces")}</th>
+                  <th className="pb-2 text-right font-medium">
+                    {t("settings.import.colReplaces")}
+                  </th>
                   <th className="pb-2 pl-4 font-medium">{t("settings.import.colPeriod")}</th>
                 </tr>
               </thead>
@@ -225,10 +244,14 @@ export default function ImportStats() {
                         {PLATFORM_META[row.platform].name}
                       </span>
                     </td>
-                    <td className="py-2.5 text-right">{row.followers !== undefined ? num(row.followers) : "–"}</td>
-                    <td className="py-2.5 text-right font-medium">{row.posts > 0 ? num(row.posts) : "–"}</td>
+                    <td className="py-2.5 text-right">
+                      {row.followers !== undefined ? num(row.followers) : "–"}
+                    </td>
+                    <td className="py-2.5 text-right font-medium">
+                      {row.posts > 0 ? num(row.posts) : "–"}
+                    </td>
                     <td className="py-2.5 text-right">{row.posts > 0 ? num(row.replaces) : "–"}</td>
-                    <td className="whitespace-nowrap py-2.5 pl-4 text-muted">
+                    <td className="py-2.5 pl-4 whitespace-nowrap text-muted">
                       {row.oldest && row.newest
                         ? `${date(row.oldest, { day: "numeric", month: "short" })} – ${date(row.newest)}`
                         : "–"}
@@ -254,7 +277,10 @@ export default function ImportStats() {
             {plan.platforms
               .filter((row) => !row.hasHandle)
               .map((row) => (
-                <p key={row.platform} className="rounded-xl bg-warning-soft px-3 py-2 text-sm text-[#6b4f00]">
+                <p
+                  key={row.platform}
+                  className="rounded-xl bg-warning-soft px-3 py-2 text-sm text-[#6b4f00]"
+                >
                   {t("settings.import.noHandle", { platform: PLATFORM_META[row.platform].name })}
                 </p>
               ))}

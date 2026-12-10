@@ -40,7 +40,9 @@ function Part({
         <label className="text-sm font-medium">
           {label} <span className="font-normal text-muted">· {hint}</span>
         </label>
-        <span className="text-xs text-muted">{t("develop.words", { count: countWords(value) })}</span>
+        <span className="text-xs text-muted">
+          {t("develop.words", { count: countWords(value) })}
+        </span>
       </div>
       <textarea
         rows={rows}

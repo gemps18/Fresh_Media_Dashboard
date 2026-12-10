@@ -1,4 +1,4 @@
-import { ExternalLink, Eye, Users } from "lucide-react";
+import { Eye, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
@@ -11,11 +11,18 @@ import { usePlannerStore } from "@/store/usePlannerStore";
 import { useFormat } from "@/lib/format";
 import { PLATFORM_META } from "@/lib/platforms";
 import {
-  activePlatforms, allPosts, avgViewsByWeekday,
-  postsInLastDays, topPosts, viewsByWeek, viewsInLastDays,
+  activePlatforms,
+  allPosts,
+  avgViewsByWeekday,
+  postsInLastDays,
+  topPosts,
+  viewsByWeek,
+  viewsInLastDays,
 } from "@/lib/stats";
 import MetricLabel from "@/components/ui/MetricLabel";
 import EmptyStats from "@/components/ui/EmptyStats";
+import DataTable from "@/components/ui/DataTable";
+import PostTitle from "@/components/ui/PostTitle";
 
 export default function Overview() {
   const { t } = useTranslation();
@@ -111,9 +118,7 @@ export default function Overview() {
             center={`${postsThisWeek}/${goal}`}
             caption={t("overview.postsThisWeek")}
           />
-          <p className="mt-4 text-center text-sm text-muted">
-            {t("overview.goalLine", { goal })}
-          </p>
+          <p className="mt-4 text-center text-sm text-muted">{t("overview.goalLine", { goal })}</p>
         </Card>
       </div>
 
@@ -131,42 +136,38 @@ export default function Overview() {
         />
         <Card className="lg:col-span-2">
           <h3 className="mb-4 text-xl font-semibold">{t("overview.topPosts")}</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[460px] border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-canvas text-left text-xs text-muted">
-                  <th className="pb-3 font-medium">{t("overview.colPost")}</th>
-                  <th className="pb-3 font-medium"><MetricLabel metric="date" /></th>
-                  <th className="pb-3 text-right font-medium"><MetricLabel metric="views" /></th>
-                  <th className="pb-3 text-right font-medium"><MetricLabel metric="likes" /></th>
-                </tr>
-              </thead>
-              <tbody>
-                {top.map((post) => (
-                  <tr key={post.id} className="border-b border-canvas/60 last:border-0 hover:bg-canvas/50">
-                    <td className="py-3 pr-3">
-                      <div className="flex items-center gap-3">
-                        <span
-                          title={PLATFORM_META[post.platform].name}
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: PLATFORM_META[post.platform].color }}
-                        />
-                        <span className="max-w-[240px] truncate">{post.caption}</span>
-                        {post.url !== "#" && (
-                          <a href={post.url} target="_blank" rel="noreferrer" className="text-muted hover:text-primary">
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
-                        )}
-                      </div>
-                    </td>
-                    <td className="whitespace-nowrap py-3 pr-3 text-muted">{date(post.date)}</td>
-                    <td className="py-3 text-right font-medium">{num(post.views)}</td>
-                    <td className="py-3 text-right">{num(post.likes)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            caption={t("overview.topPosts")}
+            rows={top}
+            rowKey={(p) => p.id}
+            minWidth={460}
+            columns={[
+              {
+                key: "post",
+                header: t("overview.colPost"),
+                cell: (p) => <PostTitle post={p} platform={p.platform} />,
+              },
+              {
+                key: "date",
+                header: <MetricLabel metric="date" />,
+                cell: (p) => date(p.date),
+                className: "text-muted whitespace-nowrap",
+              },
+              {
+                key: "views",
+                header: <MetricLabel metric="views" />,
+                align: "right",
+                cell: (p) => num(p.views),
+                className: "font-medium",
+              },
+              {
+                key: "likes",
+                header: <MetricLabel metric="likes" />,
+                align: "right",
+                cell: (p) => num(p.likes),
+              },
+            ]}
+          />
         </Card>
       </div>
 

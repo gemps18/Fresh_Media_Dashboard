@@ -16,8 +16,7 @@ const MAX_TAG_POSTS = 200;
 /* ---------- Types ---------- */
 
 export type IssueCode =
-  | "badPost" | "badDate" | "futureDate" | "noViews"
-  | "duplicate" | "badHashtagPost" | "truncated";
+  "badPost" | "badDate" | "futureDate" | "noViews" | "duplicate" | "badHashtagPost" | "truncated";
 
 export interface Issue {
   code: IssueCode;
@@ -102,7 +101,8 @@ function httpUrl(v: unknown): string | undefined {
 }
 
 const isHashtagPlatform = (v: unknown): v is "tt" | "ig" => v === "tt" || v === "ig";
-const normalizeHashtag = (s: string) => s.trim().replace(/^#+/, "").replace(/\s+/g, "").toLowerCase();
+const normalizeHashtag = (s: string) =>
+  s.trim().replace(/^#+/, "").replace(/\s+/g, "").toLowerCase();
 
 function createLog() {
   const map = new Map<IssueCode, Issue>();
@@ -281,7 +281,11 @@ export function parseStatsFile(text: string): ParseResult {
   }
   const hashtags = cleanHashtags(raw.hashtags, latest, log);
 
-  if (Object.keys(followers).length === 0 && Object.keys(posts).length === 0 && hashtags.length === 0) {
+  if (
+    Object.keys(followers).length === 0 &&
+    Object.keys(posts).length === 0 &&
+    hashtags.length === 0
+  ) {
     return { kind: "error", error: "empty", issues: log.list() };
   }
 
@@ -329,8 +333,10 @@ export function planImport(data: ParsedStats, account: Account): ImportPlan {
   /* "Data as of" can't be earlier than the newest post it contains */
   const declared = data.dataAsOf ?? todayISO();
   let newest = "";
-  for (const p of PLATFORMS) for (const post of posts[p]) if (post.date > newest) newest = post.date;
-  for (const h of nextHashtags) for (const post of h.posts) if (post.date > newest) newest = post.date;
+  for (const p of PLATFORMS)
+    for (const post of posts[p]) if (post.date > newest) newest = post.date;
+  for (const h of nextHashtags)
+    for (const post of h.posts) if (post.date > newest) newest = post.date;
   const dataAsOf = newest > declared ? newest : declared;
 
   const platforms: PlatformPlan[] = PLATFORMS.flatMap((p) => {
@@ -389,10 +395,13 @@ export function statsTemplate(account: Account): string {
     ];
   }
 
-  const tags = account.hashtags.length > 0 ? account.hashtags.slice(0, 2).map((h) => h.tag) : ["yourhashtag"];
+  const tags =
+    account.hashtags.length > 0 ? account.hashtags.slice(0, 2).map((h) => h.tag) : ["yourhashtag"];
   const hashtags = tags.map((tag) => ({
     tag,
-    posts: [{ platform: "tt", creator: "@creator", views: 0, date: "YYYY-MM-DD", url: "https://..." }],
+    posts: [
+      { platform: "tt", creator: "@creator", views: 0, date: "YYYY-MM-DD", url: "https://..." },
+    ],
   }));
 
   return JSON.stringify(

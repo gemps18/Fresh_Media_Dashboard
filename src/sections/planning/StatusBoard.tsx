@@ -20,7 +20,8 @@ export default function StatusBoard() {
     if (next) updateIdea(idea.id, { stage: next });
   };
 
-  const arrow = "rounded-full p-1.5 text-muted hover:bg-canvas hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent";
+  const arrow =
+    "rounded-full p-1.5 text-muted hover:bg-canvas hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent";
 
   return (
     <Card>
@@ -31,9 +32,14 @@ export default function StatusBoard() {
           return (
             <section key={stage} className="rounded-2xl bg-canvas p-3">
               <div className="mb-3 flex items-center gap-2 px-1">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STAGE_COLOR[stage] }} />
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: STAGE_COLOR[stage] }}
+                />
                 <h4 className="text-sm font-semibold">{t(`planner.stages.${stage}`)}</h4>
-                <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs text-muted">{items.length}</span>
+                <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs text-muted">
+                  {items.length}
+                </span>
               </div>
               {items.length === 0 ? (
                 <p className="px-1 py-3 text-xs text-muted">{t("film.trackerEmpty")}</p>
@@ -44,7 +50,7 @@ export default function StatusBoard() {
                       <button
                         type="button"
                         onClick={() => setSelected(idea.id)}
-                        className="mb-2 block w-full text-left text-sm font-medium leading-snug hover:text-primary"
+                        className="mb-2 block w-full text-left text-sm leading-snug font-medium hover:text-primary"
                       >
                         {idea.title || t("planner.untitled")}
                       </button>

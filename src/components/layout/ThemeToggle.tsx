@@ -8,7 +8,12 @@ export default function ThemeToggle() {
   const toggleTheme = useUiStore((s) => s.toggleTheme);
 
   return (
-    <button type="button" onClick={toggleTheme} aria-label={t("topbar.theme")} className="rounded-full p-1.5 hover:bg-canvas">
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={t("topbar.theme")}
+      className="rounded-full p-1.5 hover:bg-canvas"
+    >
       {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </button>
   );

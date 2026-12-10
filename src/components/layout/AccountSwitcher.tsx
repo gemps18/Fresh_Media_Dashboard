@@ -12,7 +12,7 @@ export default function AccountSwitcher({ collapsed }: { collapsed: boolean }) {
 
   return (
     <div className="px-2 pb-2">
-      <label className="has-[:focus-visible]:ring-primary relative block rounded-full has-[:focus-visible]:ring-2">
+      <label className="relative block rounded-full has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary">
         <span className="sr-only">{t("account.switch")}</span>
         <div
           className={clsx(
@@ -23,10 +23,17 @@ export default function AccountSwitcher({ collapsed }: { collapsed: boolean }) {
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-white">
             {active.name.charAt(0)}
           </span>
-          <span className={clsx("min-w-0 flex-1 truncate text-sm font-medium", collapsed && "md:hidden")}>
+          <span
+            className={clsx(
+              "min-w-0 flex-1 truncate text-sm font-medium",
+              collapsed && "md:hidden",
+            )}
+          >
             {active.name}
           </span>
-          <ChevronsUpDown className={clsx("h-4 w-4 shrink-0 text-muted", collapsed && "md:hidden")} />
+          <ChevronsUpDown
+            className={clsx("h-4 w-4 shrink-0 text-muted", collapsed && "md:hidden")}
+          />
         </div>
         {/* Invisible native select on top: accessible, and works on phones */}
         <select

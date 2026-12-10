@@ -69,7 +69,12 @@ export function trendData(
   const byCreator = new Map<string, Creator>();
   for (const p of posts) {
     const key = `${p.creator}|${p.platform}`;
-    const c = byCreator.get(key) ?? { creator: p.creator, platform: p.platform, views: 0, postCount: 0 };
+    const c = byCreator.get(key) ?? {
+      creator: p.creator,
+      platform: p.platform,
+      views: 0,
+      postCount: 0,
+    };
     c.views += p.views;
     c.postCount += 1;
     byCreator.set(key, c);

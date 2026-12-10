@@ -3,6 +3,7 @@ import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useAccountStore } from "@/store/useAccountStore";
 import { usePlannerStore } from "@/store/usePlannerStore";
 import { PLATFORM_META } from "@/lib/platforms";
@@ -15,9 +16,10 @@ export default function AccountList() {
   const setActive = useAccountStore((s) => s.setActiveAccount);
   const removeAccount = useAccountStore((s) => s.removeAccount);
   const removeAccountData = usePlannerStore((s) => s.removeAccountData);
-  const [confirming, setConfirming] = useState<string | null>(null);
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   const onlyOne = accounts.length <= 1;
+  const confirming = accounts.find((a) => a.id === confirmingId);
 
   return (
     <Card>
@@ -71,7 +73,7 @@ export default function AccountList() {
                   )}
                   <button
                     type="button"
-                    onClick={() => setConfirming(a.id)}
+                    onClick={() => setConfirmingId(a.id)}
                     disabled={onlyOne}
                     title={onlyOne ? t("settings.lastAccount") : t("settings.remove")}
                     aria-label={`${t("settings.remove")} ${a.name}`}
@@ -81,34 +83,25 @@ export default function AccountList() {
                   </button>
                 </div>
               </div>
-
-              {confirming === a.id && (
-                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-surface pt-4 text-sm">
-                  <p className="min-w-[200px] flex-1">{t("settings.removeConfirm", { name: a.name })}</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      removeAccountData(a.id);
-                      removeAccount(a.id);
-                      setConfirming(null);
-                    }}
-                    className="rounded-full bg-danger px-4 py-1.5 font-medium text-white"
-                  >
-                    {t("settings.removeYes")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirming(null)}
-                    className="rounded-full bg-surface px-4 py-1.5 font-medium"
-                  >
-                    {t("settings.cancel")}
-                  </button>
-                </div>
-              )}
             </li>
           );
         })}
       </ul>
+
+      <ConfirmDialog
+        open={confirming !== undefined}
+        title={t("settings.removeTitle", { name: confirming?.name ?? "" })}
+        message={t("settings.removeBody")}
+        confirmLabel={t("settings.removeYes")}
+        onConfirm={() => {
+          if (confirming) {
+            removeAccountData(confirming.id);
+            removeAccount(confirming.id);
+          }
+          setConfirmingId(null);
+        }}
+        onCancel={() => setConfirmingId(null)}
+      />
     </Card>
   );
 }

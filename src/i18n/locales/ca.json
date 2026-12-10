@@ -1,11 +1,21 @@
 {
   "app": { "name": "Fresh Media", "title": "Tauler de Fresh Media" },
   "nav": {
-    "groups": { "analytics": "Analítica", "planner": "Planificador de contingut", "trends": "Tendències" },
-    "overview": "Resum", "platforms": "Plataformes", "posts": "Publicacions",
-    "ideas": "Idees", "research": "Recerca", "develop": "Desenvolupament",
-    "film": "Rodatge", "calendar": "Calendari",
-    "trends": "Temes del moment", "settings": "Configuració"
+    "groups": {
+      "analytics": "Analítica",
+      "planner": "Planificador de contingut",
+      "trends": "Tendències"
+    },
+    "overview": "Resum",
+    "platforms": "Plataformes",
+    "posts": "Publicacions",
+    "ideas": "Idees",
+    "research": "Recerca",
+    "develop": "Desenvolupament",
+    "film": "Rodatge",
+    "calendar": "Calendari",
+    "trends": "Temes del moment",
+    "settings": "Configuració"
   },
   "account": { "switch": "Canvia de compte" },
   "topbar": {
@@ -18,7 +28,7 @@
     "more": "Més"
   },
   "placeholder": "Aquesta secció està a punt per construir-se. Compte actiu:",
-    "overview": {
+  "overview": {
     "dataAsOf": "Dades a {{date}}",
     "followers": "Seguidors de {{platform}}",
     "totalViews": "Visualitzacions, últims 30 dies",
@@ -37,7 +47,7 @@
     "notesPlaceholder": "Què funciona? Què hauríem de gravar aquesta setmana?",
     "noData": "Aquest compte encara no té publicacions. Importa estadístiques per veure els gràfics."
   },
-    "platforms": {
+  "platforms": {
     "followers": "Seguidors",
     "subscribers": "Subscriptors",
     "postsAnalysed": "Publicacions analitzades",
@@ -66,7 +76,7 @@
       "weakFormat": "Les publicacions de tipus {{type}} tenen una mitjana de només {{views}} visualitzacions, el teu format més feble."
     }
   },
-    "metrics": {
+  "metrics": {
     "date": "Data",
     "views": "Visualitzacions",
     "likes": "M'agrada",
@@ -79,7 +89,8 @@
     "errorTitle": "Aquesta pàgina ha tingut un problema",
     "errorBody": "La teva feina desada no s'ha modificat. Torna-ho a provar o torna al Resum.",
     "retry": "Torna-ho a provar",
-    "backToOverview": "Torna al Resum"
+    "backToOverview": "Torna al Resum",
+    "cancel": "Cancel·la"
   },
   "posts": {
     "searchPlaceholder": "Cerca publicacions...",
@@ -100,7 +111,7 @@
     "verdictBelow": "Per sota de la mitjana: aquesta publicació va obtenir un {{pct}} menys de visualitzacions que una publicació típica de {{platform}}.",
     "verdictInline": "En línia amb la teva publicació mitjana de {{platform}}."
   },
-    "trends": {
+  "trends": {
     "manage": "Gestiona els hashtags",
     "searchPlaceholder": "Cerca hashtags o creadors...",
     "all": "Totes",
@@ -132,7 +143,7 @@
     "duplicate": "Ja segueixes aquest hashtag.",
     "refreshNote": "Editar aquesta llista només canvia el que se segueix. Els nous resultats arriben a la propera actualització."
   },
-    "planner": {
+  "planner": {
     "untitled": "Idea sense títol",
     "quickTitle": "Quina és la idea?",
     "quickHook": "Ganxo inicial (opcional)",
@@ -199,7 +210,7 @@
     "currentHook": "Ganxo actual",
     "delete": "Elimina"
   },
-    "develop": {
+  "develop": {
     "summary": "Progrés",
     "stageNow": "Etapa",
     "startScripting": "Comença el guió",
@@ -267,7 +278,7 @@
     "trackerEmpty": "Res per aquí.",
     "trackerNote": "Les idees en Idea, Guió o Revisió no es mostren. Canvia'n l'etapa a Idees."
   },
-    "calendar": {
+  "calendar": {
     "views": "Vistes del calendari",
     "month": "Mes",
     "board": "Tauler",
@@ -293,7 +304,7 @@
     "openNotion": "Obre a Notion",
     "notionHint": "Afegeix l'enllaç de Notion a Configuració per mostrar aquí un botó Obre a Notion."
   },
-    "settings": {
+  "settings": {
     "accounts": "Comptes",
     "accountsHint": "La teva marca i els teus clients. Totes les pàgines mostren el compte actiu.",
     "active": "Actiu",
@@ -303,6 +314,8 @@
     "lastAccount": "Necessites almenys un compte.",
     "removeConfirm": "Vols eliminar {{name}}? També s'esborraran les seves idees, recerca, guions i notes.",
     "removeYes": "Sí, elimina",
+    "removeTitle": "Vols eliminar {{name}}?",
+    "removeBody": "També s'esborraran les seves idees, recerca, guions i notes. No es pot desfer.",
     "cancel": "Cancel·la",
     "editTitle": "Edita {{name}}",
     "addTitle": "Afegeix un compte",
@@ -346,51 +359,55 @@
       }
     }
   },
-      "import": {
-      "title": "Importa estadístiques",
-      "hint": "Carrega xifres reals en un compte des d'un fitxer d'estadístiques. Es reemplacen els seguidors, les publicacions i els resultats dels hashtags; les teves idees, notes i hashtags seguits no es toquen.",
-      "target": "Importa a",
-      "choose": "Tria un fitxer d'estadístiques",
-      "template": "Baixa la plantilla",
-      "promptTitle": "Prompt per a Claude",
-      "promptHint": "Quan hagis reunit les dades a Claude (Apify, Claude in Chrome o exportacions), enganxa aquest prompt per obtenir un fitxer amb el format correcte. El prompt està en anglès.",
-      "promptLabel": "Prompt per a Claude",
-      "copy": "Copia el prompt",
-      "copied": "Copiat.",
-      "copyFail": "No s'ha pogut copiar automàticament. Selecciona el text de dalt i copia'l.",
-      "previewTitle": "A punt per importar a {{name}}",
-      "asOf": "Dades a {{date}}",
-      "raised": "avançada per coincidir amb la publicació més recent",
-      "colPlatform": "Plataforma",
-      "colFollowers": "Seguidors",
-      "colPosts": "Publicacions noves",
-      "colReplaces": "Reemplaça",
-      "colPeriod": "Període",
-      "keptNote": "El que no sigui al fitxer es queda com està.",
-      "noHandle": "{{platform}} no té usuari en aquest compte, així que les seves dades no es mostraran fins que n'afegeixis un a dalt.",
-      "hashtagsLine": "Hashtags: {{updated}} actualitzats, {{added}} nous, {{kept}} sense canvis.",
-      "hashtagSkipped": "S'han ometut {{n}} publicacions de hashtags perquè la seva plataforma no se segueix per a aquell hashtag.",
-      "issuesTitle": "Omès en llegir el fitxer",
-      "confirm": "Importa a {{name}}",
-      "cancel": "Cancel·la",
-      "done": "Estadístiques importades a {{name}}. Dades a {{date}}.",
-      "issues": {
-        "badPost": "Entrades que no són publicacions: {{n}}",
-        "badDate": "Data absent o no vàlida: {{n}}",
-        "futureDate": "Data en el futur: {{n}}",
-        "noViews": "Sense visualitzacions: {{n}}",
-        "duplicate": "Duplicats: {{n}}",
-        "badHashtagPost": "Publicacions de hashtags sense plataforma, creador, data o visualitzacions: {{n}}",
-        "truncated": "Llistes retallades a les més recents: {{n}}"
-      },
-      "errors": {
-        "tooBig": "Aquest fitxer és massa gran per ser d'estadístiques.",
-        "readFail": "No s'ha pogut llegir el fitxer.",
-        "notJson": "Aquest fitxer no és un JSON vàlid.",
-        "notStats": "Aquest no és un fitxer d'estadístiques de Fresh Media. Baixa la plantilla per veure'n el format.",
-        "isBackup": "És una còpia de seguretat completa. Fes servir Importa una còpia a Còpia de seguretat i restauració.",
-        "newer": "Aquest fitxer prové d'una versió més recent del tauler.",
-        "empty": "No s'ha pogut importar res d'aquest fitxer."
-      }
+  "import": {
+    "title": "Importa estadístiques",
+    "hint": "Carrega xifres reals en un compte des d'un fitxer d'estadístiques. Es reemplacen els seguidors, les publicacions i els resultats dels hashtags; les teves idees, notes i hashtags seguits no es toquen.",
+    "target": "Importa a",
+    "choose": "Tria un fitxer d'estadístiques",
+    "template": "Baixa la plantilla",
+    "promptTitle": "Prompt per a Claude",
+    "promptHint": "Quan hagis reunit les dades a Claude (Apify, Claude in Chrome o exportacions), enganxa aquest prompt per obtenir un fitxer amb el format correcte. El prompt està en anglès.",
+    "promptLabel": "Prompt per a Claude",
+    "copy": "Copia el prompt",
+    "copied": "Copiat.",
+    "copyFail": "No s'ha pogut copiar automàticament. Selecciona el text de dalt i copia'l.",
+    "previewTitle": "A punt per importar a {{name}}",
+    "asOf": "Dades a {{date}}",
+    "raised": "avançada per coincidir amb la publicació més recent",
+    "colPlatform": "Plataforma",
+    "colFollowers": "Seguidors",
+    "colPosts": "Publicacions noves",
+    "colReplaces": "Reemplaça",
+    "colPeriod": "Període",
+    "keptNote": "El que no sigui al fitxer es queda com està.",
+    "noHandle": "{{platform}} no té usuari en aquest compte, així que les seves dades no es mostraran fins que n'afegeixis un a dalt.",
+    "hashtagsLine": "Hashtags: {{updated}} actualitzats, {{added}} nous, {{kept}} sense canvis.",
+    "hashtagSkipped": "S'han ometut {{n}} publicacions de hashtags perquè la seva plataforma no se segueix per a aquell hashtag.",
+    "issuesTitle": "Omès en llegir el fitxer",
+    "confirm": "Importa a {{name}}",
+    "cancel": "Cancel·la",
+    "done": "Estadístiques importades a {{name}}. Dades a {{date}}.",
+    "issues": {
+      "badPost": "Entrades que no són publicacions: {{n}}",
+      "badDate": "Data absent o no vàlida: {{n}}",
+      "futureDate": "Data en el futur: {{n}}",
+      "noViews": "Sense visualitzacions: {{n}}",
+      "duplicate": "Duplicats: {{n}}",
+      "badHashtagPost": "Publicacions de hashtags sense plataforma, creador, data o visualitzacions: {{n}}",
+      "truncated": "Llistes retallades a les més recents: {{n}}"
+    },
+    "errors": {
+      "tooBig": "Aquest fitxer és massa gran per ser d'estadístiques.",
+      "readFail": "No s'ha pogut llegir el fitxer.",
+      "notJson": "Aquest fitxer no és un JSON vàlid.",
+      "notStats": "Aquest no és un fitxer d'estadístiques de Fresh Media. Baixa la plantilla per veure'n el format.",
+      "isBackup": "És una còpia de seguretat completa. Fes servir Importa una còpia a Còpia de seguretat i restauració.",
+      "newer": "Aquest fitxer prové d'una versió més recent del tauler.",
+      "empty": "No s'ha pogut importar res d'aquest fitxer."
     }
+  },
+  "empty": {
+    "noHandles": "{{name}} encara no té usuaris de xarxes. Afegeix-ne almenys un a Configuració per començar a fer servir les pàgines d'analítica.",
+    "addHandle": "Afegeix usuaris"
+  }
 }

@@ -58,4 +58,6 @@ export const viewsInLastDays = (a: Account, days: number) =>
   }, 0);
 
 export const topPosts = (a: Account, n = 5) =>
-  allPosts(a).sort((x, y) => y.views - x.views).slice(0, n);
+  allPosts(a)
+    .sort((x, y) => y.views - x.views)
+    .slice(0, n);

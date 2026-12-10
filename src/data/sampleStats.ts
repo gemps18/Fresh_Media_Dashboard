@@ -63,9 +63,18 @@ export function makePosts(
 }
 
 const creators = [
-  "@glowwithmia", "@thecontentlab", "@urbanfeed", "@dailydose.studio",
-  "@marketingmaya", "@pixelandpine", "@brandbuilder", "@scrollstoppers",
-  "@nina.creates", "@hookhaus", "@thesocialdesk", "@loopandlight",
+  "@glowwithmia",
+  "@thecontentlab",
+  "@urbanfeed",
+  "@dailydose.studio",
+  "@marketingmaya",
+  "@pixelandpine",
+  "@brandbuilder",
+  "@scrollstoppers",
+  "@nina.creates",
+  "@hookhaus",
+  "@thesocialdesk",
+  "@loopandlight",
 ];
 
 /* Top recent posts for one hashtag, spread over the last 90 days */

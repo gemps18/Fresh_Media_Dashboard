@@ -15,7 +15,7 @@ export default function BottomTabBar() {
   return (
     <nav
       aria-label={t("topbar.quickNav")}
-      className="border-canvas bg-surface fixed inset-x-0 bottom-0 z-20 flex border-t pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-canvas bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {mobileTabs.map((item) => {
         const active = activeSection === item.id;

@@ -11,8 +11,7 @@ export interface InsightFormat {
   day: (mondayIndex: number) => string;
 }
 
-export const mean = (xs: number[]) =>
-  xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
+export const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
 const median = (xs: number[]) => {
   if (!xs.length) return 0;
@@ -41,9 +40,7 @@ export function platformInsights(posts: Post[], f: InsightFormat) {
   /* Best and worst weekday (only weekdays with at least 2 posts count) */
   const byDay: number[][] = Array.from({ length: 7 }, () => []);
   posts.forEach((p) => byDay[weekdayIndex(p.date)].push(p.views));
-  const days = byDay
-    .map((v, i) => ({ i, avg: mean(v), n: v.length }))
-    .filter((d) => d.n >= 2);
+  const days = byDay.map((v, i) => ({ i, avg: mean(v), n: v.length })).filter((d) => d.n >= 2);
   const bestDay = days.length >= 3 ? days.reduce((a, b) => (b.avg > a.avg ? b : a)) : null;
   const worstDay = days.length >= 3 ? days.reduce((a, b) => (b.avg < a.avg ? b : a)) : null;
 

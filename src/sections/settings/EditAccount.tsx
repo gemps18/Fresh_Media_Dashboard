@@ -36,7 +36,9 @@ function EditForm({ account }: { account: Account }) {
 
   return (
     <Card>
-      <h3 className="mb-5 text-xl font-semibold">{t("settings.editTitle", { name: account.name })}</h3>
+      <h3 className="mb-5 text-xl font-semibold">
+        {t("settings.editTitle", { name: account.name })}
+      </h3>
       <form onSubmit={onSubmit} noValidate>
         <AccountFields draft={draft} onChange={change} idPrefix="edit" />
         <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -32,8 +32,7 @@ export const useUiStore = create<UiState>()(
       setSection: (id) => set({ activeSection: id, mobileMenuOpen: false }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
-      toggleTheme: () =>
-        set((s) => ({ theme: s.theme === "light" ? "dark" : "light" })),
+      toggleTheme: () => set((s) => ({ theme: s.theme === "light" ? "dark" : "light" })),
       setSelectedIdea: (id) => set({ selectedIdeaId: id }),
     }),
     {

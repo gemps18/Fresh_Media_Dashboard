@@ -64,7 +64,7 @@ export default function AccountFields({
                 {PLATFORM_META[p].name}
               </span>
               <span className="relative block">
-                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted">
+                <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted">
                   @
                 </span>
                 <input
@@ -76,7 +76,7 @@ export default function AccountFields({
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  className={`${base} pl-8 pr-4`}
+                  className={`${base} pr-4 pl-8`}
                 />
               </span>
             </label>

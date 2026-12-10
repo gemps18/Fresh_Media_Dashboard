@@ -1,5 +1,10 @@
 import {
-  Bookmark, CalendarDays, Eye, Heart, MessageCircle, Share2,
+  Bookmark,
+  CalendarDays,
+  Eye,
+  Heart,
+  MessageCircle,
+  Share2,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";

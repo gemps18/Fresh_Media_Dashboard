@@ -23,7 +23,7 @@
 
 /* Dark theme overrides */
 .dark {
-    color-scheme: dark;
+  color-scheme: dark;
   --canvas: #25252c;
   --surface: #181a1e;
   --ink: #fbfbfb;

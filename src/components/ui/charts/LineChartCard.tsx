@@ -1,6 +1,12 @@
 import {
-  CartesianGrid, Legend, Line, LineChart,
-  ResponsiveContainer, Tooltip, XAxis, YAxis,
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from "recharts";
 import Card from "../Card";
 
@@ -19,7 +25,14 @@ interface Props {
   className?: string;
 }
 
-export default function LineChartCard({ title, data, xKey, series, formatValue, className }: Props) {
+export default function LineChartCard({
+  title,
+  data,
+  xKey,
+  series,
+  formatValue,
+  className,
+}: Props) {
   return (
     <Card className={className}>
       <h3 className="mb-4 text-xl font-semibold">{title}</h3>
@@ -27,7 +40,12 @@ export default function LineChartCard({ title, data, xKey, series, formatValue, 
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 5, right: 10, bottom: 0, left: 0 }}>
             <CartesianGrid stroke="var(--canvas)" vertical={false} />
-            <XAxis dataKey={xKey} tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis
+              dataKey={xKey}
+              tick={{ fill: "var(--muted)", fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
             <YAxis
               width={48}
               tick={{ fill: "var(--muted)", fontSize: 12 }}

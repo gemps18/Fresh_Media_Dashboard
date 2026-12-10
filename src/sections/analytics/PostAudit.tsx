@@ -57,10 +57,12 @@ function AuditBody({ post, peers }: { post: PostWithPlatform; peers: Post[] }) {
         <div className="mb-2 flex items-center gap-2 text-sm text-muted">
           <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: meta.color }} />
           {meta.name}
-          {post.type && <span className="rounded-full bg-canvas px-2 py-0.5 text-xs">{post.type}</span>}
+          {post.type && (
+            <span className="rounded-full bg-canvas px-2 py-0.5 text-xs">{post.type}</span>
+          )}
           <span>· {date(post.date)}</span>
         </div>
-        <p className="font-medium leading-snug">{post.caption}</p>
+        <p className="leading-snug font-medium">{post.caption}</p>
         {post.url !== "#" && (
           <a
             href={post.url}

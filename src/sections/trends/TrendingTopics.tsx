@@ -83,19 +83,25 @@ export default function TrendingTopics() {
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <label className="relative block w-full sm:max-w-xs">
           <span className="sr-only">{t("trends.searchPlaceholder")}</span>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("trends.searchPlaceholder")}
-            className="h-10 w-full rounded-full bg-surface pl-10 pr-4 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
+            className="h-10 w-full rounded-full bg-surface pr-4 pl-10 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/40"
           />
         </label>
 
         <div className="flex flex-wrap gap-2">
           {PLATFORM_OPTIONS.map((p) => (
-            <button key={p} type="button" aria-pressed={platform === p} onClick={() => setPlatform(p)} className={chip(platform === p)}>
+            <button
+              key={p}
+              type="button"
+              aria-pressed={platform === p}
+              onClick={() => setPlatform(p)}
+              className={chip(platform === p)}
+            >
               {p !== "all" && (
                 <span
                   className="h-2.5 w-2.5 rounded-full ring-2 ring-white/70"
@@ -109,7 +115,13 @@ export default function TrendingTopics() {
 
         <div className="flex flex-wrap gap-2">
           {DAY_OPTIONS.map((d) => (
-            <button key={d} type="button" aria-pressed={days === d} onClick={() => setDays(d)} className={chip(days === d)}>
+            <button
+              key={d}
+              type="button"
+              aria-pressed={days === d}
+              onClick={() => setDays(d)}
+              className={chip(days === d)}
+            >
               {t("trends.lastDays", { count: d })}
             </button>
           ))}
@@ -166,7 +178,10 @@ export default function TrendingTopics() {
               <h3 className="mb-2 text-xl font-semibold">{t("trends.topPosts")}</h3>
               <ul>
                 {topPosts.map((p, i) => (
-                  <li key={`${p.tag}-${p.creator}-${p.date}-${i}`} className="flex items-center gap-3 border-b border-canvas/60 py-3 last:border-0">
+                  <li
+                    key={`${p.tag}-${p.creator}-${p.date}-${i}`}
+                    className="flex items-center gap-3 border-b border-canvas/60 py-3 last:border-0"
+                  >
                     <span className="w-5 text-sm text-muted">{i + 1}</span>
                     <Dot platform={p.platform} />
                     <div className="min-w-0 flex-1">
@@ -177,7 +192,12 @@ export default function TrendingTopics() {
                     </div>
                     <span className="text-sm font-medium">{compact(p.views)}</span>
                     {p.url !== "#" && (
-                      <a href={p.url} target="_blank" rel="noreferrer" className="text-muted hover:text-primary">
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-muted hover:text-primary"
+                      >
                         <ExternalLink className="h-4 w-4" />
                       </a>
                     )}
@@ -190,7 +210,10 @@ export default function TrendingTopics() {
               <h3 className="mb-2 text-xl font-semibold">{t("trends.topCreators")}</h3>
               <ul>
                 {topCreators.map((c, i) => (
-                  <li key={`${c.creator}-${c.platform}`} className="flex items-center gap-3 border-b border-canvas/60 py-3 last:border-0">
+                  <li
+                    key={`${c.creator}-${c.platform}`}
+                    className="flex items-center gap-3 border-b border-canvas/60 py-3 last:border-0"
+                  >
                     <span className="w-5 text-sm text-muted">{i + 1}</span>
                     <Dot platform={c.platform} />
                     <div className="min-w-0 flex-1">
