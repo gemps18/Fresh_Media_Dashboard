@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Shell from "@/components/layout/Shell";
+import AuthGate from "@/components/auth/AuthGate";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import SectionError from "@/components/ui/SectionError";
 import { sections } from "@/sections";
@@ -23,11 +24,13 @@ export default function App() {
   const Section = sections[activeSection] ?? sections.overview;
 
   return (
-    <Shell>
-      {/* key: moving to another page always starts with a fresh, un-crashed boundary */}
-      <ErrorBoundary key={activeSection} fallback={(reset) => <SectionError onRetry={reset} />}>
-        <Section />
-      </ErrorBoundary>
-    </Shell>
+    <AuthGate>
+      <Shell>
+        {/* key: moving to another page always starts with a fresh, un-crashed boundary */}
+        <ErrorBoundary key={activeSection} fallback={(reset) => <SectionError onRetry={reset} />}>
+          <Section />
+        </ErrorBoundary>
+      </Shell>
+    </AuthGate>
   );
 }

@@ -315,7 +315,7 @@
     "removeConfirm": "¿Eliminar {{name}}? También se borrarán sus ideas, investigación, guiones y notas.",
     "removeYes": "Sí, eliminar",
     "removeTitle": "¿Eliminar {{name}}?",
-    "removeBody": "También se borrarán sus ideas, investigación, guiones y notas. No se puede deshacer.",
+    "removeBody": "También se borrarán sus ideas, investigación, guiones y notas, para todo el equipo. No se puede deshacer.",
     "cancel": "Cancelar",
     "editTitle": "Editar {{name}}",
     "addTitle": "Añadir una cuenta",
@@ -341,12 +341,12 @@
     },
     "backup": {
       "title": "Copia de seguridad y restauración",
-      "hint": "Tus cuentas, ideas, investigación, guiones y notas se guardan solo en este navegador. Exporta una copia de vez en cuando e impórtala para llevar tu trabajo a otro ordenador.",
+      "hint": "Tus cuentas, ideas, investigación, guiones y notas se guardan en la base de datos del equipo. Exporta una copia de vez en cuando para tus propios archivos.",
       "export": "Exportar copia",
       "import": "Importar copia",
       "pendingTitle": "¿Reemplazar todo con esta copia?",
       "summary": "Cuentas: {{accounts}} · Ideas: {{ideas}} · Exportada: {{date}}",
-      "pendingWarn": "Al importar se reemplazan todas las cuentas, ideas y notas que hay ahora en este panel.",
+      "pendingWarn": "Al importar se reemplazan todas las cuentas, ideas y notas de este panel, para todo el equipo.",
       "replace": "Reemplazar todo",
       "done": "Copia importada.",
       "errors": {
@@ -409,5 +409,28 @@
   "empty": {
     "noHandles": "{{name}} aún no tiene usuarios de redes. Añade al menos uno en Ajustes para empezar a usar las páginas de analítica.",
     "addHandle": "Añadir usuarios"
+  },
+  "auth": {
+    "title": "Iniciar sesión",
+    "subtitle": "Usa la cuenta que tu equipo ha creado para ti.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión",
+    "submitting": "Iniciando sesión...",
+    "error": "El correo o la contraseña no son correctos.",
+    "signOut": "Cerrar sesión",
+    "signedInAs": "Sesión iniciada como {{email}}",
+    "loading": "Cargando...",
+    "notConfigured": "El panel aún no está conectado a su base de datos.",
+    "notConfiguredHint": "Añade VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY a .env.local, o a las variables del alojamiento, y reinicia o vuelve a desplegar."
+  },
+  "sync": {
+    "saved": "Guardado",
+    "saving": "Guardando...",
+    "error": "Sin guardar, reintentando",
+    "loading": "Cargando tu espacio de trabajo...",
+    "loadError": "No se pudo cargar tu espacio de trabajo",
+    "loadErrorHint": "Comprueba tu conexión e inténtalo de nuevo. Si sigue ocurriendo, puede que falten las tablas de la base de datos o sus permisos.",
+    "retry": "Reintentar"
   }
 }

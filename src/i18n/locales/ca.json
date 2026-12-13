@@ -315,7 +315,7 @@
     "removeConfirm": "Vols eliminar {{name}}? També s'esborraran les seves idees, recerca, guions i notes.",
     "removeYes": "Sí, elimina",
     "removeTitle": "Vols eliminar {{name}}?",
-    "removeBody": "També s'esborraran les seves idees, recerca, guions i notes. No es pot desfer.",
+    "removeBody": "També s'esborraran les seves idees, recerca, guions i notes, per a tot l'equip. No es pot desfer.",
     "cancel": "Cancel·la",
     "editTitle": "Edita {{name}}",
     "addTitle": "Afegeix un compte",
@@ -341,12 +341,12 @@
     },
     "backup": {
       "title": "Còpia de seguretat i restauració",
-      "hint": "Els teus comptes, idees, recerca, guions i notes es desen només en aquest navegador. Exporta una còpia de tant en tant i importa-la per portar la feina a un altre ordinador.",
+      "hint": "Els teus comptes, idees, recerca, guions i notes es desen a la base de dades de l'equip. Exporta una còpia de tant en tant per als teus propis arxius.",
       "export": "Exporta la còpia",
       "import": "Importa una còpia",
       "pendingTitle": "Vols reemplaçar-ho tot amb aquesta còpia?",
       "summary": "Comptes: {{accounts}} · Idees: {{ideas}} · Exportada: {{date}}",
-      "pendingWarn": "En importar es reemplacen tots els comptes, idees i notes que hi ha ara en aquest tauler.",
+      "pendingWarn": "En importar es reemplacen tots els comptes, idees i notes d'aquest tauler, per a tot l'equip.",
       "replace": "Reemplaça-ho tot",
       "done": "Còpia importada.",
       "errors": {
@@ -409,5 +409,28 @@
   "empty": {
     "noHandles": "{{name}} encara no té usuaris de xarxes. Afegeix-ne almenys un a Configuració per començar a fer servir les pàgines d'analítica.",
     "addHandle": "Afegeix usuaris"
+  },
+  "auth": {
+    "title": "Inicia la sessió",
+    "subtitle": "Fes servir el compte que el teu equip ha creat per a tu.",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "submit": "Inicia la sessió",
+    "submitting": "Iniciant la sessió...",
+    "error": "El correu o la contrasenya no són correctes.",
+    "signOut": "Tanca la sessió",
+    "signedInAs": "Sessió iniciada com a {{email}}",
+    "loading": "Carregant...",
+    "notConfigured": "El tauler encara no està connectat a la seva base de dades.",
+    "notConfiguredHint": "Afegeix VITE_SUPABASE_URL i VITE_SUPABASE_PUBLISHABLE_KEY a .env.local, o a les variables de l'allotjament, i reinicia o torna a desplegar."
+  },
+  "sync": {
+    "saved": "Desat",
+    "saving": "Desant...",
+    "error": "Sense desar, reintentant",
+    "loading": "Carregant el teu espai de treball...",
+    "loadError": "No s'ha pogut carregar el teu espai de treball",
+    "loadErrorHint": "Comprova la connexió i torna-ho a provar. Si continua passant, potser falten les taules de la base de dades o els seus permisos.",
+    "retry": "Torna-ho a provar"
   }
 }

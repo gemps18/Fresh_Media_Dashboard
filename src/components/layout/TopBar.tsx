@@ -1,9 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { Menu } from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
+import { supabase } from "@/lib/supabase";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useUiStore } from "@/store/useUiStore";
+import SyncStatus from "./SyncStatus";
 
 export default function TopBar() {
   const { t } = useTranslation();
@@ -11,6 +14,7 @@ export default function TopBar() {
   const setMobileOpen = useUiStore((s) => s.setMobileMenuOpen);
   const setSection = useUiStore((s) => s.setSection);
   const setPostsQuery = useUiStore((s) => s.setPostsQuery);
+  const session = useAuthStore((s) => s.session);
   const [text, setText] = useState("");
 
   const onMenu = () => {
@@ -48,8 +52,22 @@ export default function TopBar() {
       </form>
       <div className="mr-auto sm:hidden" />
 
+      <SyncStatus />
       <LanguageSwitcher />
       <ThemeToggle />
+      {session && (
+        <button
+          type="button"
+          onClick={() => {
+            void supabase?.auth.signOut();
+          }}
+          aria-label={t("auth.signOut")}
+          title={t("auth.signedInAs", { email: session.user.email ?? "" })}
+          className="rounded-full p-1.5 hover:bg-canvas"
+        >
+          <LogOut className="h-5 w-5" />
+        </button>
+      )}
       <img
         src="/assets/profile-1.jpg"
         alt=""

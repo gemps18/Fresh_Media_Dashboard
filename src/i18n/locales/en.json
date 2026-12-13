@@ -315,7 +315,7 @@
     "removeConfirm": "Remove {{name}}? Its ideas, research, scripts and notes are deleted too.",
     "removeYes": "Yes, remove",
     "removeTitle": "Remove {{name}}?",
-    "removeBody": "Its ideas, research, scripts and notes are deleted too. This can't be undone.",
+    "removeBody": "Its ideas, research, scripts and notes are deleted too, for everyone on the team. This can't be undone.",
     "cancel": "Cancel",
     "editTitle": "Edit {{name}}",
     "addTitle": "Add an account",
@@ -341,12 +341,12 @@
     },
     "backup": {
       "title": "Backup and restore",
-      "hint": "Your accounts, ideas, research, scripts and notes are saved in this browser only. Export a backup now and then, and import it to move your work to another computer.",
+      "hint": "Your accounts, ideas, research, scripts and notes are stored in the team database. Export a backup now and then for your own records.",
       "export": "Export backup",
       "import": "Import backup",
       "pendingTitle": "Replace everything with this backup?",
       "summary": "Accounts: {{accounts}} · Ideas: {{ideas}} · Exported: {{date}}",
-      "pendingWarn": "Importing replaces all the accounts, ideas and notes currently in this dashboard.",
+      "pendingWarn": "Importing replaces all the accounts, ideas and notes in this dashboard, for everyone on the team.",
       "replace": "Replace everything",
       "done": "Backup imported.",
       "errors": {
@@ -409,5 +409,28 @@
   "empty": {
     "noHandles": "{{name}} has no social handles yet. Add at least one in Settings to start using the analytics pages.",
     "addHandle": "Add handles"
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Use the account your team set up for you.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "error": "That email or password isn't right.",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {{email}}",
+    "loading": "Loading...",
+    "notConfigured": "The dashboard isn't connected to its database yet.",
+    "notConfiguredHint": "Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local, or to the hosting variables, then restart or redeploy."
+  },
+  "sync": {
+    "saved": "Saved",
+    "saving": "Saving...",
+    "error": "Not saved, retrying",
+    "loading": "Loading your workspace...",
+    "loadError": "Couldn't load your workspace",
+    "loadErrorHint": "Check your connection and try again. If it keeps happening, the database tables or their permissions may be missing.",
+    "retry": "Try again"
   }
 }

@@ -1,7 +1,24 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
 import type { Account } from "@/types";
-import { initialAccounts } from "@/data/accounts";
+
+/* Which account you have open is a personal choice, so it stays in this browser only */
+const ACTIVE_KEY = "fmd-active-account";
+
+const readActive = () => {
+  try {
+    return localStorage.getItem(ACTIVE_KEY) ?? "";
+  } catch {
+    return ""; // storage unavailable: start with the first account
+  }
+};
+
+const writeActive = (id: string) => {
+  try {
+    localStorage.setItem(ACTIVE_KEY, id);
+  } catch {
+    /* storage unavailable: the choice just won't be remembered */
+  }
+};
 
 interface AccountState {
   accounts: Account[];
@@ -12,30 +29,28 @@ interface AccountState {
   removeAccount: (id: string) => void;
 }
 
-export const useAccountStore = create<AccountState>()(
-  persist(
-    (set) => ({
-      accounts: initialAccounts,
-      activeAccountId: initialAccounts[0].id,
-      setActiveAccount: (id) => set({ activeAccountId: id }),
-      addAccount: (account) => set((s) => ({ accounts: [...s.accounts, account] })),
-      updateAccount: (id, patch) =>
-        set((s) => ({
-          accounts: s.accounts.map((a) => (a.id === id ? { ...a, ...patch } : a)),
-        })),
-      removeAccount: (id) =>
-        set((s) => {
-          if (s.accounts.length <= 1) return s; // always keep one account
-          const accounts = s.accounts.filter((a) => a.id !== id);
-          return {
-            accounts,
-            activeAccountId: s.activeAccountId === id ? accounts[0].id : s.activeAccountId,
-          };
-        }),
+/* The accounts themselves live in the database; src/lib/cloud.ts loads and saves them */
+export const useAccountStore = create<AccountState>()((set) => ({
+  accounts: [],
+  activeAccountId: readActive(),
+  setActiveAccount: (id) => {
+    writeActive(id);
+    set({ activeAccountId: id });
+  },
+  addAccount: (account) => set((s) => ({ accounts: [...s.accounts, account] })),
+  updateAccount: (id, patch) =>
+    set((s) => ({
+      accounts: s.accounts.map((a) => (a.id === id ? { ...a, ...patch } : a)),
+    })),
+  removeAccount: (id) =>
+    set((s) => {
+      if (s.accounts.length <= 1) return s; // always keep one account
+      const accounts = s.accounts.filter((a) => a.id !== id);
+      const activeAccountId = s.activeAccountId === id ? accounts[0].id : s.activeAccountId;
+      writeActive(activeAccountId);
+      return { accounts, activeAccountId };
     }),
-    { name: "fmd-accounts", version: 3 },
-  ),
-);
+}));
 
 /* Use this in any section to read the account that is currently selected */
 export const useActiveAccount = () =>

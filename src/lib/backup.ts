@@ -117,7 +117,7 @@ function cleanHashtag(v: unknown): TrackedHashtag | null {
   };
 }
 
-function cleanAccount(v: unknown): Account | null {
+export function cleanAccount(v: unknown): Account | null {
   if (!isRecord(v)) return null;
   const id = str(v.id).trim();
   const name = str(v.name).trim();
@@ -168,7 +168,7 @@ function cleanAccount(v: unknown): Account | null {
   };
 }
 
-function cleanIdea(v: unknown, accountIds: Set<string>): Idea | null {
+export function cleanIdea(v: unknown, accountIds: Set<string>): Idea | null {
   if (!isRecord(v)) return null;
   const id = str(v.id).trim();
   const accountId = str(v.accountId);

@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
 import type { Idea } from "@/types";
 import { useActiveAccount } from "./useAccountStore";
 
@@ -14,47 +13,43 @@ interface PlannerState {
   removeAccountData: (accountId: string) => void;
 }
 
-export const usePlannerStore = create<PlannerState>()(
-  persist(
-    (set) => ({
-      ideas: [],
-      notes: {},
-      addIdea: (accountId, title, hook = "") => {
-        const id = crypto.randomUUID();
-        const idea: Idea = {
-          id,
-          accountId,
-          title,
-          hook,
-          platforms: [],
-          priority: "medium",
-          stage: "idea",
-          tags: [],
-          research: [],
-          script: { hook: "", main: "", cta: "" },
-          caption: "",
-          shots: [],
-          createdAt: new Date().toISOString(),
-        };
-        set((s) => ({ ideas: [idea, ...s.ideas] }));
-        return id;
-      },
-      updateIdea: (id, patch) =>
-        set((s) => ({
-          ideas: s.ideas.map((i) => (i.id === id ? { ...i, ...patch } : i)),
-        })),
-      removeIdea: (id) => set((s) => ({ ideas: s.ideas.filter((i) => i.id !== id) })),
-      setNote: (accountId, text) => set((s) => ({ notes: { ...s.notes, [accountId]: text } })),
-      removeAccountData: (accountId) =>
-        set((s) => {
-          const notes = { ...s.notes };
-          delete notes[accountId];
-          return { ideas: s.ideas.filter((i) => i.accountId !== accountId), notes };
-        }),
+/* Ideas and notes live in the database; src/lib/cloud.ts loads and saves them */
+export const usePlannerStore = create<PlannerState>()((set) => ({
+  ideas: [],
+  notes: {},
+  addIdea: (accountId, title, hook = "") => {
+    const id = crypto.randomUUID();
+    const idea: Idea = {
+      id,
+      accountId,
+      title,
+      hook,
+      platforms: [],
+      priority: "medium",
+      stage: "idea",
+      tags: [],
+      research: [],
+      script: { hook: "", main: "", cta: "" },
+      caption: "",
+      shots: [],
+      createdAt: new Date().toISOString(),
+    };
+    set((s) => ({ ideas: [idea, ...s.ideas] }));
+    return id;
+  },
+  updateIdea: (id, patch) =>
+    set((s) => ({
+      ideas: s.ideas.map((i) => (i.id === id ? { ...i, ...patch } : i)),
+    })),
+  removeIdea: (id) => set((s) => ({ ideas: s.ideas.filter((i) => i.id !== id) })),
+  setNote: (accountId, text) => set((s) => ({ notes: { ...s.notes, [accountId]: text } })),
+  removeAccountData: (accountId) =>
+    set((s) => {
+      const notes = { ...s.notes };
+      delete notes[accountId];
+      return { ideas: s.ideas.filter((i) => i.accountId !== accountId), notes };
     }),
-    { name: "fmd-planner", version: 1 },
-  ),
-);
+}));
 
 /* The ideas of the account that is currently selected */
 export const useAccountIdeas = () => {
