@@ -76,7 +76,7 @@ grant select, insert, update, delete
 create table public.refresh_jobs (
   id uuid primary key default gen_random_uuid(),
   platform text not null,
-  kind text not null check (kind in ('details', 'posts')),
+  kind text not null check (kind in ('details', 'posts', 'hashtags')),
   account_ids text[] not null,
   apify_run_id text not null,
   status text not null default 'running'

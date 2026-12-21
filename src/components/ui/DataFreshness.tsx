@@ -30,7 +30,7 @@ export default function DataFreshness() {
   }, []);
 
   const { running, lastSaved, lastFailed } = accountRefreshState(jobs, account.id);
-  const canRefresh = Boolean(account.handles.ig?.trim());
+  const canRefresh = Boolean(account.handles.ig?.trim() || account.handles.tt?.trim());
   const busy = running || starting;
 
   let message: string | null = null;

@@ -437,7 +437,7 @@
   },
   "scraper": {
     "title": "Importa resultats de l'scraper",
-    "hint": "Carrega els resultats d'Apify directament al tauler, sense pas de conversió. Selecciona alhora el fitxer de perfils d'Instagram (per als seguidors) i el de publicacions. Cada perfil va al compte amb el mateix usuari d'Instagram, i les publicacions noves s'afegeixen a les que ja hi ha.",
+    "hint": "Carrega els resultats d'Apify directament al tauler, sense cap pas de conversió. Per a Instagram, selecciona alhora el fitxer de perfil (per als seguidors) i el de publicacions (per a les publicacions). Per a TikTok, selecciona el fitxer de vídeos del perfil. Cada perfil va al compte amb el mateix usuari en aquella plataforma, i les publicacions noves s'afegeixen a les que ja hi havia.",
     "choose": "Tria fitxers de l'scraper",
     "previewTitle": "A punt per importar",
     "includeCollabs": "Inclou les publicacions en col·laboració",
@@ -466,6 +466,19 @@
       "unrecognized": "Omeses, entrades no reconegudes: {{n}}"
     },
     "confirm": "Importa",
+    "tiktok": {
+      "previewTitle": "A punt per importar (TikTok)",
+      "includeAds": "Inclou anuncis",
+      "adsHint": "TikTok marca alguns vídeos com a anuncis. Per defecte s'exclouen, perquè les xifres descriguin el contingut orgànic del compte i no l'abast pagat.",
+      "colHandle": "Perfil de TikTok",
+      "colVideos": "Vídeos",
+      "breakdown": "{{videos}} vídeos · {{slideshows}} carrusels de fotos",
+      "colAds": "Anuncis",
+      "adsLeftOut": "{{count}} exclosos ({{views}} visualitzacions)",
+      "adsIncluded": "{{count}} inclosos",
+      "noMatch": "Cap compte fa servir aquest usuari. Afegeix-lo com a usuari de TikTok d'un compte i torna a importar.",
+      "hashtagSkipped": "Omesos, resultats d'etiquetes (vídeos d'altres creadors): {{n}}"
+    },
     "cancel": "Cancel·la",
     "done_one": "Importat a {{count}} compte.",
     "done_other": "Importat a {{count}} comptes.",
@@ -474,17 +487,18 @@
       "readFail": "No s'ha pogut llegir un fitxer.",
       "notJson": "Un d'aquests fitxers no és un JSON vàlid.",
       "notList": "Aquest no és un fitxer de resultats de l'scraper. Baixa el dataset com a JSON des d'Apify.",
+      "mixed": "Aquests fitxers barregen resultats d'Instagram i TikTok. Importa cada plataforma per separat.",
       "nothing": "No s'ha pogut importar res d'aquests fitxers. Tria els resultats de perfils i publicacions d'Instagram."
     }
   },
   "refresh": {
     "button": "Actualitza",
     "buttonBusy": "Actualitzant…",
-    "running": "S'estan obtenint les darreres xifres d'Instagram. Sol trigar entre 1 i 3 minuts.",
+    "running": "S'estan obtenint les darreres xifres d'Instagram i TikTok. Sol trigar entre 1 i 3 minuts.",
     "updated": "actualitzat {{when}}",
     "savedAt": "Darrera actualització desada: {{time}}",
     "cooldown": "Aquest compte s'ha actualitzat fa menys d'una hora. Torna-ho a provar més tard.",
-    "noHandle": "Afegeix un usuari d'Instagram a Configuració per actualitzar aquest compte.",
+    "noHandle": "Afegeix un usuari d'Instagram o TikTok a Configuració per actualitzar aquest compte.",
     "startError": "No s'ha pogut actualitzar: {{reason}}",
     "lastFailed": "La darrera actualització ha fallat: {{reason}} Les xifres actuals no s'han modificat."
   }

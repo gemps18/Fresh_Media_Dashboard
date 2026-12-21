@@ -2,6 +2,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import { ExternalLink, Hash, Search, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import DataFreshness from "@/components/ui/DataFreshness";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import HashtagEditor from "./HashtagEditor";
@@ -45,9 +46,7 @@ export default function TrendingTopics() {
 
   const actions = (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">
-        {t("overview.dataAsOf", { date: date(account.dataAsOf) })}
-      </span>
+      <DataFreshness />
       <button
         type="button"
         onClick={() => setEditing(true)}

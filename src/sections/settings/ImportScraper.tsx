@@ -12,6 +12,8 @@ import {
   type IgIssueCode,
   type IgParsed,
 } from "@/lib/instagramImport";
+import { isTikTokItem, parseTikTokFiles, type TtParsed } from "@/lib/tiktokImport";
+import TikTokPreview from "./TikTokPreview";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const ISSUE_ORDER: IgIssueCode[] = [
@@ -29,6 +31,7 @@ export default function ImportScraper() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [parsed, setParsed] = useState<IgParsed | null>(null);
+  const [tiktok, setTiktok] = useState<TtParsed | null>(null);
   const [includeCollabs, setIncludeCollabs] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<number | null>(null);
@@ -42,6 +45,7 @@ export default function ImportScraper() {
     const list = Array.from(e.target.files ?? []);
     e.target.value = ""; // lets you pick the same files again later
     setParsed(null);
+    setTiktok(null);
     setError("");
     setDone(null);
     if (list.length === 0) return;
@@ -65,6 +69,20 @@ export default function ImportScraper() {
         setError("notJson");
         return;
       }
+    }
+
+    /* TikTok and Instagram files look different, so the files say which platform they are */
+    const items = contents.flatMap((c) => (Array.isArray(c) ? c : []));
+    const tiktokItems = items.filter(isTikTokItem).length;
+    if (tiktokItems > 0 && tiktokItems < items.length / 2) {
+      setError("mixed");
+      return;
+    }
+    if (tiktokItems > 0) {
+      const tt = parseTikTokFiles(contents);
+      if (tt.kind === "error") setError(tt.error);
+      else setTiktok(tt.data);
+      return;
     }
 
     const result = parseInstagramFiles(contents);
@@ -117,6 +135,17 @@ export default function ImportScraper() {
         <p role="status" className="mt-4 text-sm font-medium text-success">
           {t("scraper.done", { count: done })}
         </p>
+      )}
+
+      {tiktok && (
+        <TikTokPreview
+          parsed={tiktok}
+          onDone={(n) => {
+            setDone(n);
+            setTiktok(null);
+          }}
+          onCancel={() => setTiktok(null)}
+        />
       )}
 
       {parsed && (

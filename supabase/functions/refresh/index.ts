@@ -1,4 +1,5 @@
-/* The "refresh" Edge Function: starts Instagram scraper runs on Apify and saves their results.
+/* The "refresh" Edge Function: starts Instagram and TikTok scraper runs on Apify
+   and saves their results.
 
    POST { "action": "start", "accountId": "..." }  starts a refresh (accountId is optional: all accounts)
    POST { "action": "check" }                      looks at running jobs and saves finished ones
@@ -10,7 +11,7 @@
    Secrets to set in Supabase (Edge Functions > Secrets): APIFY_TOKEN and CRON_SECRET. */
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { APIFY_ACTOR, HttpError, checkJobs, startRefresh } from "./core.ts";
+import { HttpError, checkJobs, startRefresh } from "./core.ts";
 import type { AccountRow, Apify, Job, JobPatch, NewJob, Store } from "./core.ts";
 
 /* The most one scraper run may cost, in US dollars: a safety net against surprises */
@@ -143,8 +144,8 @@ function makeApify(token: string): Apify {
     });
 
   return {
-    async startRun(input) {
-      const res = await call(`/actors/${APIFY_ACTOR}/runs?maxTotalChargeUsd=${MAX_RUN_COST_USD}`, {
+    async startRun(actor, input) {
+      const res = await call(`/actors/${actor}/runs?maxTotalChargeUsd=${MAX_RUN_COST_USD}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(input),

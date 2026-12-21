@@ -25,9 +25,11 @@ const HISTORY_DAYS = 30;
 
 const JOB_COLUMNS = "id, kind, account_ids, status, source, started_at, finished_at, error";
 
+type SkipReason = "no-handle" | "running" | "cooldown";
+
 interface StartResult {
-  started?: Array<{ kind: string; accountIds: string[] }>;
-  skipped?: Array<{ accountId: string; reason: "no-handle" | "running" | "cooldown" }>;
+  started?: Array<{ platform?: string; kind: string; accountIds: string[] }>;
+  skipped?: Array<{ accountId: string; platform?: string; reason: SkipReason }>;
   errors?: string[];
 }
 
@@ -139,13 +141,18 @@ export async function refreshAccount(accountId: string): Promise<void> {
   setNotice(accountId, undefined);
   try {
     const result = (await callFunction({ action: "start", accountId })) as StartResult;
-    const skip = result.skipped?.find((s) => s.accountId === accountId);
     const errors = result.errors ?? [];
+    const started = (result.started ?? []).some((s) => s.accountIds.includes(accountId));
+    /* Each platform reports its own skip. They only matter when nothing started at all. */
+    const reasons = new Set(
+      (result.skipped ?? []).filter((s) => s.accountId === accountId).map((s) => s.reason),
+    );
 
     if (errors.length > 0) setNotice(accountId, { kind: "error", text: errors.join(" ") });
-    else if (skip?.reason === "cooldown") setNotice(accountId, { kind: "cooldown" });
-    else if (skip?.reason === "no-handle") setNotice(accountId, { kind: "noHandle" });
-    /* "running": someone else's refresh is already under way, so we simply follow it */
+    else if (!started && reasons.has("running")) {
+      /* someone else's refresh is already under way, so we simply follow it */
+    } else if (!started && reasons.has("cooldown")) setNotice(accountId, { kind: "cooldown" });
+    else if (!started && reasons.has("no-handle")) setNotice(accountId, { kind: "noHandle" });
 
     await loadJobs();
     if (useRefreshStore.getState().jobs.some(isActiveJob)) watch();

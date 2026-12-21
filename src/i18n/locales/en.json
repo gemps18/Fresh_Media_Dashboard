@@ -437,7 +437,7 @@
   },
   "scraper": {
     "title": "Import scraper results",
-    "hint": "Load Apify results straight into the dashboard, with no conversion step. Select the Instagram profile file (for followers) and the posts file (for posts) together. Each profile goes to the account with the same Instagram handle, and new posts are added to the ones already there.",
+    "hint": "Load Apify results straight into the dashboard, with no conversion step. For Instagram, select the profile file (for followers) and the posts file (for posts) together. For TikTok, select the profile videos file. Each profile goes to the account with the same handle on that platform, and new posts are added to the ones already there.",
     "choose": "Choose scraper files",
     "previewTitle": "Ready to import",
     "includeCollabs": "Include collab posts",
@@ -466,6 +466,19 @@
       "unrecognized": "Skipped, entries that weren't recognized: {{n}}"
     },
     "confirm": "Import",
+    "tiktok": {
+      "previewTitle": "Ready to import (TikTok)",
+      "includeAds": "Include ads",
+      "adsHint": "TikTok flags some videos as ads. They're left out by default, so the numbers describe the account's organic content rather than paid reach.",
+      "colHandle": "TikTok profile",
+      "colVideos": "Videos",
+      "breakdown": "{{videos}} videos · {{slideshows}} slideshows",
+      "colAds": "Ads",
+      "adsLeftOut": "{{count}} left out ({{views}} views)",
+      "adsIncluded": "{{count}} included",
+      "noMatch": "No account uses this handle. Add it as the TikTok handle of an account above, then import again.",
+      "hashtagSkipped": "Skipped, hashtag results (other creators' videos): {{n}}"
+    },
     "cancel": "Cancel",
     "done_one": "Imported into {{count}} account.",
     "done_other": "Imported into {{count}} accounts.",
@@ -474,17 +487,18 @@
       "readFail": "A file couldn't be read.",
       "notJson": "One of those files isn't valid JSON.",
       "notList": "That isn't a scraper result file. Download the dataset as JSON from Apify.",
+      "mixed": "Those files mix Instagram and TikTok results. Import each platform separately.",
       "nothing": "Nothing in those files could be imported. Choose the Instagram profile and posts results."
     }
   },
   "refresh": {
     "button": "Refresh",
     "buttonBusy": "Refreshing…",
-    "running": "Getting the latest numbers from Instagram. This usually takes 1 to 3 minutes.",
+    "running": "Getting the latest numbers from Instagram and TikTok. This usually takes 1 to 3 minutes.",
     "updated": "updated {{when}}",
     "savedAt": "Last refresh saved {{time}}",
     "cooldown": "This account was refreshed less than an hour ago. Try again later.",
-    "noHandle": "Add an Instagram handle in Settings to refresh this account.",
+    "noHandle": "Add an Instagram or TikTok handle in Settings to refresh this account.",
     "startError": "Couldn't refresh: {{reason}}",
     "lastFailed": "The last refresh failed: {{reason}} Your existing numbers weren't changed."
   }

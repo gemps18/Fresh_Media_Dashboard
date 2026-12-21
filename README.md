@@ -145,6 +145,10 @@ There are three ways to get numbers in: the automatic refresh (Instagram, see [A
 - Hidden like counts are saved as 0 and flagged.
 - Posts are matched by their Instagram short code, so importing again updates the counts instead of adding duplicates. Older posts are kept, up to the newest 300 per account.
 
+### Apify TikTok results
+
+The same screen reads the results of Apify's TikTok scraper (`clockworks/tiktok-scraper`) profile runs. Videos TikTok flags as ads (`isAd`) are left out by default, so the numbers describe organic content, and an **Include ads** checkbox adds them. Hashtag results are skipped here. Every TikTok count is public, so likes, comments, shares, saves and views are all filled in.
+
 ### Your own stats file
 
 1. Collect stats for an account, for example with Apify scrapers, Claude in Chrome, or your own platform exports.
@@ -187,9 +191,12 @@ It takes a JSON `POST` with one of two actions:
 
 5. Test it with a `check` call. It should answer `HTTP 200` with `{"pending":0,"ingested":0,"failed":0}`.
 
-### Not built yet
+### Refresh button and daily schedule
 
-The Refresh button, the "data as of … hours ago" label and the daily 08:00 (Barcelona) schedule are next. TikTok and hashtag refreshes come after that.
+- **Refresh button:** Overview, Platforms and Posts show when the data was last refreshed, plus a Refresh button for accounts with an Instagram handle. While a refresh runs, the page asks the function to `check` every few seconds, so new numbers appear in a few minutes.
+- **Daily schedule:** [`supabase/schedule.sql`](supabase/schedule.sql) uses `pg_cron` and `pg_net` to start a refresh of every account at 08:00 Barcelona time, and to run `check` every 2 minutes while a job is running. Before running it, turn on both extensions and store two Vault secrets: `project_url` (the project's URL) and `refresh_cron_secret` (the same value as the function's `CRON_SECRET`).
+
+It also fetches the newest TikTok videos for every tracked hashtag that has TikTok ticked (30 per tag, up to 10 tags per run), skipping ads. Instagram hashtags still come from imports.
 
 ## Project structure
 
