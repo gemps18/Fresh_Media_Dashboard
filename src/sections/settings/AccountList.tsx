@@ -6,6 +6,8 @@ import Badge from "@/components/ui/Badge";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useAccountStore } from "@/store/useAccountStore";
 import { usePlannerStore } from "@/store/usePlannerStore";
+import { useEventStore } from "@/store/useEventStore";
+import { useTaskStore } from "@/store/useTaskStore";
 import { PLATFORM_META } from "@/lib/platforms";
 import { activePlatforms } from "@/lib/stats";
 
@@ -16,6 +18,8 @@ export default function AccountList() {
   const setActive = useAccountStore((s) => s.setActiveAccount);
   const removeAccount = useAccountStore((s) => s.removeAccount);
   const removeAccountData = usePlannerStore((s) => s.removeAccountData);
+  const removeAccountTasks = useTaskStore((s) => s.removeAccountTasks);
+  const removeAccountEvents = useEventStore((s) => s.removeAccountEvents);
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   const onlyOne = accounts.length <= 1;
@@ -96,6 +100,8 @@ export default function AccountList() {
         onConfirm={() => {
           if (confirming) {
             removeAccountData(confirming.id);
+            removeAccountTasks(confirming.id);
+            removeAccountEvents(confirming.id);
             removeAccount(confirming.id);
           }
           setConfirmingId(null);

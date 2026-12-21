@@ -70,3 +70,16 @@ export const sortByDue = (ideas: Idea[]) =>
     if (b.dueDate) return 1;
     return b.createdAt.localeCompare(a.createdAt);
   });
+
+/* Only http and https links to a real-looking address are accepted, not loose words */
+export function normalizeUrl(raw: string) {
+  const v = raw.trim();
+  if (!v || /\s/.test(v)) return undefined;
+  const withProtocol = /^https?:\/\//i.test(v) ? v : `https://${v}`;
+  try {
+    const url = new URL(withProtocol);
+    return url.hostname.includes(".") ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}

@@ -1,7 +1,10 @@
 import { useAccountStore } from "@/store/useAccountStore";
 import { usePlannerStore } from "@/store/usePlannerStore";
+import { useEventStore } from "@/store/useEventStore";
+import { useTaskStore } from "@/store/useTaskStore";
 import { useUiStore } from "@/store/useUiStore";
 import { todayISO } from "@/lib/dates";
+import { EVENT_KINDS, isTimeZone } from "@/lib/events";
 import { PRIORITIES, STAGES, normalizeTag } from "@/lib/planner";
 import { PLATFORMS } from "@/lib/stats";
 import type {
@@ -13,6 +16,8 @@ import type {
   ResearchItem,
   ResearchKind,
   Shot,
+  Task,
+  TeamEvent,
   TrackedHashtag,
 } from "@/types";
 
@@ -34,6 +39,8 @@ export interface BackupData {
   activeAccountId: string;
   ideas: Idea[];
   notes: Record<string, string>;
+  tasks?: Task[]; // missing in backups made before the to-do list existed
+  events?: TeamEvent[]; // missing in backups made before the team calendar existed
 }
 
 export type ParseResult =
@@ -50,6 +57,8 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0
 const optNum = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
 const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const day = (v: unknown) => (isDay(v) ? v : undefined);
+const time = (v: unknown) =>
+  typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined;
 const isPlatform = (v: unknown): v is Platform => v === "tt" || v === "ig" || v === "yt";
 
 function oneOf<T extends string>(list: readonly T[], v: unknown, fallback: T): T {
@@ -222,6 +231,59 @@ export function cleanIdea(v: unknown, accountIds: Set<string>): Idea | null {
     script: { hook: str(script.hook), main: str(script.main), cta: str(script.cta) },
     caption: str(v.caption),
     shots,
+    format: str(v.format),
+    sound: str(v.sound),
+    referenceUrl: httpUrl(v.referenceUrl),
+    why: str(v.why),
+    createdBy: str(v.createdBy) || undefined,
+    createdAt: str(v.createdAt) || new Date().toISOString(),
+  };
+}
+
+export function cleanTask(v: unknown, accountIds: Set<string>): Task | null {
+  if (!isRecord(v)) return null;
+  const id = str(v.id).trim();
+  const accountId = str(v.accountId);
+  if (!id || !accountIds.has(accountId)) return null;
+  return {
+    id,
+    accountId,
+    title: str(v.title),
+    details: str(v.details),
+    assigneeId: str(v.assigneeId) || undefined,
+    dueDate: day(v.dueDate),
+    done: v.done === true,
+    doneAt: str(v.doneAt) || undefined,
+    createdBy: str(v.createdBy) || undefined,
+    createdAt: str(v.createdAt) || new Date().toISOString(),
+  };
+}
+
+export function cleanEvent(v: unknown, accountIds: Set<string>): TeamEvent | null {
+  if (!isRecord(v)) return null;
+  const id = str(v.id).trim();
+  const accountId = str(v.accountId) || undefined;
+  const date = v.date;
+  if (!id || !isDay(date) || (accountId && !accountIds.has(accountId))) return null;
+  const start = time(v.start);
+  const timeZone = str(v.timeZone);
+  return {
+    id,
+    kind: oneOf(EVENT_KINDS, v.kind, "meeting"),
+    title: str(v.title),
+    accountId,
+    date,
+    start,
+    end: start && time(v.end),
+    timeZone: isTimeZone(timeZone) ? timeZone : "Europe/Madrid",
+    weekly: v.weekly === true,
+    until: day(v.until),
+    skipped: [...new Set(arr(v.skipped).filter(isDay))],
+    attendeeIds: [...new Set(arr(v.attendeeIds).map(str).filter(Boolean))],
+    meetUrl: httpUrl(v.meetUrl),
+    location: str(v.location),
+    notes: str(v.notes),
+    createdBy: str(v.createdBy) || undefined,
     createdAt: str(v.createdAt) || new Date().toISOString(),
   };
 }
@@ -231,6 +293,8 @@ export function cleanIdea(v: unknown, accountIds: Set<string>): Idea | null {
 export function buildBackup(): BackupData {
   const { accounts, activeAccountId } = useAccountStore.getState();
   const { ideas, notes } = usePlannerStore.getState();
+  const { available, tasks } = useTaskStore.getState();
+  const calendar = useEventStore.getState();
   return {
     app: APP_ID,
     version: VERSION,
@@ -239,6 +303,8 @@ export function buildBackup(): BackupData {
     activeAccountId,
     ideas,
     notes,
+    tasks: available ? tasks : undefined,
+    events: calendar.available ? calendar.events : undefined,
   };
 }
 
@@ -290,6 +356,14 @@ export function parseBackup(text: string): ParseResult {
     }
   }
 
+  const tasks = Array.isArray(raw.tasks)
+    ? raw.tasks.map((x) => cleanTask(x, ids)).filter((x): x is Task => x !== null)
+    : undefined;
+
+  const events = Array.isArray(raw.events)
+    ? raw.events.map((x) => cleanEvent(x, ids)).filter((x): x is TeamEvent => x !== null)
+    : undefined;
+
   const active = str(raw.activeAccountId);
   return {
     kind: "ok",
@@ -301,6 +375,8 @@ export function parseBackup(text: string): ParseResult {
       activeAccountId: ids.has(active) ? active : accounts[0].id,
       ideas,
       notes,
+      tasks,
+      events,
     },
   };
 }
@@ -308,5 +384,15 @@ export function parseBackup(text: string): ParseResult {
 export function applyBackup(data: BackupData) {
   useAccountStore.setState({ accounts: data.accounts, activeAccountId: data.activeAccountId });
   usePlannerStore.setState({ ideas: data.ideas, notes: data.notes });
+  /* An older backup has no tasks or events: keep the current ones of the accounts that remain */
+  const ids = new Set(data.accounts.map((a) => a.id));
+  useTaskStore.setState((s) =>
+    s.available ? { tasks: data.tasks ?? s.tasks.filter((x) => ids.has(x.accountId)) } : s,
+  );
+  useEventStore.setState((s) =>
+    s.available
+      ? { events: data.events ?? s.events.filter((x) => !x.accountId || ids.has(x.accountId)) }
+      : s,
+  );
   useUiStore.setState({ selectedIdeaId: null });
 }

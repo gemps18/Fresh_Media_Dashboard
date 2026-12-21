@@ -7,6 +7,9 @@ import {
   PenLine,
   Video,
   CalendarDays,
+  ListTodo,
+  Archive,
+  CalendarClock,
   TrendingUp,
   Settings,
   type LucideIcon,
@@ -44,6 +47,15 @@ export const navGroups: NavGroup[] = [
       { id: "develop", labelKey: "nav.develop", icon: PenLine },
       { id: "film", labelKey: "nav.film", icon: Video },
       { id: "calendar", labelKey: "nav.calendar", icon: CalendarDays },
+    ],
+  },
+  {
+    id: "team",
+    labelKey: "nav.groups.team",
+    items: [
+      { id: "todo", labelKey: "nav.todo", icon: ListTodo },
+      { id: "bank", labelKey: "nav.bank", icon: Archive },
+      { id: "schedule", labelKey: "nav.schedule", icon: CalendarClock },
     ],
   },
   {

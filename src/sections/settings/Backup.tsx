@@ -101,6 +101,8 @@ export default function Backup() {
                 {t("settings.backup.summary", {
                   accounts: pending.accounts.length,
                   ideas: pending.ideas.length,
+                  tasks: pending.tasks?.length ?? "–",
+                  events: pending.events?.length ?? "–",
                   date: Number.isNaN(exportedAt) ? "–" : date(exportedAt),
                 })}
               </p>

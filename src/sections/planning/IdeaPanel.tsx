@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { PenLine, Search, Trash2, Video, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SidePanel from "@/components/ui/SidePanel";
+import IdeaBriefFields from "@/components/ui/IdeaBriefFields";
 import { useActiveAccount } from "@/store/useAccountStore";
 import { usePlannerStore } from "@/store/usePlannerStore";
 import { useUiStore } from "@/store/useUiStore";
@@ -93,6 +94,8 @@ function PanelBody({ idea, onClose }: { idea: Idea; onClose: () => void }) {
           className={clsx(field, "resize-y")}
         />
       </Field>
+
+      <IdeaBriefFields idea={idea} />
 
       <Field label={t("planner.fieldPlatforms")}>
         <div className="flex flex-wrap gap-2">

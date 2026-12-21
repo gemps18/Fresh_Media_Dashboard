@@ -2,11 +2,14 @@ import { useMemo } from "react";
 import { create } from "zustand";
 import type { Idea } from "@/types";
 import { useActiveAccount } from "./useAccountStore";
+import { useAuthStore } from "./useAuthStore";
+
+export type IdeaBrief = Pick<Idea, "format" | "sound" | "referenceUrl" | "why">;
 
 interface PlannerState {
   ideas: Idea[];
   notes: Record<string, string>; // weekly notes, keyed by account id
-  addIdea: (accountId: string, title: string, hook?: string) => string;
+  addIdea: (accountId: string, title: string, hook?: string, brief?: IdeaBrief) => string;
   updateIdea: (id: string, patch: Partial<Idea>) => void;
   removeIdea: (id: string) => void;
   setNote: (accountId: string, text: string) => void;
@@ -17,7 +20,7 @@ interface PlannerState {
 export const usePlannerStore = create<PlannerState>()((set) => ({
   ideas: [],
   notes: {},
-  addIdea: (accountId, title, hook = "") => {
+  addIdea: (accountId, title, hook = "", brief = { format: "", sound: "", why: "" }) => {
     const id = crypto.randomUUID();
     const idea: Idea = {
       id,
@@ -32,6 +35,8 @@ export const usePlannerStore = create<PlannerState>()((set) => ({
       script: { hook: "", main: "", cta: "" },
       caption: "",
       shots: [],
+      ...brief,
+      createdBy: useAuthStore.getState().session?.user.id,
       createdAt: new Date().toISOString(),
     };
     set((s) => ({ ideas: [idea, ...s.ideas] }));

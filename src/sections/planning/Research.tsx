@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import Card from "@/components/ui/Card";
 import IdeaPicker from "@/components/ui/IdeaPicker";
 import { usePlannerStore } from "@/store/usePlannerStore";
+import { normalizeUrl } from "@/lib/planner";
 import type { Idea, ResearchKind } from "@/types";
 
 const KINDS: { kind: ResearchKind; icon: LucideIcon }[] = [
@@ -23,18 +24,6 @@ const KINDS: { kind: ResearchKind; icon: LucideIcon }[] = [
   { kind: "keyword", icon: Hash },
   { kind: "hook", icon: Quote },
 ];
-
-/* Only http and https links are accepted */
-function normalizeUrl(raw: string) {
-  const v = raw.trim();
-  if (!v) return undefined;
-  const withProtocol = /^https?:\/\//i.test(v) ? v : `https://${v}`;
-  try {
-    return new URL(withProtocol).href;
-  } catch {
-    return undefined;
-  }
-}
 
 function ResearchBoard({ idea }: { idea: Idea }) {
   const { t } = useTranslation();

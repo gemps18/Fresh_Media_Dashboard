@@ -9,6 +9,9 @@ export type SectionId =
   | "develop"
   | "film"
   | "calendar"
+  | "todo"
+  | "bank"
+  | "schedule"
   | "trends"
   | "settings";
 
@@ -94,5 +97,53 @@ export interface Idea {
   script: { hook: string; main: string; cta: string };
   caption: string;
   shots: Shot[];
+  format: string; // Reel, carousel, skit...
+  sound: string; // song or sound
+  referenceUrl?: string; // the video or post that inspired it
+  why: string; // why it would work for this client
+  createdBy?: string; // a TeamMember id; missing on ideas from before the ideas bank
+  createdAt: string;
+}
+
+/* ---------- Team work ---------- */
+
+export interface TeamMember {
+  id: string; // the person's login id
+  email: string;
+  name: string;
+}
+
+export interface Task {
+  id: string;
+  accountId: string; // the client it is for (your own brand is an account too)
+  title: string;
+  details: string;
+  assigneeId?: string; // a TeamMember id
+  dueDate?: string; // YYYY-MM-DD
+  done: boolean;
+  doneAt?: string;
+  createdBy?: string; // a TeamMember id
+  createdAt: string;
+}
+
+export type EventKind = "team" | "meeting" | "client" | "shoot";
+
+export interface TeamEvent {
+  id: string;
+  kind: EventKind;
+  title: string;
+  accountId?: string; // the client it is for; missing for the team's own meetings
+  date: string; // YYYY-MM-DD, the first date when it repeats
+  start?: string; // HH:MM; missing for all-day events
+  end?: string; // HH:MM
+  timeZone: string; // the zone that date, start and end are written in
+  weekly: boolean;
+  until?: string; // YYYY-MM-DD, the last possible date when it repeats
+  skipped: string[]; // dates of a weekly event that don't happen
+  attendeeIds: string[]; // TeamMember ids; empty means the whole team
+  meetUrl?: string;
+  location: string;
+  notes: string;
+  createdBy?: string; // a TeamMember id
   createdAt: string;
 }

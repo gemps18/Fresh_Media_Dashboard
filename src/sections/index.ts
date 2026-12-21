@@ -8,6 +8,9 @@ import Research from "./planning/Research";
 import Develop from "./planning/Develop";
 import Film from "./planning/Film";
 import Calendar from "./planning/Calendar";
+import Todo from "./team/Todo";
+import IdeasBank from "./team/IdeasBank";
+import TeamCalendar from "./team/TeamCalendar";
 import TrendingTopics from "./trends/TrendingTopics";
 import Settings from "./settings/Settings";
 
@@ -20,6 +23,9 @@ export const sections: Record<SectionId, ComponentType> = {
   develop: Develop,
   film: Film,
   calendar: Calendar,
+  todo: Todo,
+  bank: IdeasBank,
+  schedule: TeamCalendar,
   trends: TrendingTopics,
   settings: Settings,
 };

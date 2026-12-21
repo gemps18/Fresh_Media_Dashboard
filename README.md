@@ -19,20 +19,23 @@ The team signs in with their own logins, and everything is stored in a shared da
 
 ## Features
 
-The sidebar has ten sections in four groups. The account switcher at the top changes every page at once.
+The sidebar has thirteen sections in five groups. The account switcher at the top changes every page at once, except To-do, Ideas bank and Team calendar, which always show every client.
 
-| Group           | Section             | What it does                                                                                                                                       |
-| --------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Analytics       | **Overview**        | Followers per platform, views by week, best day to post, a posting-consistency gauge, top 5 posts and weekly notes                                 |
-| Analytics       | **Platforms**       | One tab per platform with summary cards, "what's working" and "what's not" cards that name the posts they're based on, and a top posts table       |
-| Analytics       | **Posts**           | Every post in one list with search, a platform filter, sorting by date or views, and an Audit panel that compares a post with the platform average |
-| Content planner | **Ideas**           | Quick-add box, grid and list views, filters (platform, priority, stage, tags) and a side panel to edit each idea                                   |
-| Content planner | **Research**        | Save inspiration, competitor posts, questions, keywords and hook ideas for a chosen idea                                                           |
-| Content planner | **Develop**         | Write the hook, a three-part script (hook, main part, call to action) and the caption, with word counts and an estimated spoken length             |
-| Content planner | **Film**            | Shot list, filming-day plan, week and month schedule, and a status tracker from Need to film to Posted                                             |
-| Content planner | **Calendar**        | Month, board and list views by stage and due date, a count for each stage and an Open in Notion link                                               |
-| Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                   |
-| Settings        | **Settings**        | Add, edit and remove accounts, import stats or Apify scraper results, and export or import a full backup                                           |
+| Group           | Section             | What it does                                                                                                                                         |
+| --------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Analytics       | **Overview**        | Followers per platform, views by week, best day to post, a posting-consistency gauge, top 5 posts and weekly notes                                   |
+| Analytics       | **Platforms**       | One tab per platform with summary cards, "what's working" and "what's not" cards that name the posts they're based on, and a top posts table         |
+| Analytics       | **Posts**           | Every post in one list with search, a platform filter, sorting by date or views, and an Audit panel that compares a post with the platform average   |
+| Content planner | **Ideas**           | Quick-add box, grid and list views, filters (platform, priority, stage, tags) and a side panel to edit each idea                                     |
+| Content planner | **Research**        | Save inspiration, competitor posts, questions, keywords and hook ideas for a chosen idea                                                             |
+| Content planner | **Develop**         | Write the hook, a three-part script (hook, main part, call to action) and the caption, with word counts and an estimated spoken length               |
+| Content planner | **Film**            | Shot list, filming-day plan, week and month schedule, and a status tracker from Need to film to Posted                                               |
+| Content planner | **Calendar**        | Month, board and list views by stage and due date, a count for each stage and an Open in Notion link                                                 |
+| Team            | **To-do**           | Tasks with a client, an assignee and a deadline, filtered by person and then by client, with overdue tasks highlighted                               |
+| Team            | **Ideas bank**      | Every idea with who added it, the client, format, sound, reference link and why it would work, filtered by person and then by client                 |
+| Team            | **Team calendar**   | Weekly team meetings, meetings with a Google Meet link, client meetings, shoots, filming dates from the planner, and Philippine and Spanish holidays |
+| Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                     |
+| Settings        | **Settings**        | Add, edit and remove accounts, import stats or Apify scraper results, and export or import a full backup                                             |
 
 ### Across the whole app
 
@@ -82,6 +85,8 @@ npm install
 2. Open **Authentication** and switch **off** new user sign-ups.
 3. Open **Authentication → Users** and create a login (email and password) for each teammate.
 4. Open the **SQL Editor**, paste the contents of [`supabase/schema.sql`](supabase/schema.sql) and run it. It creates the tables, turns on row-level security and grants access to signed-in users only.
+5. Do the same with [`supabase/tasks.sql`](supabase/tasks.sql), which adds the to-do list and the team members. Names start as the first part of each email and can be changed in **Settings → Team**.
+6. Do the same with [`supabase/events.sql`](supabase/events.sql), which adds the team calendar.
 
 ### 3. Connect the app
 
@@ -158,7 +163,7 @@ The same screen reads the results of Apify's TikTok scraper (`clockworks/tiktok-
 
 An import replaces only the followers, posts and hashtag results that are in the file, plus the "data as of" date. Your ideas, notes, handles and tracked hashtags are never touched. The imported stats are saved to the shared database, so the whole team sees them.
 
-**Settings → Backup and restore** exports accounts, ideas and notes to one JSON file. Importing a backup replaces the shared data for everyone, so the dashboard asks you to confirm first.
+**Settings → Backup and restore** exports accounts, ideas, notes, tasks and calendar events to one JSON file. Importing a backup replaces the shared data for everyone, so the dashboard asks you to confirm first.
 
 ## Automatic refresh
 
@@ -211,11 +216,13 @@ src/
 ├── i18n/            i18next setup and the en, es and ca translation files
 ├── lib/             Stats, insights, planner, trends, dates, backup and import logic,
 │                    the Supabase client and the sync engine (cloud.ts)
-├── sections/        One folder per area: analytics, planning, trends, settings
+├── sections/        One folder per area: analytics, planning, team, trends, settings
 ├── store/           Zustand stores: accounts, planner, interface, sign-in and sync state
 └── types/           Shared TypeScript types
 supabase/
 ├── schema.sql       Database tables and security rules
+├── tasks.sql        To-do list and team member tables (run after schema.sql)
+├── events.sql       Team calendar table (run after tasks.sql)
 ├── config.jsonc     Supabase CLI settings (local development, function options)
 └── functions/
     ├── refresh/     The refresh Edge Function: index.ts (server entry) and core.ts (logic)
@@ -243,6 +250,10 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Scrapers can break.** They see only public numbers (no reach or watch time), and platforms change often. A failed refresh leaves the existing data as it was.
 - **Instagram conversion is duplicated.** The same logic lives in `src/lib/instagramImport.ts` and `supabase/functions/_shared/instagram.ts`, so change both together.
 - **Insights are rule-based.** The "what's working" and "what's not" cards come from simple calculations on your imported posts, such as best weekday and best format. They need at least five posts to say anything.
+- **Ideas and Ideas bank share the same ideas.** The bank covers every client at once. An idea counts as started when its stage moves past Idea in the content planner.
+- **Team calendar times have a time zone.** Each event is saved in the zone it was planned in and shown in the time of whoever is looking, so a weekly 10:00 in Spain stays at 10:00 there when the clocks change.
+- **Holidays are worked out in the app** (`src/lib/holidays.ts`). Philippine dates without a fixed rule, such as Eid and Chinese New Year, are proclaimed each year and must be added to the list in that file. Catalonia's own holidays are marked separately from the national ones; local city holidays aren't included.
+- **Google Meet is a link.** The dashboard opens Google Meet for you to create the meeting, and you paste its link into the event. It doesn't send invitations or read Google Calendar.
 - **Notion is a link only.** The Calendar shows the ideas planned in this app. The Open in Notion button links to your database, but nothing is read from Notion.
 - **Post thumbnails aren't shown yet.** Cover image links are stored on imported posts, but no page displays them.
 - **Scraped data is public data only.** Check each platform's terms before using scraped numbers for client work.

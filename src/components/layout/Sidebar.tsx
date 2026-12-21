@@ -62,7 +62,7 @@ export default function Sidebar() {
 
         <AccountSwitcher collapsed={collapsed} />
 
-        {/* Ten sections: three groups plus Settings pinned below */}
+        {/* The groups from config/navigation.ts, with Settings pinned below */}
         <nav className="flex-1 overflow-y-auto px-2 pb-2">
           {navGroups.map((group) => (
             <div key={group.id}>
