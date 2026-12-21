@@ -476,5 +476,16 @@
       "notList": "Aquest no és un fitxer de resultats de l'scraper. Baixa el dataset com a JSON des d'Apify.",
       "nothing": "No s'ha pogut importar res d'aquests fitxers. Tria els resultats de perfils i publicacions d'Instagram."
     }
+  },
+  "refresh": {
+    "button": "Actualitza",
+    "buttonBusy": "Actualitzant…",
+    "running": "S'estan obtenint les darreres xifres d'Instagram. Sol trigar entre 1 i 3 minuts.",
+    "updated": "actualitzat {{when}}",
+    "savedAt": "Darrera actualització desada: {{time}}",
+    "cooldown": "Aquest compte s'ha actualitzat fa menys d'una hora. Torna-ho a provar més tard.",
+    "noHandle": "Afegeix un usuari d'Instagram a Configuració per actualitzar aquest compte.",
+    "startError": "No s'ha pogut actualitzar: {{reason}}",
+    "lastFailed": "La darrera actualització ha fallat: {{reason}} Les xifres actuals no s'han modificat."
   }
 }

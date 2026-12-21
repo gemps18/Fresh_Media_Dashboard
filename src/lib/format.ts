@@ -19,6 +19,19 @@ export function useFormat() {
         maximumFractionDigits: 0,
         signDisplay: "exceptZero",
       }).format(ratio),
+    /* "5 minutes ago", "3 hours ago", "yesterday" for a moment in the past */
+    ago: (iso: string, now = Date.now()) => {
+      const seconds = Math.round((Date.parse(iso) - now) / 1000);
+      const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+      if (seconds > -60) return rtf.format(-1, "minute");
+      if (seconds > -3600) return rtf.format(Math.round(seconds / 60), "minute");
+      if (seconds > -86_400) return rtf.format(Math.round(seconds / 3600), "hour");
+      return rtf.format(Math.round(seconds / 86_400), "day");
+    },
+    dateTime: (iso: string) =>
+      new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(
+        new Date(iso),
+      ),
     date: (input: string | number, options?: Intl.DateTimeFormatOptions) => {
       const d = typeof input === "string" ? new Date(`${input}T00:00:00`) : new Date(input);
       return new Intl.DateTimeFormat(

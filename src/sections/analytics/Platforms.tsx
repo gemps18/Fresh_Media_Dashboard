@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { Eye, Film, Heart, TrendingDown, TrendingUp, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import DataFreshness from "@/components/ui/DataFreshness";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import StatCard from "@/components/ui/StatCard";
@@ -75,11 +76,7 @@ export default function Platforms() {
       : (platforms.find((p) => account.posts[p].length > 0) ?? platforms[0]);
   const posts = platform ? account.posts[platform] : [];
 
-  const asOf = (
-    <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">
-      {t("overview.dataAsOf", { date: date(account.dataAsOf) })}
-    </span>
-  );
+  const asOf = <DataFreshness />;
 
   const tabs = (
     <div role="tablist" aria-label={t("nav.platforms")} className="mb-6 flex flex-wrap gap-2">

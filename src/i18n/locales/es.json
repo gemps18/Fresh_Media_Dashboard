@@ -476,5 +476,16 @@
       "notList": "Ese no es un archivo de resultados del scraper. Descarga el dataset como JSON desde Apify.",
       "nothing": "No se pudo importar nada de esos archivos. Elige los resultados de perfiles y publicaciones de Instagram."
     }
+  },
+  "refresh": {
+    "button": "Actualizar",
+    "buttonBusy": "Actualizando…",
+    "running": "Obteniendo las últimas cifras de Instagram. Suele tardar entre 1 y 3 minutos.",
+    "updated": "actualizado {{when}}",
+    "savedAt": "Última actualización guardada: {{time}}",
+    "cooldown": "Esta cuenta se actualizó hace menos de una hora. Vuelve a intentarlo más tarde.",
+    "noHandle": "Añade un usuario de Instagram en Ajustes para actualizar esta cuenta.",
+    "startError": "No se pudo actualizar: {{reason}}",
+    "lastFailed": "La última actualización falló: {{reason}} Tus cifras actuales no se han modificado."
   }
 }

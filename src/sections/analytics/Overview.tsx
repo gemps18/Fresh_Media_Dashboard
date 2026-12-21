@@ -1,5 +1,6 @@
 import { Eye, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import DataFreshness from "@/components/ui/DataFreshness";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import StatCard from "@/components/ui/StatCard";
@@ -33,11 +34,7 @@ export default function Overview() {
 
   const platforms = activePlatforms(account);
 
-  const asOf = (
-    <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">
-      {t("overview.dataAsOf", { date: date(account.dataAsOf) })}
-    </span>
-  );
+  const asOf = <DataFreshness />;
 
   if (allPosts(account).length === 0) {
     return (

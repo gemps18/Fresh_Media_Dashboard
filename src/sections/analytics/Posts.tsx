@@ -2,6 +2,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import DataFreshness from "@/components/ui/DataFreshness";
 import PageHeader from "@/components/ui/PageHeader";
 import Card from "@/components/ui/Card";
 import MetricLabel from "@/components/ui/MetricLabel";
@@ -40,11 +41,7 @@ export default function Posts() {
   const platformFilter = filter === "all" || platforms.includes(filter) ? filter : "all";
   const everything = allPosts(account);
 
-  const asOf = (
-    <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">
-      {t("overview.dataAsOf", { date: date(account.dataAsOf) })}
-    </span>
-  );
+  const asOf = <DataFreshness />;
 
   if (everything.length === 0) {
     return (

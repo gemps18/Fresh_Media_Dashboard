@@ -476,5 +476,16 @@
       "notList": "That isn't a scraper result file. Download the dataset as JSON from Apify.",
       "nothing": "Nothing in those files could be imported. Choose the Instagram profile and posts results."
     }
+  },
+  "refresh": {
+    "button": "Refresh",
+    "buttonBusy": "Refreshing…",
+    "running": "Getting the latest numbers from Instagram. This usually takes 1 to 3 minutes.",
+    "updated": "updated {{when}}",
+    "savedAt": "Last refresh saved {{time}}",
+    "cooldown": "This account was refreshed less than an hour ago. Try again later.",
+    "noHandle": "Add an Instagram handle in Settings to refresh this account.",
+    "startError": "Couldn't refresh: {{reason}}",
+    "lastFailed": "The last refresh failed: {{reason}} Your existing numbers weren't changed."
   }
 }
