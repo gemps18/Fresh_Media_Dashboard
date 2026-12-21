@@ -11,6 +11,7 @@ import Calendar from "./planning/Calendar";
 import Todo from "./team/Todo";
 import IdeasBank from "./team/IdeasBank";
 import TeamCalendar from "./team/TeamCalendar";
+import Leads from "./team/Leads";
 import TrendingTopics from "./trends/TrendingTopics";
 import Settings from "./settings/Settings";
 
@@ -26,6 +27,7 @@ export const sections: Record<SectionId, ComponentType> = {
   todo: Todo,
   bank: IdeasBank,
   schedule: TeamCalendar,
+  leads: Leads,
   trends: TrendingTopics,
   settings: Settings,
 };

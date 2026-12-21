@@ -19,6 +19,14 @@ export function useFormat() {
         maximumFractionDigits: 0,
         signDisplay: "exceptZero",
       }).format(ratio),
+    /* Euros, with cents only when there are any */
+    money: (n: number) =>
+      new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency: "EUR",
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2,
+      }).format(n),
     /* "5 minutes ago", "3 hours ago", "yesterday" for a moment in the past */
     ago: (iso: string, now = Date.now()) => {
       const seconds = Math.round((Date.parse(iso) - now) / 1000);

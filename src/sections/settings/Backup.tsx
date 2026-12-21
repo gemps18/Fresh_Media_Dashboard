@@ -103,6 +103,7 @@ export default function Backup() {
                   ideas: pending.ideas.length,
                   tasks: pending.tasks?.length ?? "–",
                   events: pending.events?.length ?? "–",
+                  leads: pending.leads?.length ?? "–",
                   date: Number.isNaN(exportedAt) ? "–" : date(exportedAt),
                 })}
               </p>

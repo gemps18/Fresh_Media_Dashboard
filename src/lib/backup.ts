@@ -1,16 +1,19 @@
 import { useAccountStore } from "@/store/useAccountStore";
 import { usePlannerStore } from "@/store/usePlannerStore";
 import { useEventStore } from "@/store/useEventStore";
+import { useLeadStore } from "@/store/useLeadStore";
 import { useTaskStore } from "@/store/useTaskStore";
 import { useUiStore } from "@/store/useUiStore";
 import { todayISO } from "@/lib/dates";
 import { EVENT_KINDS, isTimeZone } from "@/lib/events";
+import { LEAD_STAGES } from "@/lib/leads";
 import { PRIORITIES, STAGES, normalizeTag } from "@/lib/planner";
 import { PLATFORMS } from "@/lib/stats";
 import type {
   Account,
   HashtagPost,
   Idea,
+  Lead,
   Platform,
   Post,
   ResearchItem,
@@ -41,6 +44,7 @@ export interface BackupData {
   notes: Record<string, string>;
   tasks?: Task[]; // missing in backups made before the to-do list existed
   events?: TeamEvent[]; // missing in backups made before the team calendar existed
+  leads?: Lead[]; // missing in backups made before the leads page existed
 }
 
 export type ParseResult =
@@ -288,6 +292,30 @@ export function cleanEvent(v: unknown, accountIds: Set<string>): TeamEvent | nul
   };
 }
 
+/* The client a lead became is kept even when it isn't known: it may simply not have loaded yet */
+export function cleanLead(v: unknown): Lead | null {
+  if (!isRecord(v)) return null;
+  const id = str(v.id).trim();
+  if (!id) return null;
+  const value = optNum(v.value);
+  const createdAt = str(v.createdAt) || new Date().toISOString();
+  return {
+    id,
+    name: str(v.name),
+    contact: str(v.contact),
+    stage: oneOf(LEAD_STAGES, v.stage, "outreach"),
+    value: value !== undefined && value >= 0 ? value : undefined,
+    firstContact: day(v.firstContact),
+    lastUpdate: Number.isNaN(Date.parse(str(v.lastUpdate))) ? createdAt : str(v.lastUpdate),
+    nextAction: str(v.nextAction),
+    nextActionDate: day(v.nextActionDate),
+    notes: str(v.notes),
+    accountId: str(v.accountId) || undefined,
+    createdBy: str(v.createdBy) || undefined,
+    createdAt,
+  };
+}
+
 /* ---------- Export ---------- */
 
 export function buildBackup(): BackupData {
@@ -295,6 +323,7 @@ export function buildBackup(): BackupData {
   const { ideas, notes } = usePlannerStore.getState();
   const { available, tasks } = useTaskStore.getState();
   const calendar = useEventStore.getState();
+  const pipeline = useLeadStore.getState();
   return {
     app: APP_ID,
     version: VERSION,
@@ -305,6 +334,7 @@ export function buildBackup(): BackupData {
     notes,
     tasks: available ? tasks : undefined,
     events: calendar.available ? calendar.events : undefined,
+    leads: pipeline.available ? pipeline.leads : undefined,
   };
 }
 
@@ -364,6 +394,10 @@ export function parseBackup(text: string): ParseResult {
     ? raw.events.map((x) => cleanEvent(x, ids)).filter((x): x is TeamEvent => x !== null)
     : undefined;
 
+  const leads = Array.isArray(raw.leads)
+    ? raw.leads.map(cleanLead).filter((x): x is Lead => x !== null)
+    : undefined;
+
   const active = str(raw.activeAccountId);
   return {
     kind: "ok",
@@ -377,6 +411,7 @@ export function parseBackup(text: string): ParseResult {
       notes,
       tasks,
       events,
+      leads,
     },
   };
 }
@@ -394,5 +429,6 @@ export function applyBackup(data: BackupData) {
       ? { events: data.events ?? s.events.filter((x) => !x.accountId || ids.has(x.accountId)) }
       : s,
   );
+  useLeadStore.setState((s) => (s.available && data.leads ? { leads: data.leads } : s));
   useUiStore.setState({ selectedIdeaId: null });
 }

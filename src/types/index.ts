@@ -12,6 +12,7 @@ export type SectionId =
   | "todo"
   | "bank"
   | "schedule"
+  | "leads"
   | "trends"
   | "settings";
 
@@ -144,6 +145,24 @@ export interface TeamEvent {
   meetUrl?: string;
   location: string;
   notes: string;
+  createdBy?: string; // a TeamMember id
+  createdAt: string;
+}
+
+export type LeadStage = "outreach" | "discussion" | "negotiating" | "signed" | "declined";
+
+export interface Lead {
+  id: string;
+  name: string; // the potential client
+  contact: string; // who to talk to, and how
+  stage: LeadStage;
+  value?: number; // estimated, in euros
+  firstContact?: string; // YYYY-MM-DD
+  lastUpdate: string; // the moment of the last change, set automatically
+  nextAction: string;
+  nextActionDate?: string; // YYYY-MM-DD
+  notes: string;
+  accountId?: string; // the client it became; that client may have been removed since
   createdBy?: string; // a TeamMember id
   createdAt: string;
 }

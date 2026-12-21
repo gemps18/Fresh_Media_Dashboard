@@ -1,10 +1,11 @@
 import { supabase } from "@/lib/supabase";
-import { cleanAccount, cleanEvent, cleanIdea, cleanTask } from "@/lib/backup";
+import { cleanAccount, cleanEvent, cleanIdea, cleanLead, cleanTask } from "@/lib/backup";
 import { capitalize } from "@/lib/tasks";
 import { initialAccounts } from "@/data/accounts";
 import { useAccountStore } from "@/store/useAccountStore";
 import { usePlannerStore } from "@/store/usePlannerStore";
 import { useEventStore } from "@/store/useEventStore";
+import { useLeadStore } from "@/store/useLeadStore";
 import { useTaskStore } from "@/store/useTaskStore";
 import type { TeamMember } from "@/types";
 import { useSyncStore } from "@/store/useSyncStore";
@@ -16,8 +17,8 @@ import { useSyncStore } from "@/store/useSyncStore";
    - Every 30 seconds (and when you return to the tab) a light check asks which rows changed
      on the server, and only those are downloaded.
    - Nothing is sent before the first load has finished, and an empty account list is never saved.
-   - Tasks need the tables from supabase/tasks.sql, and the team calendar the one from
-     supabase/events.sql. Without them the rest of the app still works. */
+   - Tasks need the tables from supabase/tasks.sql, the team calendar the one from
+     supabase/events.sql, and leads the one from supabase/leads.sql. Without them the rest of the app still works. */
 
 interface Known {
   ref: unknown; // the object last synced, for a fast "unchanged" check
@@ -38,6 +39,7 @@ interface IdeaRow {
 }
 type TaskRow = IdeaRow;
 type EventRow = IdeaRow;
+type LeadRow = IdeaRow;
 interface NoteRow {
   account_id: string;
   body: string;
@@ -53,6 +55,7 @@ interface Incoming {
   notes: NoteRow[];
   tasks: TaskRow[];
   events: EventRow[];
+  leads: LeadRow[];
 }
 interface Gone {
   accounts: string[];
@@ -60,13 +63,14 @@ interface Gone {
   notes: string[];
   tasks: string[];
   events: string[];
+  leads: string[];
 }
 
 const PAGE = 1000;
 const FLUSH_DELAY = 700;
 const RETRY_DELAY = 5000;
 const POLL_DELAY = 30_000;
-const CHUNK = { accounts: 5, ideas: 50, notes: 50, tasks: 50, events: 50 } as const;
+const CHUNK = { accounts: 5, ideas: 50, notes: 50, tasks: 50, events: 50, leads: 50 } as const;
 
 const known = {
   accounts: new Map() as KnownMap,
@@ -74,6 +78,7 @@ const known = {
   notes: new Map() as KnownMap,
   tasks: new Map() as KnownMap,
   events: new Map() as KnownMap,
+  leads: new Map() as KnownMap,
 };
 
 let runId = 0; // changes on every start and stop, so late results from an old run are ignored
@@ -132,7 +137,7 @@ async function fetchByKeys<T>(
 }
 
 /* Has the table of a later feature been created? Any other problem is a real error. */
-async function hasTable(table: "tasks" | "events"): Promise<boolean> {
+async function hasTable(table: "tasks" | "events" | "leads"): Promise<boolean> {
   const { error } = await db().from(table).select("id").limit(1);
   if (!error) return true;
   if (error.code === "PGRST205" || error.code === "42P01") return false;
@@ -238,6 +243,18 @@ function integrate(incoming: Incoming, gone: Gone) {
       }
     }
 
+    const leads = new Map(useLeadStore.getState().leads.map((x) => [x.id, x] as const));
+    for (const id of gone.leads) {
+      leads.delete(id);
+      known.leads.delete(id);
+    }
+    for (const row of incoming.leads) {
+      const lead = cleanLead(row.data);
+      if (!lead || lead.id !== row.id) continue;
+      leads.set(lead.id, lead);
+      known.leads.set(lead.id, { ref: lead, json: JSON.stringify(lead), at: row.updated_at });
+    }
+
     const sortedAccounts = [...accounts.values()].sort((a, b) => a.name.localeCompare(b.name));
     const sortedIdeas = [...ideas.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
@@ -250,6 +267,7 @@ function integrate(incoming: Incoming, gone: Gone) {
     usePlannerStore.setState({ ideas: sortedIdeas, notes });
     useTaskStore.setState({ tasks: [...tasks.values()] });
     useEventStore.setState({ events: [...events.values()] });
+    useLeadStore.setState({ leads: [...leads.values()] });
   } finally {
     applyingRemote = false;
   }
@@ -262,6 +280,7 @@ function resetWorkspace() {
     usePlannerStore.setState({ ideas: [], notes: {} });
     useTaskStore.setState({ available: false, members: [], tasks: [] });
     useEventStore.setState({ available: false, events: [] });
+    useLeadStore.setState({ available: false, leads: [] });
   } finally {
     applyingRemote = false;
   }
@@ -270,6 +289,7 @@ function resetWorkspace() {
   known.notes.clear();
   known.tasks.clear();
   known.events.clear();
+  known.leads.clear();
 }
 
 /* ---------- Saving ---------- */
@@ -377,11 +397,15 @@ async function flush(run: number): Promise<void> {
       : [],
   );
 
+  const leadState = useLeadStore.getState();
+  const leads = new Map(leadState.available ? leadState.leads.map((x) => [x.id, x] as const) : []);
+
   const a = diff(accounts, known.accounts);
   const i = diff(ideas, known.ideas);
   const n = diff(notes, known.notes);
   const k = diff(tasks, known.tasks);
   const e = diff(events, known.events);
+  const l = diff(leads, known.leads);
 
   if (
     a.changed.length +
@@ -393,7 +417,9 @@ async function flush(run: number): Promise<void> {
       k.changed.length +
       k.removed.length +
       e.changed.length +
-      e.removed.length ===
+      e.removed.length +
+      l.changed.length +
+      l.removed.length ===
     0
   ) {
     if (flushTimer === null) dirty = false;
@@ -461,6 +487,17 @@ async function flush(run: number): Promise<void> {
       known.events,
       CHUNK.events,
     );
+    await push(
+      "leads",
+      "id",
+      l.changed.flatMap((id) => {
+        const value = leads.get(id);
+        return value ? [{ key: id, value, row: { id, data: value } }] : [];
+      }),
+      known.leads,
+      CHUNK.leads,
+    );
+    await remove("leads", "id", l.removed, known.leads);
     await remove("events", "id", e.removed, known.events);
     await remove("tasks", "id", k.removed, known.tasks);
     await remove("ideas", "id", i.removed, known.ideas);
@@ -506,22 +543,27 @@ async function poll(run: number): Promise<void> {
   if (run !== runId || document.hidden || pending()) return;
   const withTasks = useTaskStore.getState().available;
   const withEvents = useEventStore.getState().available;
+  const withLeads = useLeadStore.getState().available;
   try {
-    const [accountStamps, ideaStamps, noteStamps, taskStamps, eventStamps] = await Promise.all([
-      fetchAll<{ id: string; updated_at: string }>("accounts", "id, updated_at", "id"),
-      fetchAll<{ id: string; updated_at: string }>("ideas", "id, updated_at", "id"),
-      fetchAll<{ account_id: string; updated_at: string }>(
-        "notes",
-        "account_id, updated_at",
-        "account_id",
-      ),
-      withTasks
-        ? fetchAll<{ id: string; updated_at: string }>("tasks", "id, updated_at", "id")
-        : Promise.resolve([]),
-      withEvents
-        ? fetchAll<{ id: string; updated_at: string }>("events", "id, updated_at", "id")
-        : Promise.resolve([]),
-    ]);
+    const [accountStamps, ideaStamps, noteStamps, taskStamps, eventStamps, leadStamps] =
+      await Promise.all([
+        fetchAll<{ id: string; updated_at: string }>("accounts", "id, updated_at", "id"),
+        fetchAll<{ id: string; updated_at: string }>("ideas", "id, updated_at", "id"),
+        fetchAll<{ account_id: string; updated_at: string }>(
+          "notes",
+          "account_id, updated_at",
+          "account_id",
+        ),
+        withTasks
+          ? fetchAll<{ id: string; updated_at: string }>("tasks", "id, updated_at", "id")
+          : Promise.resolve([]),
+        withEvents
+          ? fetchAll<{ id: string; updated_at: string }>("events", "id, updated_at", "id")
+          : Promise.resolve([]),
+        withLeads
+          ? fetchAll<{ id: string; updated_at: string }>("leads", "id, updated_at", "id")
+          : Promise.resolve([]),
+      ]);
     if (run !== runId || pending()) return;
 
     const pa = plan(
@@ -544,6 +586,10 @@ async function poll(run: number): Promise<void> {
       eventStamps.map((r) => ({ key: r.id, at: r.updated_at })),
       known.events,
     );
+    const pl = plan(
+      leadStamps.map((r) => ({ key: r.id, at: r.updated_at })),
+      known.leads,
+    );
 
     const total =
       pa.changed.length +
@@ -555,7 +601,9 @@ async function poll(run: number): Promise<void> {
       pk.changed.length +
       pk.removed.length +
       pe.changed.length +
-      pe.removed.length;
+      pe.removed.length +
+      pl.changed.length +
+      pl.removed.length;
     if (total === 0) return;
 
     /* Never leave the app without any account */
@@ -565,23 +613,25 @@ async function poll(run: number): Promise<void> {
       pa.changed.filter((k) => !known.accounts.has(k)).length;
     if (accountsAfter <= 0) return;
 
-    const [accounts, ideas, notes, tasks, events] = await Promise.all([
+    const [accounts, ideas, notes, tasks, events, leads] = await Promise.all([
       fetchByKeys<AccountRow>("accounts", "id, data, updated_at", "id", pa.changed),
       fetchByKeys<IdeaRow>("ideas", "id, data, updated_at", "id", pi.changed),
       fetchByKeys<NoteRow>("notes", "account_id, body, updated_at", "account_id", pn.changed),
       fetchByKeys<TaskRow>("tasks", "id, data, updated_at", "id", pk.changed),
       fetchByKeys<EventRow>("events", "id, data, updated_at", "id", pe.changed),
+      fetchByKeys<LeadRow>("leads", "id, data, updated_at", "id", pl.changed),
     ]);
     if (run !== runId || pending()) return;
 
     integrate(
-      { accounts, ideas, notes, tasks, events },
+      { accounts, ideas, notes, tasks, events, leads },
       {
         accounts: pa.removed,
         ideas: pi.removed,
         notes: pn.removed,
         tasks: pk.removed,
         events: pe.removed,
+        leads: pl.removed,
       },
     );
   } catch {
@@ -604,6 +654,9 @@ function attach(run: number) {
     }),
     useEventStore.subscribe((state, prev) => {
       if (state.events !== prev.events) onLocalChange(run);
+    }),
+    useLeadStore.subscribe((state, prev) => {
+      if (state.leads !== prev.leads) onLocalChange(run);
     }),
   );
 
@@ -657,7 +710,11 @@ async function load(run: number): Promise<void> {
 
     const ideas = await fetchAll<IdeaRow>("ideas", "id, data, updated_at", "id");
     const notes = await fetchAll<NoteRow>("notes", "account_id, body, updated_at", "account_id");
-    const [available, hasEvents] = await Promise.all([hasTable("tasks"), hasTable("events")]);
+    const [available, hasEvents, hasLeads] = await Promise.all([
+      hasTable("tasks"),
+      hasTable("events"),
+      hasTable("leads"),
+    ]);
     const [tasks, members] = available
       ? await Promise.all([
           fetchAll<TaskRow>("tasks", "id, data, updated_at", "id"),
@@ -667,6 +724,7 @@ async function load(run: number): Promise<void> {
     const events = hasEvents
       ? await fetchAll<EventRow>("events", "id, data, updated_at", "id")
       : [];
+    const leads = hasLeads ? await fetchAll<LeadRow>("leads", "id, data, updated_at", "id") : [];
     if (run !== runId) return;
 
     useTaskStore.setState({
@@ -674,9 +732,10 @@ async function load(run: number): Promise<void> {
       members: members.map((m) => ({ ...m, name: capitalize(m.name) })),
     });
     useEventStore.setState({ available: hasEvents });
+    useLeadStore.setState({ available: hasLeads });
     integrate(
-      { accounts, ideas, notes, tasks, events },
-      { accounts: [], ideas: [], notes: [], tasks: [], events: [] },
+      { accounts, ideas, notes, tasks, events, leads },
+      { accounts: [], ideas: [], notes: [], tasks: [], events: [], leads: [] },
     );
     if (useAccountStore.getState().accounts.length === 0) {
       throw new Error("No account could be read from the database.");
