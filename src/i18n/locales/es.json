@@ -55,7 +55,7 @@
     "avgEngagement": "Tasa media de interacción",
     "working": "Lo que funciona",
     "notWorking": "Lo que no funciona",
-    "notEnough": "Aún no hay suficientes publicaciones para detectar patrones.",
+    "notEnough": "Aún no hay suficientes publicaciones con visualizaciones para detectar patrones.",
     "noData": "Aún no hay publicaciones en esta plataforma. Importa estadísticas para verlas aquí.",
     "topPosts": "Mejores publicaciones",
     "colPost": "Publicación",
@@ -109,7 +109,9 @@
     "comparedWith": "Comparada con la publicación media de {{platform}} ({{count}} publicaciones analizadas).",
     "verdictAbove": "Por encima de la media: esta publicación obtuvo un {{pct}} más de visualizaciones que una publicación típica de {{platform}}.",
     "verdictBelow": "Por debajo de la media: esta publicación obtuvo un {{pct}} menos de visualizaciones que una publicación típica de {{platform}}.",
-    "verdictInline": "En línea con tu publicación media de {{platform}}."
+    "verdictInline": "En línea con tu publicación media de {{platform}}.",
+    "noViewsNote": "Instagram no muestra visualizaciones de fotos ni carruseles, así que esta publicación se compara por me gusta y comentarios.",
+    "comparedWithType": "Comparada con la publicación de tipo {{type}} media de {{platform}} ({{count}} publicaciones analizadas)."
   },
   "trends": {
     "manage": "Gestionar hashtags",
@@ -432,5 +434,47 @@
     "loadError": "No se pudo cargar tu espacio de trabajo",
     "loadErrorHint": "Comprueba tu conexión e inténtalo de nuevo. Si sigue ocurriendo, puede que falten las tablas de la base de datos o sus permisos.",
     "retry": "Reintentar"
+  },
+  "scraper": {
+    "title": "Importar resultados del scraper",
+    "hint": "Carga los resultados de Apify directamente en el panel, sin paso de conversión. Selecciona a la vez el archivo de perfiles de Instagram (para los seguidores) y el de publicaciones. Cada perfil va a la cuenta con el mismo usuario de Instagram, y las publicaciones nuevas se añaden a las que ya hay.",
+    "choose": "Elegir archivos del scraper",
+    "previewTitle": "Listo para importar",
+    "includeCollabs": "Incluir publicaciones en colaboración",
+    "collabsHint": "Las publicaciones en colaboración las publica otra cuenta y figuran con esta cuenta como coautora. Se dejan fuera por defecto, para que las cifras describan las publicaciones propias de la cuenta.",
+    "colHandle": "Perfil de Instagram",
+    "colFollowers": "Seguidores",
+    "colPosts": "Publicaciones",
+    "colChanges": "Cambios",
+    "colPeriod": "Periodo",
+    "colCollabs": "En colaboración",
+    "breakdown": "{{reels}} reels · {{photos}} fotos · {{carousels}} carruseles",
+    "changes": "{{added}} nuevas · {{updated}} actualizadas",
+    "collabsLeftOut": "{{count}} excluidas ({{views}} visualizaciones)",
+    "collabsIncluded": "{{count}} incluidas",
+    "noMatch": "Ninguna cuenta usa este usuario. Añádelo como usuario de Instagram de una cuenta más arriba y vuelve a importar.",
+    "noPosts": "No se encontraron publicaciones de @{{handle}}. Solo se actualiza el número de seguidores.",
+    "hiddenLikes_one": "{{count}} publicación oculta su número de me gusta, así que se guarda con 0. Las medias de me gusta e interacción quedan infravaloradas.",
+    "hiddenLikes_other": "{{count}} publicaciones ocultan su número de me gusta, así que se guardan con 0. Las medias de me gusta e interacción quedan infravaloradas.",
+    "viewsNote": "Las fotos y los carruseles no tienen visualizaciones. Aparecen en Publicaciones y cuentan para el objetivo de publicación, pero no en los gráficos ni en los análisis de visualizaciones.",
+    "issuesTitle": "Detectado al leer los archivos",
+    "issues": {
+      "badDate": "Omitidas, fecha ausente o no válida: {{n}}",
+      "futureDate": "Omitidas, fecha en el futuro: {{n}}",
+      "noViews": "Vídeos sin visualizaciones (se guardan sin ellas): {{n}}",
+      "duplicate": "Omitidas, duplicadas: {{n}}",
+      "unrecognized": "Omitidas, entradas no reconocidas: {{n}}"
+    },
+    "confirm": "Importar",
+    "cancel": "Cancelar",
+    "done_one": "Importado en {{count}} cuenta.",
+    "done_other": "Importado en {{count}} cuentas.",
+    "errors": {
+      "tooBig": "Uno de esos archivos es demasiado grande.",
+      "readFail": "No se pudo leer un archivo.",
+      "notJson": "Uno de esos archivos no es un JSON válido.",
+      "notList": "Ese no es un archivo de resultados del scraper. Descarga el dataset como JSON desde Apify.",
+      "nothing": "No se pudo importar nada de esos archivos. Elige los resultados de perfiles y publicaciones de Instagram."
+    }
   }
 }

@@ -55,7 +55,7 @@
     "avgEngagement": "Taxa mitjana d'interacció",
     "working": "El que funciona",
     "notWorking": "El que no funciona",
-    "notEnough": "Encara no hi ha prou publicacions per detectar patrons.",
+    "notEnough": "Encara no hi ha prou publicacions amb visualitzacions per detectar patrons.",
     "noData": "Encara no hi ha publicacions en aquesta plataforma. Importa estadístiques per veure-les aquí.",
     "topPosts": "Millors publicacions",
     "colPost": "Publicació",
@@ -109,7 +109,9 @@
     "comparedWith": "Comparada amb la publicació mitjana de {{platform}} ({{count}} publicacions analitzades).",
     "verdictAbove": "Per sobre de la mitjana: aquesta publicació va obtenir un {{pct}} més de visualitzacions que una publicació típica de {{platform}}.",
     "verdictBelow": "Per sota de la mitjana: aquesta publicació va obtenir un {{pct}} menys de visualitzacions que una publicació típica de {{platform}}.",
-    "verdictInline": "En línia amb la teva publicació mitjana de {{platform}}."
+    "verdictInline": "En línia amb la teva publicació mitjana de {{platform}}.",
+    "noViewsNote": "Instagram no mostra visualitzacions de fotos ni carrusels, així que aquesta publicació es compara per m'agrada i comentaris.",
+    "comparedWithType": "Comparada amb la publicació de tipus {{type}} mitjana de {{platform}} ({{count}} publicacions analitzades)."
   },
   "trends": {
     "manage": "Gestiona els hashtags",
@@ -432,5 +434,47 @@
     "loadError": "No s'ha pogut carregar el teu espai de treball",
     "loadErrorHint": "Comprova la connexió i torna-ho a provar. Si continua passant, potser falten les taules de la base de dades o els seus permisos.",
     "retry": "Torna-ho a provar"
+  },
+  "scraper": {
+    "title": "Importa resultats de l'scraper",
+    "hint": "Carrega els resultats d'Apify directament al tauler, sense pas de conversió. Selecciona alhora el fitxer de perfils d'Instagram (per als seguidors) i el de publicacions. Cada perfil va al compte amb el mateix usuari d'Instagram, i les publicacions noves s'afegeixen a les que ja hi ha.",
+    "choose": "Tria fitxers de l'scraper",
+    "previewTitle": "A punt per importar",
+    "includeCollabs": "Inclou les publicacions en col·laboració",
+    "collabsHint": "Les publicacions en col·laboració les publica un altre compte i hi consta aquest compte com a coautor. Es deixen fora per defecte, perquè les xifres descriguin les publicacions pròpies del compte.",
+    "colHandle": "Perfil d'Instagram",
+    "colFollowers": "Seguidors",
+    "colPosts": "Publicacions",
+    "colChanges": "Canvis",
+    "colPeriod": "Període",
+    "colCollabs": "En col·laboració",
+    "breakdown": "{{reels}} reels · {{photos}} fotos · {{carousels}} carrusels",
+    "changes": "{{added}} noves · {{updated}} actualitzades",
+    "collabsLeftOut": "{{count}} excloses ({{views}} visualitzacions)",
+    "collabsIncluded": "{{count}} incloses",
+    "noMatch": "Cap compte fa servir aquest usuari. Afegeix-lo com a usuari d'Instagram d'un compte més amunt i torna a importar.",
+    "noPosts": "No s'han trobat publicacions de @{{handle}}. Només s'actualitza el nombre de seguidors.",
+    "hiddenLikes_one": "{{count}} publicació amaga el seu nombre de m'agrada, així que es desa amb 0. Les mitjanes de m'agrada i d'interacció queden infravalorades.",
+    "hiddenLikes_other": "{{count}} publicacions amaguen el seu nombre de m'agrada, així que es desen amb 0. Les mitjanes de m'agrada i d'interacció queden infravalorades.",
+    "viewsNote": "Les fotos i els carrusels no tenen visualitzacions. Apareixen a Publicacions i compten per a l'objectiu de publicació, però no als gràfics ni a les anàlisis de visualitzacions.",
+    "issuesTitle": "Detectat en llegir els fitxers",
+    "issues": {
+      "badDate": "Omeses, data absent o no vàlida: {{n}}",
+      "futureDate": "Omeses, data en el futur: {{n}}",
+      "noViews": "Vídeos sense visualitzacions (es desen sense): {{n}}",
+      "duplicate": "Omeses, duplicades: {{n}}",
+      "unrecognized": "Omeses, entrades no reconegudes: {{n}}"
+    },
+    "confirm": "Importa",
+    "cancel": "Cancel·la",
+    "done_one": "Importat a {{count}} compte.",
+    "done_other": "Importat a {{count}} comptes.",
+    "errors": {
+      "tooBig": "Un d'aquests fitxers és massa gran.",
+      "readFail": "No s'ha pogut llegir un fitxer.",
+      "notJson": "Un d'aquests fitxers no és un JSON vàlid.",
+      "notList": "Aquest no és un fitxer de resultats de l'scraper. Baixa el dataset com a JSON des d'Apify.",
+      "nothing": "No s'ha pogut importar res d'aquests fitxers. Tria els resultats de perfils i publicacions d'Instagram."
+    }
   }
 }

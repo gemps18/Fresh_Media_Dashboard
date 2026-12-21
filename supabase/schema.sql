@@ -66,3 +66,39 @@ create policy "team access" on public.notes
 revoke all on public.accounts, public.ideas, public.notes from anon;
 grant select, insert, update, delete
   on public.accounts, public.ideas, public.notes to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Scraper refreshes (added with the "refresh" Edge Function)
+-- Run this part once in the SQL Editor if you already ran everything above.
+-- ---------------------------------------------------------------------------
+
+-- Refresh jobs: one row per scraper run the dashboard has started
+create table public.refresh_jobs (
+  id uuid primary key default gen_random_uuid(),
+  platform text not null,
+  kind text not null check (kind in ('details', 'posts')),
+  account_ids text[] not null,
+  apify_run_id text not null,
+  status text not null default 'running'
+    check (status in ('running', 'ingesting', 'ingested', 'failed')),
+  source text not null check (source in ('manual', 'schedule')),
+  requested_by uuid,
+  started_at timestamptz not null default now(),
+  finished_at timestamptz,
+  error text,
+  summary jsonb
+);
+create index refresh_jobs_started_idx on public.refresh_jobs (started_at desc);
+create index refresh_jobs_status_idx on public.refresh_jobs (status);
+
+-- The team can read jobs (to show progress); only the server function writes them
+alter table public.refresh_jobs enable row level security;
+create policy "team can read refresh jobs" on public.refresh_jobs
+  for select to authenticated using (true);
+
+revoke all on public.refresh_jobs from anon, authenticated;
+grant select on public.refresh_jobs to authenticated;
+
+-- The server function connects with the secret key (service_role), which needs access too
+grant select, insert, update, delete
+  on public.accounts, public.ideas, public.notes, public.refresh_jobs to service_role;

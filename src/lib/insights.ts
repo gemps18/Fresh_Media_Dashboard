@@ -1,4 +1,5 @@
 import type { Post } from "@/types";
+import { hasViews } from "@/lib/stats";
 
 export interface Insight {
   key: string;
@@ -20,16 +21,20 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 };
 
-/* Share of views that turned into a like, comment, share or save */
-export const engagementRate = (p: Post) =>
-  p.views > 0 ? (p.likes + p.comments + (p.shares ?? 0) + (p.saves ?? 0)) / p.views : 0;
+/* Share of views that turned into a like, comment, share or save. Zero when there are no views. */
+export const engagementRate = (p: Post) => {
+  const views = p.views ?? 0;
+  return views > 0 ? (p.likes + p.comments + (p.shares ?? 0) + (p.saves ?? 0)) / views : 0;
+};
 
 const weekdayIndex = (iso: string) => (new Date(`${iso}T00:00:00`).getDay() + 6) % 7;
 
-export function platformInsights(posts: Post[], f: InsightFormat) {
+/* Only posts that have a view count are analysed (Instagram photos and carousels are left out) */
+export function platformInsights(all: Post[], f: InsightFormat) {
   const working: Insight[] = [];
   const notWorking: Insight[] = [];
 
+  const posts = all.filter(hasViews);
   const avg = mean(posts.map((p) => p.views));
   if (posts.length < 5 || avg <= 0) return { working, notWorking };
 
@@ -44,7 +49,7 @@ export function platformInsights(posts: Post[], f: InsightFormat) {
   const bestDay = days.length >= 3 ? days.reduce((a, b) => (b.avg > a.avg ? b : a)) : null;
   const worstDay = days.length >= 3 ? days.reduce((a, b) => (b.avg < a.avg ? b : a)) : null;
 
-  /* Best and worst format (Instagram has Reel / Carousel / Photo) */
+  /* Best and worst format */
   const byType = new Map<string, number[]>();
   posts.forEach((p) => {
     if (p.type) byType.set(p.type, [...(byType.get(p.type) ?? []), p.views]);

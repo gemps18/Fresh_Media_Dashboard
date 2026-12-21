@@ -27,3 +27,8 @@ dist-ssr
 fresh-media-backup-*.json
 fresh-media-stats*.json
 test-stats.json
+# Scraper downloads can hold client data
+dataset_*.json
+
+# Supabase CLI cache
+supabase/.temp/

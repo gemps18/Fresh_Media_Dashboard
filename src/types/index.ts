@@ -18,7 +18,7 @@ export interface Post {
   id: string;
   caption: string;
   date: string; // YYYY-MM-DD
-  views: number;
+  views?: number; // not every post has views (Instagram photos and carousels)
   likes: number;
   comments: number;
   shares?: number;

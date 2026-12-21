@@ -36,19 +36,30 @@ function AuditBody({ post, peers }: { post: PostWithPlatform; peers: Post[] }) {
   const { num, dec, date, pct } = useFormat();
   const meta = PLATFORM_META[post.platform];
 
+  /* Compare with posts of the same type (reel, photo...) when there are enough of them */
+  const sameType = post.type ? peers.filter((p) => p.type === post.type) : [];
+  const useType = sameType.length >= 3;
+  const pool = useType ? sameType : peers;
+
   const rows = METRICS.filter((m) => post[m] !== undefined).map((m) => {
-    const values = peers.map((p) => p[m]).filter((v): v is number => v !== undefined);
+    const values = pool.map((p) => p[m]).filter((v): v is number => v !== undefined);
     const avg = mean(values);
     const value = post[m] as number;
     return { metric: m as Metric, value, avg, ratio: avg > 0 ? value / avg - 1 : 0 };
   });
 
-  const viewsRatio = rows.find((r) => r.metric === "views")?.ratio ?? 0;
-  const verdict =
-    viewsRatio >= 0.1 ? "verdictAbove" : viewsRatio <= -0.1 ? "verdictBelow" : "verdictInline";
+  const viewsRow = rows.find((r) => r.metric === "views");
+  const verdict = viewsRow
+    ? viewsRow.ratio >= 0.1
+      ? "verdictAbove"
+      : viewsRow.ratio <= -0.1
+        ? "verdictBelow"
+        : "verdictInline"
+    : null;
 
+  const showRate = post.views !== undefined && post.views > 0;
   const rate = engagementRate(post) * 100;
-  const avgRate = mean(peers.map(engagementRate)) * 100;
+  const avgRate = mean(pool.filter((p) => (p.views ?? 0) > 0).map(engagementRate)) * 100;
   const rateRatio = avgRate > 0 ? rate / avgRate - 1 : 0;
 
   return (
@@ -77,11 +88,19 @@ function AuditBody({ post, peers }: { post: PostWithPlatform; peers: Post[] }) {
       </div>
 
       <p className="rounded-xl bg-canvas px-4 py-3 text-sm leading-relaxed">
-        {t(`posts.${verdict}`, { pct: pct(Math.abs(viewsRatio)), platform: meta.name })}
+        {verdict && viewsRow
+          ? t(`posts.${verdict}`, { pct: pct(Math.abs(viewsRow.ratio)), platform: meta.name })
+          : t("posts.noViewsNote")}
       </p>
 
       <p className="text-xs text-muted">
-        {t("posts.comparedWith", { platform: meta.name, count: peers.length })}
+        {useType
+          ? t("posts.comparedWithType", {
+              platform: meta.name,
+              type: post.type,
+              count: pool.length,
+            })
+          : t("posts.comparedWith", { platform: meta.name, count: pool.length })}
       </p>
 
       <ul className="space-y-3">
@@ -105,23 +124,25 @@ function AuditBody({ post, peers }: { post: PostWithPlatform; peers: Post[] }) {
           </li>
         ))}
 
-        <li className="rounded-xl bg-canvas px-4 py-3">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-sm font-medium">
-              <Percent className="h-4 w-4" aria-hidden="true" />
-              {t("posts.engagement")}
-            </span>
-            <Change ratio={rateRatio} />
-          </div>
-          <div className="mt-2 flex justify-between text-sm">
-            <span>
-              {t("posts.thisPost")}: <b>{dec(rate)}%</b>
-            </span>
-            <span className="text-muted">
-              {t("posts.average")}: {dec(avgRate)}%
-            </span>
-          </div>
-        </li>
+        {showRate && (
+          <li className="rounded-xl bg-canvas px-4 py-3">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2 text-sm font-medium">
+                <Percent className="h-4 w-4" aria-hidden="true" />
+                {t("posts.engagement")}
+              </span>
+              <Change ratio={rateRatio} />
+            </div>
+            <div className="mt-2 flex justify-between text-sm">
+              <span>
+                {t("posts.thisPost")}: <b>{dec(rate)}%</b>
+              </span>
+              <span className="text-muted">
+                {t("posts.average")}: {dec(avgRate)}%
+              </span>
+            </div>
+          </li>
+        )}
       </ul>
     </div>
   );

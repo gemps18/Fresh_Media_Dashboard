@@ -60,10 +60,12 @@ export default function Posts() {
     .filter((p) => platformFilter === "all" || p.platform === platformFilter)
     .filter((p) => !q || p.caption.toLowerCase().includes(q))
     .sort((a, b) => {
+      const av = a.views ?? -1; // posts without views sort last when sorting by views
+      const bv = b.views ?? -1;
       const diff =
         sort.key === "date"
-          ? a.date.localeCompare(b.date) || a.views - b.views
-          : a.views - b.views || a.date.localeCompare(b.date);
+          ? a.date.localeCompare(b.date) || av - bv
+          : av - bv || a.date.localeCompare(b.date);
       return sort.dir === "desc" ? -diff : diff;
     });
 
@@ -171,7 +173,7 @@ export default function Posts() {
                   header: <MetricLabel metric="views" />,
                   sortable: true,
                   align: "right",
-                  cell: (p) => num(p.views),
+                  cell: (p) => (p.views !== undefined ? num(p.views) : "–"),
                   className: "font-medium",
                 },
                 {

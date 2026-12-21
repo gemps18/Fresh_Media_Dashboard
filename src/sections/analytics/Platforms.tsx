@@ -9,7 +9,7 @@ import StatCard from "@/components/ui/StatCard";
 import { useActiveAccount } from "@/store/useAccountStore";
 import { useFormat } from "@/lib/format";
 import { PLATFORM_META } from "@/lib/platforms";
-import { activePlatforms } from "@/lib/stats";
+import { activePlatforms, hasViews } from "@/lib/stats";
 import { engagementRate, mean, platformInsights, type Insight } from "@/lib/insights";
 import type { Platform } from "@/types";
 import MetricLabel from "@/components/ui/MetricLabel";
@@ -125,9 +125,10 @@ export default function Platforms() {
     day: (i) => dayFormatter.format(new Date(2024, 0, 1 + i)), // 1 Jan 2024 was a Monday
   });
 
-  const avgViews = mean(posts.map((p) => p.views));
-  const avgEngagement = mean(posts.map(engagementRate)) * 100;
-  const top = [...posts].sort((a, b) => b.views - a.views).slice(0, 10);
+  const withViews = posts.filter(hasViews);
+  const avgViews = mean(withViews.map((p) => p.views));
+  const avgEngagement = mean(withViews.map(engagementRate)) * 100;
+  const top = [...withViews].sort((a, b) => b.views - a.views).slice(0, 10);
   const showShares = posts.some((p) => p.shares !== undefined);
   const color = PLATFORM_META[platform].color;
 

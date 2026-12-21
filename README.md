@@ -12,6 +12,7 @@ The team signs in with their own logins, and everything is stored in a shared da
 - [Scripts](#scripts)
 - [How saving and sharing work](#how-saving-and-sharing-work)
 - [Getting your own data in](#getting-your-own-data-in)
+- [Automatic refresh](#automatic-refresh)
 - [Project structure](#project-structure)
 - [Deployment](#deployment)
 - [Good to know](#good-to-know)
@@ -31,7 +32,7 @@ The sidebar has ten sections in four groups. The account switcher at the top cha
 | Content planner | **Film**            | Shot list, filming-day plan, week and month schedule, and a status tracker from Need to film to Posted                                             |
 | Content planner | **Calendar**        | Month, board and list views by stage and due date, a count for each stage and an Open in Notion link                                               |
 | Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                   |
-| Settings        | **Settings**        | Add, edit and remove accounts, import stats, and export or import a full backup                                                                    |
+| Settings        | **Settings**        | Add, edit and remove accounts, import stats or Apify scraper results, and export or import a full backup                                           |
 
 ### Across the whole app
 
@@ -59,6 +60,8 @@ The sidebar has ten sections in four groups. The account switcher at the top cha
 | Charts               | Recharts                                                                                                |
 | Icons                | Lucide                                                                                                  |
 | Font                 | Poppins, self-hosted with `@fontsource/poppins`                                                         |
+| Server function      | Supabase Edge Functions (Deno) for the scraper refresh                                                  |
+| Scraping             | Apify (`apify~instagram-scraper`)                                                                       |
 | Code quality         | ESLint and Prettier (with `prettier-plugin-tailwindcss`)                                                |
 
 ## Installation
@@ -131,7 +134,18 @@ If the page says the dashboard isn't connected to its database, the two variable
 
 ## Getting your own data in
 
-The dashboard doesn't connect to social platforms directly. You collect the numbers yourself and load them from a file.
+There are three ways to get numbers in: the automatic refresh (Instagram, see [Automatic refresh](#automatic-refresh)), an Apify results file, or your own stats file.
+
+### Apify Instagram results
+
+**Settings → Import scraper results** reads the JSON files that Apify's Instagram scraper (`apify~instagram-scraper`) produces. Run it twice per profile: once with `resultsType: "details"` for followers, and once with `resultsType: "posts"` for posts.
+
+- Only the account's **own posts** are counted by default. Collab posts that other accounts own are listed separately, with a checkbox to include them.
+- Reels become Reel, carousels become Carousel, and single images become Photo. Only reels have view counts. Photos and carousels are counted in posting stats but left out of anything based on views.
+- Hidden like counts are saved as 0 and flagged.
+- Posts are matched by their Instagram short code, so importing again updates the counts instead of adding duplicates. Older posts are kept, up to the newest 300 per account.
+
+### Your own stats file
 
 1. Collect stats for an account, for example with Apify scrapers, Claude in Chrome, or your own platform exports.
 2. In **Settings → Import stats**, choose the account, then download the **template** or copy the ready-made **prompt for Claude**. Both describe the exact file layout.
@@ -141,6 +155,41 @@ The dashboard doesn't connect to social platforms directly. You collect the numb
 An import replaces only the followers, posts and hashtag results that are in the file, plus the "data as of" date. Your ideas, notes, handles and tracked hashtags are never touched. The imported stats are saved to the shared database, so the whole team sees them.
 
 **Settings → Backup and restore** exports accounts, ideas and notes to one JSON file. Importing a backup replaces the shared data for everyone, so the dashboard asks you to confirm first.
+
+## Automatic refresh
+
+A Supabase Edge Function called `refresh` starts Apify runs and saves the results into each account, so nobody has to download and import files. The Apify token stays on the server. Right now it refreshes Instagram followers and posts for every account that has an Instagram handle.
+
+It takes a JSON `POST` with one of two actions:
+
+| Body                                      | What it does                                                                                                                                             |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{ "action": "start", "accountId": "…" }` | Starts two Apify runs (followers and posts). Leave out `accountId` to refresh every account.                                                             |
+| `{ "action": "check" }`                   | Looks at running jobs, saves finished ones into the accounts, and returns counts such as `{"pending":0,"ingested":2,"failed":0}`. Costs nothing to call. |
+
+- **Who can call it:** a signed-in teammate (the app sends their login), or the scheduler, which sends the `CRON_SECRET` value in an `x-cron-secret` header.
+- **Limits:** a manual refresh fetches the newest 30 posts per account and can run once an hour per account. A scheduled refresh fetches 12 and has no cooldown. Each Apify run is capped at US$2.
+- **Safe saving:** a failed run never changes account data. Results are saved only if nobody edited the account in the meantime, and the function retries otherwise, so a teammate's edit is never overwritten.
+- **Progress:** every run is recorded in the `refresh_jobs` table (running, ingesting, ingested or failed), which signed-in users can read.
+
+### Setting it up
+
+1. Run the "Scraper refreshes" part of [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor. Skip this if you ran the whole file on a new project.
+2. In Apify, create a personal API token with only the permissions the function needs (run and read Actors, read storages), and set a monthly spending limit on the account.
+3. In Supabase, open **Edge Functions → Secrets** and add `APIFY_TOKEN`, plus `CRON_SECRET` set to a long random value. Keep that value somewhere private. Never commit it.
+4. Deploy the function:
+
+   ```bash
+   npx supabase functions deploy refresh
+   ```
+
+   `supabase/config.jsonc` sets `verify_jwt: false` for this function because it checks logins itself.
+
+5. Test it with a `check` call. It should answer `HTTP 200` with `{"pending":0,"ingested":0,"failed":0}`.
+
+### Not built yet
+
+The Refresh button, the "data as of … hours ago" label and the daily 08:00 (Barcelona) schedule are next. TikTok and hashtag refreshes come after that.
 
 ## Project structure
 
@@ -159,7 +208,11 @@ src/
 ├── store/           Zustand stores: accounts, planner, interface, sign-in and sync state
 └── types/           Shared TypeScript types
 supabase/
-└── schema.sql       Database tables and security rules
+├── schema.sql       Database tables and security rules
+├── config.jsonc     Supabase CLI settings (local development, function options)
+└── functions/
+    ├── refresh/     The refresh Edge Function: index.ts (server entry) and core.ts (logic)
+    └── _shared/     Instagram conversion shared by functions (a copy lives in src/lib/instagramImport.ts)
 ```
 
 ## Deployment
@@ -179,7 +232,9 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Security model.** Row-level security allows any signed-in user to read and change everything, which suits a small team with sign-ups switched off. If you ever allow public sign-ups, tighten the policies in `supabase/schema.sql` first.
 - **Everyone sees every account.** There are no per-person permissions yet.
 - **Plan limits.** Check your Supabase plan's limits, including what happens to idle projects, before depending on it for client work.
-- **Large imports.** An account's imported posts are stored in one database row, which is fine for normal use. A very large import could hit a size limit.
+- **Large imports.** An account's imported posts are stored in one database row, which is fine for normal use. Scraper imports and refreshes keep the newest 300 posts per account.
+- **Scrapers can break.** They see only public numbers (no reach or watch time), and platforms change often. A failed refresh leaves the existing data as it was.
+- **Instagram conversion is duplicated.** The same logic lives in `src/lib/instagramImport.ts` and `supabase/functions/_shared/instagram.ts`, so change both together.
 - **Insights are rule-based.** The "what's working" and "what's not" cards come from simple calculations on your imported posts, such as best weekday and best format. They need at least five posts to say anything.
 - **Notion is a link only.** The Calendar shows the ideas planned in this app. The Open in Notion button links to your database, but nothing is read from Notion.
 - **Post thumbnails aren't shown yet.** Cover image links are stored on imported posts, but no page displays them.

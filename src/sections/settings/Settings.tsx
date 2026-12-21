@@ -5,6 +5,7 @@ import EditAccount from "./EditAccount";
 import AddAccount from "./AddAccount";
 import Backup from "./Backup";
 import ImportStats from "./ImportStats";
+import ImportScraper from "./ImportScraper";
 
 export default function Settings() {
   const { t } = useTranslation();
@@ -19,6 +20,7 @@ export default function Settings() {
           </div>
           <AddAccount />
         </div>
+        <ImportScraper />
         <div id="import-stats" className="scroll-mt-20">
           <ImportStats />
         </div>

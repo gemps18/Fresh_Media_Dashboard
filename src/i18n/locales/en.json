@@ -55,7 +55,7 @@
     "avgEngagement": "Average engagement rate",
     "working": "What's working",
     "notWorking": "What's not",
-    "notEnough": "Not enough posts yet to spot patterns.",
+    "notEnough": "Not enough posts with view counts yet to spot patterns.",
     "noData": "No posts for this platform yet. Import stats to see them here.",
     "topPosts": "Top posts",
     "colPost": "Post",
@@ -109,7 +109,9 @@
     "comparedWith": "Compared with the average {{platform}} post ({{count}} posts analysed).",
     "verdictAbove": "Above average: this post got {{pct}} more views than the typical {{platform}} post.",
     "verdictBelow": "Below average: this post got {{pct}} fewer views than the typical {{platform}} post.",
-    "verdictInline": "In line with your average {{platform}} post."
+    "verdictInline": "In line with your average {{platform}} post.",
+    "noViewsNote": "Instagram doesn't show view counts for photos and carousels, so this post is compared on likes and comments.",
+    "comparedWithType": "Compared with the average {{platform}} {{type}} ({{count}} posts analysed)."
   },
   "trends": {
     "manage": "Manage hashtags",
@@ -432,5 +434,47 @@
     "loadError": "Couldn't load your workspace",
     "loadErrorHint": "Check your connection and try again. If it keeps happening, the database tables or their permissions may be missing.",
     "retry": "Try again"
+  },
+  "scraper": {
+    "title": "Import scraper results",
+    "hint": "Load Apify results straight into the dashboard, with no conversion step. Select the Instagram profile file (for followers) and the posts file (for posts) together. Each profile goes to the account with the same Instagram handle, and new posts are added to the ones already there.",
+    "choose": "Choose scraper files",
+    "previewTitle": "Ready to import",
+    "includeCollabs": "Include collab posts",
+    "collabsHint": "Collab posts are published by another account and list this account as co-author. They're left out by default, so the numbers describe the account's own posts.",
+    "colHandle": "Instagram profile",
+    "colFollowers": "Followers",
+    "colPosts": "Posts",
+    "colChanges": "Changes",
+    "colPeriod": "Period",
+    "colCollabs": "Collab posts",
+    "breakdown": "{{reels}} reels · {{photos}} photos · {{carousels}} carousels",
+    "changes": "{{added}} new · {{updated}} updated",
+    "collabsLeftOut": "{{count}} left out ({{views}} views)",
+    "collabsIncluded": "{{count}} included",
+    "noMatch": "No account uses this handle. Add it as the Instagram handle of an account above, then import again.",
+    "noPosts": "No posts found for @{{handle}}. Only the follower count is updated.",
+    "hiddenLikes_one": "{{count}} post hides its like count, so it's saved with 0 likes. Like and engagement averages are understated.",
+    "hiddenLikes_other": "{{count}} posts hide their like count, so they're saved with 0 likes. Like and engagement averages are understated.",
+    "viewsNote": "Photos and carousels have no view counts. They appear in Posts and count toward the posting goal, but not in the view charts or insights.",
+    "issuesTitle": "Noticed while reading the files",
+    "issues": {
+      "badDate": "Skipped, missing or invalid date: {{n}}",
+      "futureDate": "Skipped, date in the future: {{n}}",
+      "noViews": "Videos without a view count (kept without views): {{n}}",
+      "duplicate": "Skipped, duplicates: {{n}}",
+      "unrecognized": "Skipped, entries that weren't recognized: {{n}}"
+    },
+    "confirm": "Import",
+    "cancel": "Cancel",
+    "done_one": "Imported into {{count}} account.",
+    "done_other": "Imported into {{count}} accounts.",
+    "errors": {
+      "tooBig": "One of those files is too large.",
+      "readFail": "A file couldn't be read.",
+      "notJson": "One of those files isn't valid JSON.",
+      "notList": "That isn't a scraper result file. Download the dataset as JSON from Apify.",
+      "nothing": "Nothing in those files could be imported. Choose the Instagram profile and posts results."
+    }
   }
 }

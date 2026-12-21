@@ -77,7 +77,7 @@ function cleanPost(v: unknown, platform: Platform, index: number): Post | null {
     id: str(v.id) || `${platform}-import-${index}`,
     caption: str(v.caption),
     date,
-    views: num(v.views),
+    views: optNum(v.views),
     likes: num(v.likes),
     comments: num(v.comments),
     shares: optNum(v.shares),
