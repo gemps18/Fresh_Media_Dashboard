@@ -538,6 +538,12 @@ export function stopSync() {
   useSyncStore.setState({ phase: "idle", status: "saved", message: "" });
 }
 
+/* Look for other people's changes now instead of waiting for the next 30-second round
+   (used when a scraper refresh has just saved new numbers on the server) */
+export function syncNow() {
+  void poll(runId);
+}
+
 export function startSync() {
   if (!supabase) return;
   stopSync();
