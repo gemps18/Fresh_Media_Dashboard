@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { LogOut, Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
+import NotificationBell from "./NotificationBell";
 import ThemeToggle from "./ThemeToggle";
 import { supabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -53,6 +54,7 @@ export default function TopBar() {
       <div className="mr-auto sm:hidden" />
 
       <SyncStatus />
+      {session && <NotificationBell userId={session.user.id} />}
       <LanguageSwitcher />
       <ThemeToggle />
       {session && (

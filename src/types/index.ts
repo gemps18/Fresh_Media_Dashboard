@@ -120,7 +120,10 @@ export interface Task {
   title: string;
   details: string;
   assigneeId?: string; // a TeamMember id
+  assignedBy?: string; // the TeamMember who chose the assignee
+  assignedAt?: string; // when they did
   dueDate?: string; // YYYY-MM-DD
+  rescheduledAt?: string; // when someone other than the assignee last changed the deadline
   done: boolean;
   doneAt?: string;
   createdBy?: string; // a TeamMember id

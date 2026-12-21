@@ -4,6 +4,22 @@ import { useAuthStore } from "./useAuthStore";
 
 export type NewTask = Pick<Task, "accountId" | "title" | "assigneeId" | "dueDate">;
 
+/* Who assigned a task and who moved its deadline, which is what notifications are based on */
+function stamp(task: Task, patch: Partial<Task>): Partial<Task> {
+  const me = useAuthStore.getState().session?.user.id;
+  const now = new Date().toISOString();
+  const next = { ...task, ...patch };
+  const out: Partial<Task> = {};
+  if (next.assigneeId !== task.assigneeId) {
+    out.assignedBy = next.assigneeId && me;
+    out.assignedAt = next.assigneeId && now;
+  }
+  if (next.dueDate !== task.dueDate) {
+    out.rescheduledAt = next.assigneeId !== me ? now : undefined;
+  }
+  return out;
+}
+
 interface TaskState {
   available: boolean; // false until supabase/tasks.sql has been run on the database
   members: TeamMember[];
@@ -20,18 +36,24 @@ export const useTaskStore = create<TaskState>()((set) => ({
   members: [],
   tasks: [],
   addTask: (input) => {
+    const me = useAuthStore.getState().session?.user.id;
+    const now = new Date().toISOString();
     const task: Task = {
       ...input,
       id: crypto.randomUUID(),
       details: "",
+      assignedBy: input.assigneeId && me,
+      assignedAt: input.assigneeId && now,
       done: false,
-      createdBy: useAuthStore.getState().session?.user.id,
-      createdAt: new Date().toISOString(),
+      createdBy: me,
+      createdAt: now,
     };
     set((s) => ({ tasks: [task, ...s.tasks] }));
   },
   updateTask: (id, patch) =>
-    set((s) => ({ tasks: s.tasks.map((x) => (x.id === id ? { ...x, ...patch } : x)) })),
+    set((s) => ({
+      tasks: s.tasks.map((x) => (x.id === id ? { ...x, ...patch, ...stamp(x, patch) } : x)),
+    })),
   removeTask: (id) => set((s) => ({ tasks: s.tasks.filter((x) => x.id !== id) })),
   removeAccountTasks: (accountId) =>
     set((s) => ({ tasks: s.tasks.filter((x) => x.accountId !== accountId) })),

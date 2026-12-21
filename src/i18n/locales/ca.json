@@ -727,5 +727,15 @@
     "deleteShort": "Elimina",
     "deleteOf": "Elimina {{name}}",
     "deleteTitle": "Vols eliminar {{name}}?"
+  },
+  "notifications": {
+    "assignedTitle": "Assignades a tu",
+    "deadlinesTitle": "Properes dates límit",
+    "assignedBy": "{{name}} t'ha assignat aquesta tasca",
+    "assigned": "T'han assignat aquesta tasca",
+    "new": "Nova",
+    "unread_one": "Notificacions, {{count}} nova",
+    "unread_other": "Notificacions, {{count}} noves",
+    "empty": "Estàs al dia. Aquí apareixeran les noves tasques que t'assignin i les dates límit dels propers 3 dies."
   }
 }

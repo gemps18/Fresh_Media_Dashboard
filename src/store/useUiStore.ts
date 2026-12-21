@@ -15,6 +15,10 @@ interface UiState {
   setMobileMenuOpen: (open: boolean) => void;
   toggleTheme: () => void;
   setSelectedIdea: (id: string | null) => void;
+  openTaskId: string | null; // the task or lead whose side panel is open
+  openLeadId: string | null;
+  setOpenTask: (id: string | null) => void;
+  setOpenLead: (id: string | null) => void;
   postsQuery: string;
   setPostsQuery: (q: string) => void;
 }
@@ -27,6 +31,10 @@ export const useUiStore = create<UiState>()(
       mobileMenuOpen: false,
       theme: "light",
       selectedIdeaId: null,
+      openTaskId: null,
+      openLeadId: null,
+      setOpenTask: (id) => set({ openTaskId: id }),
+      setOpenLead: (id) => set({ openLeadId: id }),
       postsQuery: "",
       setPostsQuery: (q) => set({ postsQuery: q }),
       setSection: (id) => set({ activeSection: id, mobileMenuOpen: false }),

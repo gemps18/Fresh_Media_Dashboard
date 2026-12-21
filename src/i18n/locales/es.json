@@ -727,5 +727,15 @@
     "deleteShort": "Eliminar",
     "deleteOf": "Eliminar {{name}}",
     "deleteTitle": "¿Eliminar {{name}}?"
+  },
+  "notifications": {
+    "assignedTitle": "Asignadas a ti",
+    "deadlinesTitle": "Próximas fechas límite",
+    "assignedBy": "{{name}} te ha asignado esta tarea",
+    "assigned": "Te han asignado esta tarea",
+    "new": "Nueva",
+    "unread_one": "Notificaciones, {{count}} nueva",
+    "unread_other": "Notificaciones, {{count}} nuevas",
+    "empty": "Estás al día. Aquí aparecerán las nuevas tareas que te asignen y las fechas límite de los próximos 3 días."
   }
 }

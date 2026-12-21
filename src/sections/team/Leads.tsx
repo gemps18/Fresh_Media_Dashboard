@@ -8,6 +8,7 @@ import LeadCard from "./LeadCard";
 import LeadPanel from "./LeadPanel";
 import { useAccountStore } from "@/store/useAccountStore";
 import { useLeadStore } from "@/store/useLeadStore";
+import { useUiStore } from "@/store/useUiStore";
 import { useFormat } from "@/lib/format";
 import { todayISO } from "@/lib/dates";
 import {
@@ -138,7 +139,8 @@ export default function Leads() {
   const { money } = useFormat();
   const accounts = useAccountStore((s) => s.accounts);
   const { available, leads, removeLead } = useLeadStore();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const openId = useUiStore((s) => s.openLeadId);
+  const setOpenId = useUiStore((s) => s.setOpenLead);
   const [movingId, setMovingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 

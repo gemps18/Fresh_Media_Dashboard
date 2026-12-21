@@ -10,6 +10,7 @@ import TaskRow from "./TaskRow";
 import { useAccountStore, useActiveAccount } from "@/store/useAccountStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTaskStore } from "@/store/useTaskStore";
+import { useUiStore } from "@/store/useUiStore";
 import { UNASSIGNED, assigneeOf, matchesPerson, sortTasks, type TaskFilters } from "@/lib/tasks";
 
 const input =
@@ -145,7 +146,8 @@ export default function Todo() {
     client: "all",
     done: false,
   });
-  const [openId, setOpenId] = useState<string | null>(null);
+  const openId = useUiStore((s) => s.openTaskId);
+  const setOpenId = useUiStore((s) => s.setOpenTask);
 
   const header = <PageHeader title={t("nav.todo")} context={t("tasks.allClients")} />;
 

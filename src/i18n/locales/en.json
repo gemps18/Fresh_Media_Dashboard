@@ -726,5 +726,15 @@
     "deleteShort": "Delete",
     "deleteOf": "Delete {{name}}",
     "deleteTitle": "Delete {{name}}?"
+  },
+  "notifications": {
+    "assignedTitle": "Assigned to you",
+    "deadlinesTitle": "Upcoming deadlines",
+    "assignedBy": "{{name}} assigned you this task",
+    "assigned": "You were assigned this task",
+    "new": "New",
+    "unread_one": "Notifications, {{count}} new",
+    "unread_other": "Notifications, {{count}} new",
+    "empty": "You're all caught up. New assignments and deadlines in the next 3 days will show up here."
   }
 }

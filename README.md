@@ -42,6 +42,7 @@ The sidebar has fourteen sections in five groups. The account switcher at the to
 
 - **Team sign-in.** Only people you create in the database can sign in. Public sign-ups are switched off.
 - **Shared workspace.** Accounts, ideas, research, scripts and notes are stored in the database and shared by everyone on the team.
+- **Notifications.** A bell in the top bar shows tasks a teammate assigned to you, plus your task deadlines and the leads' next actions that are overdue or due in the next 3 days.
 - **Automatic saving.** A status indicator in the top bar shows Saving, Saved or Not saved, retrying.
 - **Multiple accounts.** Each account has its own handles, stats, ideas, research, scripts and notes.
 - **Three languages.** English, Spanish and Catalan, with numbers and dates formatted for the selected language.
@@ -255,6 +256,7 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Insights are rule-based.** The "what's working" and "what's not" cards come from simple calculations on your imported posts, such as best weekday and best format. They need at least five posts to say anything.
 - **Ideas and Ideas bank share the same ideas.** The bank covers every client at once. An idea counts as started when its stage moves past Idea in the content planner.
 - **Team calendar times have a time zone.** Each event is saved in the zone it was planned in and shown in the time of whoever is looking, so a weekly 10:00 in Spain stays at 10:00 there when the clocks change.
+- **Notifications stay inside the dashboard.** Nothing is sent by email or to phones. Leads have no owner, so everyone is notified about their next actions. What each person has already seen is saved with their login.
 - **Leads and clients are separate.** Moving a signed lead to clients creates an account and keeps the lead. Deleting one doesn't delete the other. A lead's last update is set automatically whenever someone changes it, and values are in euros.
 - **Holidays are worked out in the app** (`src/lib/holidays.ts`). Philippine dates without a fixed rule, such as Eid and Chinese New Year, are proclaimed each year and must be added to the list in that file. Catalonia's own holidays are marked separately from the national ones; local city holidays aren't included.
 - **Google Meet is a link.** The dashboard opens Google Meet for you to create the meeting, and you paste its link into the event. It doesn't send invitations or read Google Calendar.
