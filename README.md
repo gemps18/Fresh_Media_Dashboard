@@ -37,11 +37,11 @@ The sidebar has fifteen sections in five groups. The account switcher at the top
 | Team            | **Leads**           | A pipeline of potential clients by stage, with estimated value, first contact, last update and next action, and a button to make a signed lead a client |
 | Team            | **Change log**      | Who added, edited or deleted what across the dashboard, and when, filtered by person and by type                                                        |
 | Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                        |
-| Settings        | **Settings**        | Add, edit and remove accounts, import stats or Apify scraper results, and export or import a full backup                                                |
+| Settings        | **Settings**        | Add, edit and remove accounts, change your own password, import stats or Apify scraper results, and export or import a full backup                      |
 
 ### Across the whole app
 
-- **Team sign-in.** Only people you create in the database can sign in. Public sign-ups are switched off.
+- **Team sign-in.** Only people you create in the database can sign in. Public sign-ups are switched off. Each person can change their own password in **Settings → Your password**.
 - **Shared workspace.** Accounts, ideas, research, scripts and notes are stored in the database and shared by everyone on the team.
 - **Notifications.** A bell in the top bar shows tasks a teammate assigned to you, plus your task deadlines and the leads' next actions that are overdue or due in the next 3 days.
 - **Automatic saving.** A status indicator in the top bar shows Saving, Saved or Not saved, retrying.

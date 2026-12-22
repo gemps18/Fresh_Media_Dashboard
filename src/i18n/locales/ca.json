@@ -584,6 +584,28 @@
     "save": "Desa",
     "saveError": "No s'ha pogut desar el nom. Torna-ho a provar."
   },
+  "password": {
+    "title": "La teva contrasenya",
+    "hint": "Canvia la contrasenya de {{email}}. Només canvia el teu propi accés.",
+    "current": "Contrasenya actual",
+    "next": "Contrasenya nova",
+    "repeat": "Repeteix la contrasenya nova",
+    "rule": "Almenys {{min}} caràcters. Fes servir una que no utilitzis enlloc més.",
+    "show": "Mostra les contrasenyes",
+    "submit": "Canvia la contrasenya",
+    "saving": "Canviant...",
+    "saved": "La contrasenya s'ha canviat. Aquí continues amb la sessió iniciada, i els teus altres dispositius et demanaran la nova en menys d'una hora.",
+    "errors": {
+      "tooShort": "La contrasenya nova ha de tenir almenys {{min}} caràcters.",
+      "tooLong": "La contrasenya nova és massa llarga. Fes servir 72 caràcters o menys.",
+      "mismatch": "Les dues contrasenyes noves no coincideixen.",
+      "same": "La contrasenya nova ha de ser diferent de l'actual.",
+      "wrongCurrent": "La contrasenya actual no és correcta.",
+      "weak": "Aquesta contrasenya és massa fàcil d'endevinar. Prova'n una de més llarga que combini lletres, números i símbols.",
+      "tooMany": "Massa intents. Espera uns minuts i torna-ho a provar.",
+      "failed": "No s'ha pogut canviar la contrasenya. Comprova la connexió i torna-ho a provar."
+    }
+  },
   "events": {
     "kinds": {
       "team": "Reunions d'equip",

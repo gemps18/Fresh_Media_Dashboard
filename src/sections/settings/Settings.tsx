@@ -4,6 +4,7 @@ import AccountList from "./AccountList";
 import EditAccount from "./EditAccount";
 import AddAccount from "./AddAccount";
 import Backup from "./Backup";
+import ChangePassword from "./ChangePassword";
 import Team from "./Team";
 import ImportStats from "./ImportStats";
 import ImportScraper from "./ImportScraper";
@@ -22,6 +23,7 @@ export default function Settings() {
           <AddAccount />
         </div>
         <Team />
+        <ChangePassword />
         <ImportScraper />
         <div id="import-stats" className="scroll-mt-20">
           <ImportStats />

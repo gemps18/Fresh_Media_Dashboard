@@ -584,6 +584,28 @@
     "save": "Save",
     "saveError": "Couldn't save that name. Try again."
   },
+  "password": {
+    "title": "Your password",
+    "hint": "Change the password for {{email}}. Only your own login changes.",
+    "current": "Current password",
+    "next": "New password",
+    "repeat": "Repeat the new password",
+    "rule": "At least {{min}} characters. Use one you don't use anywhere else.",
+    "show": "Show passwords",
+    "submit": "Change password",
+    "saving": "Changing...",
+    "saved": "Your password was changed. You stay signed in here, and your other devices will ask for the new one within an hour.",
+    "errors": {
+      "tooShort": "The new password needs at least {{min}} characters.",
+      "tooLong": "The new password is too long. Use 72 characters or fewer.",
+      "mismatch": "The two new passwords don't match.",
+      "same": "The new password must be different from the current one.",
+      "wrongCurrent": "The current password isn't right.",
+      "weak": "That password is too easy to guess. Try a longer one that mixes letters, numbers and symbols.",
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "failed": "The password couldn't be changed. Check your connection and try again."
+    }
+  },
   "events": {
     "kinds": {
       "team": "Team meetings",

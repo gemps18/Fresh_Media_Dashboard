@@ -584,6 +584,28 @@
     "save": "Guardar",
     "saveError": "No se pudo guardar el nombre. Inténtalo de nuevo."
   },
+  "password": {
+    "title": "Tu contraseña",
+    "hint": "Cambia la contraseña de {{email}}. Solo cambia tu propio acceso.",
+    "current": "Contraseña actual",
+    "next": "Contraseña nueva",
+    "repeat": "Repite la contraseña nueva",
+    "rule": "Al menos {{min}} caracteres. Usa una que no utilices en ningún otro sitio.",
+    "show": "Mostrar contraseñas",
+    "submit": "Cambiar contraseña",
+    "saving": "Cambiando...",
+    "saved": "Tu contraseña se ha cambiado. Aquí sigues con la sesión iniciada, y tus otros dispositivos te pedirán la nueva en menos de una hora.",
+    "errors": {
+      "tooShort": "La contraseña nueva debe tener al menos {{min}} caracteres.",
+      "tooLong": "La contraseña nueva es demasiado larga. Usa 72 caracteres o menos.",
+      "mismatch": "Las dos contraseñas nuevas no coinciden.",
+      "same": "La contraseña nueva debe ser distinta de la actual.",
+      "wrongCurrent": "La contraseña actual no es correcta.",
+      "weak": "Esa contraseña es demasiado fácil de adivinar. Prueba una más larga que combine letras, números y símbolos.",
+      "tooMany": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+      "failed": "No se pudo cambiar la contraseña. Comprueba tu conexión e inténtalo de nuevo."
+    }
+  },
   "events": {
     "kinds": {
       "team": "Reuniones de equipo",
