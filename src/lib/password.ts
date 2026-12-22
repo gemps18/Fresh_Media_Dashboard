@@ -40,3 +40,23 @@ export async function changePassword(
   await supabase.auth.signOut({ scope: "others" }).catch(() => undefined);
   return null;
 }
+
+/* Emails a link that opens the dashboard on the new-password screen. Supabase answers the same way
+   for an unknown address, so this doesn't reveal who has a login. */
+export async function sendResetEmail(email: string): Promise<"tooMany" | "failed" | null> {
+  if (!supabase) return "failed";
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin,
+  });
+  if (!error) return null;
+  return problemFrom(error) === "tooMany" ? "tooMany" : "failed";
+}
+
+/* For someone who came in through a reset email, so there is no current password to ask for */
+export async function setForgottenPassword(next: string): Promise<PasswordProblem | null> {
+  if (!supabase) return "failed";
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) return problemFrom(error);
+  await supabase.auth.signOut({ scope: "others" }).catch(() => undefined);
+  return null;
+}

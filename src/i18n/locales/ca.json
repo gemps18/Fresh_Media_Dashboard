@@ -584,6 +584,24 @@
     "save": "Desa",
     "saveError": "No s'ha pogut desar el nom. Torna-ho a provar."
   },
+  "reset": {
+    "forgot": "Has oblidat la contrasenya?",
+    "title": "Restableix la contrasenya",
+    "subtitle": "T'enviarem un enllaç per correu per triar-ne una de nova.",
+    "send": "Envia l'enllaç",
+    "sending": "Enviant...",
+    "sent": "Si {{email}} té accés, rebrà un enllaç aviat. Funciona una sola vegada i caduca al cap d'una hora. Si no el veus, mira la carpeta de correu brossa.",
+    "back": "Torna a l'inici de sessió",
+    "newTitle": "Tria una contrasenya nova",
+    "newSubtitle": "Per a {{email}}. Després aniràs directament al tauler.",
+    "save": "Desa la contrasenya nova",
+    "saving": "Desant...",
+    "linkFailed": "Aquest enllaç ha caducat o ja s'ha fet servir. Demana'n un de nou a sota.",
+    "errors": {
+      "tooMany": "S'han demanat massa correus. Espera uns minuts i torna-ho a provar.",
+      "failed": "No s'ha pogut enviar el correu. Torna-ho a provar d'aquí a uns minuts."
+    }
+  },
   "password": {
     "title": "La teva contrasenya",
     "hint": "Canvia la contrasenya de {{email}}. Només canvia el teu propi accés.",

@@ -584,6 +584,24 @@
     "save": "Save",
     "saveError": "Couldn't save that name. Try again."
   },
+  "reset": {
+    "forgot": "Forgot your password?",
+    "title": "Reset your password",
+    "subtitle": "We'll email you a link to choose a new one.",
+    "send": "Send link",
+    "sending": "Sending...",
+    "sent": "If {{email}} has a login, a link is on its way. It works once and expires after an hour. If you don't see it, check your spam folder.",
+    "back": "Back to sign in",
+    "newTitle": "Choose a new password",
+    "newSubtitle": "For {{email}}. You'll go straight to the dashboard afterwards.",
+    "save": "Save new password",
+    "saving": "Saving...",
+    "linkFailed": "That link has expired or was already used. Ask for a new one below.",
+    "errors": {
+      "tooMany": "Too many emails were requested. Wait a few minutes and try again.",
+      "failed": "The email couldn't be sent. Try again in a few minutes."
+    }
+  },
   "password": {
     "title": "Your password",
     "hint": "Change the password for {{email}}. Only your own login changes.",

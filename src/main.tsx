@@ -9,7 +9,7 @@ import "./i18n";
 import App from "./App";
 import { startAuth } from "@/store/useAuthStore";
 
-startAuth();
+void startAuth();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

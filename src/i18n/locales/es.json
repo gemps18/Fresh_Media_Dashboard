@@ -584,6 +584,24 @@
     "save": "Guardar",
     "saveError": "No se pudo guardar el nombre. Inténtalo de nuevo."
   },
+  "reset": {
+    "forgot": "¿Has olvidado tu contraseña?",
+    "title": "Restablecer la contraseña",
+    "subtitle": "Te enviaremos un enlace por correo para elegir una nueva.",
+    "send": "Enviar enlace",
+    "sending": "Enviando...",
+    "sent": "Si {{email}} tiene acceso, recibirá un enlace en breve. Funciona una sola vez y caduca en una hora. Si no lo ves, revisa la carpeta de spam.",
+    "back": "Volver a iniciar sesión",
+    "newTitle": "Elige una contraseña nueva",
+    "newSubtitle": "Para {{email}}. Después irás directamente al panel.",
+    "save": "Guardar contraseña nueva",
+    "saving": "Guardando...",
+    "linkFailed": "Ese enlace ha caducado o ya se ha usado. Pide uno nuevo abajo.",
+    "errors": {
+      "tooMany": "Se han pedido demasiados correos. Espera unos minutos y vuelve a intentarlo.",
+      "failed": "No se pudo enviar el correo. Vuelve a intentarlo en unos minutos."
+    }
+  },
   "password": {
     "title": "Tu contraseña",
     "hint": "Cambia la contraseña de {{email}}. Solo cambia tu propio acceso.",

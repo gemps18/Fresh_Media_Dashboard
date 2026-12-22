@@ -41,7 +41,7 @@ The sidebar has fifteen sections in five groups. The account switcher at the top
 
 ### Across the whole app
 
-- **Team sign-in.** Only people you create in the database can sign in. Public sign-ups are switched off. Each person can change their own password in **Settings → Your password**.
+- **Team sign-in.** Only people you create in the database can sign in. Public sign-ups are switched off. Each person can change their own password in **Settings → Your password**, or ask for a reset link by email from the sign-in screen.
 - **Shared workspace.** Accounts, ideas, research, scripts and notes are stored in the database and shared by everyone on the team.
 - **Notifications.** A bell in the top bar shows tasks a teammate assigned to you, plus your task deadlines and the leads' next actions that are overdue or due in the next 3 days.
 - **Automatic saving.** A status indicator in the top bar shows Saving, Saved or Not saved, retrying.
@@ -93,6 +93,11 @@ npm install
 6. Do the same with [`supabase/events.sql`](supabase/events.sql), which adds the team calendar.
 7. Do the same with [`supabase/leads.sql`](supabase/leads.sql), which adds the leads page.
 8. Do the same with [`supabase/changes.sql`](supabase/changes.sql), which starts the change log. Run it last, because it watches all the other tables.
+
+To make **Forgot your password?** work, two more settings are needed in Supabase:
+
+1. **Authentication → URL Configuration:** set the **Site URL** to the address of the live dashboard, and add both that address and `http://localhost:5173` to the **Redirect URLs**.
+2. **Authentication → Email → SMTP Settings:** connect an email service, such as [Resend](https://resend.com/docs/send-with-supabase-smtp). Supabase's built-in email only sends to members of your Supabase organization.
 
 ### 3. Connect the app
 

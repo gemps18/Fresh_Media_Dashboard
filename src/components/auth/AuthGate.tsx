@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Card from "@/components/ui/Card";
+import NewPassword from "./NewPassword";
 import SignIn from "./SignIn";
 import { supabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -14,6 +15,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const ready = useAuthStore((s) => s.ready);
   const session = useAuthStore((s) => s.session);
+  const recovering = useAuthStore((s) => s.recovering);
 
   if (!supabase) {
     return (
@@ -37,5 +39,6 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   }
 
   if (!session) return <SignIn />;
+  if (recovering) return <NewPassword email={session.user.email ?? ""} />;
   return <WorkspaceGate>{children}</WorkspaceGate>;
 }
