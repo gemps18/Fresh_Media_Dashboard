@@ -226,7 +226,7 @@ export default function TeamCalendar() {
   const countOf = (k: EventKind) =>
     occurrences.filter((o) => o.event.kind === k && inMonth(o.day)).length +
     (k === "shoot" ? filmDays.filter((f) => inMonth(f.day)).length : 0);
-  const kinds: Chip[] = EVENT_KINDS.map((k) => ({
+  const kinds = EVENT_KINDS.map((k) => ({
     value: k,
     label: t(`events.kinds.${k}`),
     count: countOf(k),

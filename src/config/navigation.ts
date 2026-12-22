@@ -11,6 +11,7 @@ import {
   Archive,
   CalendarClock,
   Handshake,
+  History,
   TrendingUp,
   Settings,
   type LucideIcon,
@@ -58,6 +59,7 @@ export const navGroups: NavGroup[] = [
       { id: "bank", labelKey: "nav.bank", icon: Archive },
       { id: "schedule", labelKey: "nav.schedule", icon: CalendarClock },
       { id: "leads", labelKey: "nav.leads", icon: Handshake },
+      { id: "changes", labelKey: "nav.changes", icon: History },
     ],
   },
   {

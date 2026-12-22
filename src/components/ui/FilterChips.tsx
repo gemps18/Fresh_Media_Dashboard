@@ -3,7 +3,7 @@ import clsx from "clsx";
 export interface Chip {
   value: string;
   label: string;
-  count: number;
+  count?: number;
 }
 
 export default function FilterChips({
@@ -32,7 +32,7 @@ export default function FilterChips({
           )}
         >
           {c.label}
-          <span className="opacity-70">{c.count}</span>
+          {c.count !== undefined && <span className="opacity-70">{c.count}</span>}
         </button>
       ))}
     </div>

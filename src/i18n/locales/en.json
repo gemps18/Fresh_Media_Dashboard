@@ -22,6 +22,7 @@
     "bank": "Ideas bank",
     "schedule": "Team calendar",
     "leads": "Leads",
+    "changes": "Change log",
     "trends": "Trending Topics",
     "settings": "Settings"
   },
@@ -736,5 +737,54 @@
     "unread_one": "Notifications, {{count}} new",
     "unread_other": "Notifications, {{count}} new",
     "empty": "You're all caught up. New assignments and deadlines in the next 3 days will show up here."
+  },
+  "changes": {
+    "person": "Person",
+    "area": "Area",
+    "yesterday": "Yesterday",
+    "loading": "Loading the change log...",
+    "loadError": "Couldn't load the change log. Check your connection and try again.",
+    "none": "Nothing recorded yet. Changes appear here as your team works.",
+    "noMatches": "No changes match your filters.",
+    "older": "Show older changes",
+    "alsoEdited": "Edited",
+    "to": "to",
+    "empty": "empty",
+    "yes": "Yes",
+    "no": "No",
+    "done": "Done",
+    "open": "Open",
+    "until": "Repeat until",
+    "skipped": "Skipped dates",
+    "stats": "Stats",
+    "tagResults": "Hashtag results",
+    "formerMember": "Former teammate",
+    "formerClient": "Removed client",
+    "did": {
+      "created": "{{name}} added",
+      "updated": "{{name}} edited",
+      "deleted": "{{name}} deleted"
+    },
+    "item": {
+      "tasks": "Task",
+      "ideas": "Idea",
+      "events": "Calendar event",
+      "leads": "Lead",
+      "accounts": "Account",
+      "notes": "Weekly notes",
+      "team_members": "Team member"
+    },
+    "types": {
+      "all": "Everything",
+      "tasks": "Tasks",
+      "ideas": "Ideas",
+      "events": "Team calendar",
+      "leads": "Leads",
+      "accounts": "Accounts",
+      "notes": "Weekly notes",
+      "team_members": "Team names"
+    },
+    "setupTitle": "The change log isn't set up yet",
+    "setupHint": "Run supabase/changes.sql once in the Supabase SQL Editor, then reload this page. Changes are recorded from that moment on."
   }
 }

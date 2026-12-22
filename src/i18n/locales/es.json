@@ -22,6 +22,7 @@
     "bank": "Banco de ideas",
     "schedule": "Calendario del equipo",
     "leads": "Clientes potenciales",
+    "changes": "Registro de cambios",
     "trends": "Temas del momento",
     "settings": "Ajustes"
   },
@@ -737,5 +738,54 @@
     "unread_one": "Notificaciones, {{count}} nueva",
     "unread_other": "Notificaciones, {{count}} nuevas",
     "empty": "Estás al día. Aquí aparecerán las nuevas tareas que te asignen y las fechas límite de los próximos 3 días."
+  },
+  "changes": {
+    "person": "Persona",
+    "area": "Sección",
+    "yesterday": "Ayer",
+    "loading": "Cargando el registro de cambios...",
+    "loadError": "No se pudo cargar el registro de cambios. Comprueba tu conexión e inténtalo de nuevo.",
+    "none": "Aún no hay nada registrado. Los cambios aparecerán aquí a medida que el equipo trabaje.",
+    "noMatches": "Ningún cambio coincide con tus filtros.",
+    "older": "Mostrar cambios anteriores",
+    "alsoEdited": "Editado",
+    "to": "a",
+    "empty": "vacío",
+    "yes": "Sí",
+    "no": "No",
+    "done": "Hecha",
+    "open": "Pendiente",
+    "until": "Repetir hasta",
+    "skipped": "Fechas omitidas",
+    "stats": "Estadísticas",
+    "tagResults": "Resultados de hashtags",
+    "formerMember": "Antiguo miembro del equipo",
+    "formerClient": "Cliente eliminado",
+    "did": {
+      "created": "{{name}} añadió",
+      "updated": "{{name}} editó",
+      "deleted": "{{name}} eliminó"
+    },
+    "item": {
+      "tasks": "Tarea",
+      "ideas": "Idea",
+      "events": "Evento del calendario",
+      "leads": "Cliente potencial",
+      "accounts": "Cuenta",
+      "notes": "Notas semanales",
+      "team_members": "Miembro del equipo"
+    },
+    "types": {
+      "all": "Todo",
+      "tasks": "Tareas",
+      "ideas": "Ideas",
+      "events": "Calendario del equipo",
+      "leads": "Clientes potenciales",
+      "accounts": "Cuentas",
+      "notes": "Notas semanales",
+      "team_members": "Nombres del equipo"
+    },
+    "setupTitle": "El registro de cambios aún no está configurado",
+    "setupHint": "Ejecuta supabase/changes.sql una vez en el SQL Editor de Supabase y recarga esta página. Los cambios se registran a partir de ese momento."
   }
 }

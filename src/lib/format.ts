@@ -40,6 +40,8 @@ export function useFormat() {
       new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(
         new Date(iso),
       ),
+    time: (iso: string) =>
+      new Intl.DateTimeFormat(locale, { timeStyle: "short" }).format(new Date(iso)),
     date: (input: string | number, options?: Intl.DateTimeFormatOptions) => {
       const d = typeof input === "string" ? new Date(`${input}T00:00:00`) : new Date(input);
       return new Intl.DateTimeFormat(

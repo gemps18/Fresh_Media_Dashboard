@@ -19,7 +19,7 @@ The team signs in with their own logins, and everything is stored in a shared da
 
 ## Features
 
-The sidebar has fourteen sections in five groups. The account switcher at the top changes every page at once, except To-do, Ideas bank, Team calendar and Leads, which always show everything.
+The sidebar has fifteen sections in five groups. The account switcher at the top changes every page at once, except To-do, Ideas bank, Team calendar, Leads and Change log, which always show everything.
 
 | Group           | Section             | What it does                                                                                                                                            |
 | --------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,6 +35,7 @@ The sidebar has fourteen sections in five groups. The account switcher at the to
 | Team            | **Ideas bank**      | Every idea with who added it, the client, format, sound, reference link and why it would work, filtered by person and then by client                    |
 | Team            | **Team calendar**   | Weekly team meetings, meetings with a Google Meet link, client meetings, shoots, filming dates from the planner, and Philippine and Spanish holidays    |
 | Team            | **Leads**           | A pipeline of potential clients by stage, with estimated value, first contact, last update and next action, and a button to make a signed lead a client |
+| Team            | **Change log**      | Who added, edited or deleted what across the dashboard, and when, filtered by person and by type                                                        |
 | Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                        |
 | Settings        | **Settings**        | Add, edit and remove accounts, import stats or Apify scraper results, and export or import a full backup                                                |
 
@@ -90,6 +91,7 @@ npm install
 5. Do the same with [`supabase/tasks.sql`](supabase/tasks.sql), which adds the to-do list and the team members. Names start as the first part of each email and can be changed in **Settings → Team**.
 6. Do the same with [`supabase/events.sql`](supabase/events.sql), which adds the team calendar.
 7. Do the same with [`supabase/leads.sql`](supabase/leads.sql), which adds the leads page.
+8. Do the same with [`supabase/changes.sql`](supabase/changes.sql), which starts the change log. Run it last, because it watches all the other tables.
 
 ### 3. Connect the app
 
@@ -227,6 +229,7 @@ supabase/
 ├── tasks.sql        To-do list and team member tables (run after schema.sql)
 ├── events.sql       Team calendar table (run after tasks.sql)
 ├── leads.sql        Leads table (run after schema.sql)
+├── changes.sql      Change log table and the triggers that fill it (run last)
 ├── config.jsonc     Supabase CLI settings (local development, function options)
 └── functions/
     ├── refresh/     The refresh Edge Function: index.ts (server entry) and core.ts (logic)
@@ -258,6 +261,7 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Team calendar times have a time zone.** Each event is saved in the zone it was planned in and shown in the time of whoever is looking, so a weekly 10:00 in Spain stays at 10:00 there when the clocks change.
 - **Notifications stay inside the dashboard.** Nothing is sent by email or to phones. Leads have no owner, so everyone is notified about their next actions. What each person has already seen is saved with their login.
 - **Leads and clients are separate.** Moving a signed lead to clients creates an account and keeps the lead. Deleting one doesn't delete the other. A lead's last update is set automatically whenever someone changes it, and values are in euros.
+- **The change log is written by the database.** It starts when `supabase/changes.sql` is run and can't be edited from the dashboard. Edits by the same person to the same item within 10 minutes become one entry. Scraper refreshes and changes made in the Supabase SQL Editor aren't recorded. For long texts, contact details and lists it says that they changed, not what they said. A new table needs its own trigger there.
 - **Holidays are worked out in the app** (`src/lib/holidays.ts`). Philippine dates without a fixed rule, such as Eid and Chinese New Year, are proclaimed each year and must be added to the list in that file. Catalonia's own holidays are marked separately from the national ones; local city holidays aren't included.
 - **Google Meet is a link.** The dashboard opens Google Meet for you to create the meeting, and you paste its link into the event. It doesn't send invitations or read Google Calendar.
 - **Notion is a link only.** The Calendar shows the ideas planned in this app. The Open in Notion button links to your database, but nothing is read from Notion.

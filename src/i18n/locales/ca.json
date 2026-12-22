@@ -22,6 +22,7 @@
     "bank": "Banc d'idees",
     "schedule": "Calendari de l'equip",
     "leads": "Clients potencials",
+    "changes": "Registre de canvis",
     "trends": "Temes del moment",
     "settings": "Configuració"
   },
@@ -737,5 +738,54 @@
     "unread_one": "Notificacions, {{count}} nova",
     "unread_other": "Notificacions, {{count}} noves",
     "empty": "Estàs al dia. Aquí apareixeran les noves tasques que t'assignin i les dates límit dels propers 3 dies."
+  },
+  "changes": {
+    "person": "Persona",
+    "area": "Secció",
+    "yesterday": "Ahir",
+    "loading": "S'està carregant el registre de canvis...",
+    "loadError": "No s'ha pogut carregar el registre de canvis. Comprova la connexió i torna-ho a provar.",
+    "none": "Encara no hi ha res registrat. Els canvis apareixeran aquí a mesura que l'equip treballi.",
+    "noMatches": "Cap canvi coincideix amb els teus filtres.",
+    "older": "Mostra canvis anteriors",
+    "alsoEdited": "Editat",
+    "to": "a",
+    "empty": "buit",
+    "yes": "Sí",
+    "no": "No",
+    "done": "Feta",
+    "open": "Pendent",
+    "until": "Repeteix fins al",
+    "skipped": "Dates omeses",
+    "stats": "Estadístiques",
+    "tagResults": "Resultats de hashtags",
+    "formerMember": "Antic membre de l'equip",
+    "formerClient": "Client eliminat",
+    "did": {
+      "created": "{{name}} ha afegit",
+      "updated": "{{name}} ha editat",
+      "deleted": "{{name}} ha eliminat"
+    },
+    "item": {
+      "tasks": "Tasca",
+      "ideas": "Idea",
+      "events": "Esdeveniment del calendari",
+      "leads": "Client potencial",
+      "accounts": "Compte",
+      "notes": "Notes setmanals",
+      "team_members": "Membre de l'equip"
+    },
+    "types": {
+      "all": "Tot",
+      "tasks": "Tasques",
+      "ideas": "Idees",
+      "events": "Calendari de l'equip",
+      "leads": "Clients potencials",
+      "accounts": "Comptes",
+      "notes": "Notes setmanals",
+      "team_members": "Noms de l'equip"
+    },
+    "setupTitle": "El registre de canvis encara no està configurat",
+    "setupHint": "Executa supabase/changes.sql una vegada al SQL Editor de Supabase i torna a carregar aquesta pàgina. Els canvis es registren a partir d'aquell moment."
   }
 }

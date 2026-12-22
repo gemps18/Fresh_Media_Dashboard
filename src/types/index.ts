@@ -13,6 +13,7 @@ export type SectionId =
   | "bank"
   | "schedule"
   | "leads"
+  | "changes"
   | "trends"
   | "settings";
 
