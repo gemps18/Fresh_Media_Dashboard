@@ -1,35 +1,50 @@
 import type { ComponentType } from "react";
 import type { SectionId } from "@/types";
-import Overview from "./analytics/Overview";
-import Platforms from "./analytics/Platforms";
-import Posts from "./analytics/Posts";
-import Ideas from "./planning/Ideas";
-import Research from "./planning/Research";
-import Develop from "./planning/Develop";
-import Film from "./planning/Film";
-import Calendar from "./planning/Calendar";
-import Todo from "./team/Todo";
-import IdeasBank from "./team/IdeasBank";
-import TeamCalendar from "./team/TeamCalendar";
-import Leads from "./team/Leads";
-import ChangeLog from "./team/ChangeLog";
-import TrendingTopics from "./trends/TrendingTopics";
-import Settings from "./settings/Settings";
 
-export const sections: Record<SectionId, ComponentType> = {
-  overview: Overview,
-  platforms: Platforms,
-  posts: Posts,
-  ideas: Ideas,
-  research: Research,
-  develop: Develop,
-  film: Film,
-  calendar: Calendar,
-  todo: Todo,
-  bank: IdeasBank,
-  schedule: TeamCalendar,
-  leads: Leads,
-  changes: ChangeLog,
-  trends: TrendingTopics,
-  settings: Settings,
+type PageModule = { default: ComponentType };
+
+/* import() keeps each page in its own file, so signing in doesn't download all of them */
+const importers: Record<SectionId, () => Promise<PageModule>> = {
+  overview: () => import("./analytics/Overview"),
+  platforms: () => import("./analytics/Platforms"),
+  posts: () => import("./analytics/Posts"),
+  ideas: () => import("./planning/Ideas"),
+  research: () => import("./planning/Research"),
+  develop: () => import("./planning/Develop"),
+  film: () => import("./planning/Film"),
+  calendar: () => import("./planning/Calendar"),
+  todo: () => import("./team/Todo"),
+  bank: () => import("./team/IdeasBank"),
+  schedule: () => import("./team/TeamCalendar"),
+  leads: () => import("./team/Leads"),
+  changes: () => import("./team/ChangeLog"),
+  trends: () => import("./trends/TrendingTopics"),
+  settings: () => import("./settings/Settings"),
 };
+
+const loaded = new Map<SectionId, ComponentType>();
+
+/* The browser may remember a section that no longer exists */
+export const knownSection = (id: SectionId): SectionId => (id in importers ? id : "overview");
+
+/* The page if it has already been downloaded, so it can be shown without a loading message */
+export const loadedSection = (id: SectionId) => loaded.get(id);
+
+export async function loadSection(id: SectionId): Promise<ComponentType> {
+  const page = (await importers[id]()).default;
+  loaded.set(id, page);
+  return page;
+}
+
+/* Downloads the other pages one by one. Opening them is then instant, and a dashboard that
+   stays open while a new version goes live already has the pages of its own version. */
+export async function loadRemainingSections() {
+  for (const id of Object.keys(importers) as SectionId[]) {
+    if (loaded.has(id)) continue;
+    try {
+      await loadSection(id);
+    } catch {
+      return; // offline or replaced by a new version: opening the page explains it
+    }
+  }
+}

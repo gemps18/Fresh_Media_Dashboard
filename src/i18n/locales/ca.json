@@ -101,6 +101,10 @@
     "errorBody": "La teva feina desada no s'ha modificat. Torna-ho a provar o torna al Resum.",
     "retry": "Torna-ho a provar",
     "backToOverview": "Torna al Resum",
+    "loadingPage": "Carregant la pàgina...",
+    "notLoadedTitle": "No s'ha pogut carregar aquesta pàgina",
+    "notLoadedBody": "Pot ser que el tauler s'acabi d'actualitzar o que s'hagi tallat la connexió. Recarrega per continuar.",
+    "reload": "Recarrega",
     "cancel": "Cancel·la"
   },
   "posts": {

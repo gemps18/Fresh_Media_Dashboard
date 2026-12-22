@@ -262,6 +262,7 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Large imports.** An account's imported posts are stored in one database row, which is fine for normal use. Scraper imports and refreshes keep the newest 300 posts per account.
 - **Scrapers can break.** They see only public numbers (no reach or watch time), and platforms change often. A failed refresh leaves the existing data as it was.
 - **Instagram conversion is duplicated.** The same logic lives in `src/lib/instagramImport.ts` and `supabase/functions/_shared/instagram.ts`, so change both together.
+- **Pages download separately.** The first visit downloads only the page you open, and the other pages follow in the background. If a page can't be downloaded, for example right after a new version goes live, it offers a Reload button.
 - **Insights are rule-based.** The "what's working" and "what's not" cards come from simple calculations on your imported posts, such as best weekday and best format. They need at least five posts to say anything.
 - **Ideas and Ideas bank share the same ideas.** The bank covers every client at once. An idea counts as started when its stage moves past Idea in the content planner.
 - **Team calendar times have a time zone.** Each event is saved in the zone it was planned in and shown in the time of whoever is looking, so a weekly 10:00 in Spain stays at 10:00 there when the clocks change.

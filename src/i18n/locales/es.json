@@ -101,6 +101,10 @@
     "errorBody": "Tu trabajo guardado no se ha modificado. Inténtalo de nuevo o vuelve al Resumen.",
     "retry": "Reintentar",
     "backToOverview": "Volver al Resumen",
+    "loadingPage": "Cargando página...",
+    "notLoadedTitle": "No se ha podido cargar esta página",
+    "notLoadedBody": "Puede que el panel se acabe de actualizar o que se haya cortado la conexión. Recarga para continuar.",
+    "reload": "Recargar",
     "cancel": "Cancelar"
   },
   "posts": {

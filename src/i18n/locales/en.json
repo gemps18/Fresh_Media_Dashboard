@@ -101,6 +101,10 @@
     "errorBody": "Your saved work wasn't changed. Try again, or go back to Overview.",
     "retry": "Try again",
     "backToOverview": "Back to Overview",
+    "loadingPage": "Loading page...",
+    "notLoadedTitle": "This page couldn't be loaded",
+    "notLoadedBody": "The dashboard may have just been updated, or your connection dropped. Reload to continue.",
+    "reload": "Reload",
     "cancel": "Cancel"
   },
   "posts": {

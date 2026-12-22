@@ -4,12 +4,15 @@ import Shell from "@/components/layout/Shell";
 import AuthGate from "@/components/auth/AuthGate";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import SectionError from "@/components/ui/SectionError";
-import { sections } from "@/sections";
+import { knownSection, loadSection } from "@/sections";
+import SectionPage from "@/sections/SectionPage";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useUiStore } from "@/store/useUiStore";
 
 export default function App() {
   const { t, i18n } = useTranslation();
-  const activeSection = useUiStore((s) => s.activeSection);
+  const activeSection = useUiStore((s) => knownSection(s.activeSection));
+  const signedIn = useAuthStore((s) => s.session !== null);
   const theme = useUiStore((s) => s.theme);
 
   useEffect(() => {
@@ -21,14 +24,17 @@ export default function App() {
     document.title = `${t(`nav.${activeSection}`)} · ${t("app.title")}`;
   }, [activeSection, i18n.resolvedLanguage, t]);
 
-  const Section = sections[activeSection] ?? sections.overview;
+  /* Start on the page while the workspace is still loading. If it fails, SectionPage says so. */
+  useEffect(() => {
+    if (signedIn) loadSection(activeSection).catch(() => undefined);
+  }, [activeSection, signedIn]);
 
   return (
     <AuthGate>
       <Shell>
         {/* key: moving to another page always starts with a fresh, un-crashed boundary */}
         <ErrorBoundary key={activeSection} fallback={(reset) => <SectionError onRetry={reset} />}>
-          <Section />
+          <SectionPage key={activeSection} id={activeSection} />
         </ErrorBoundary>
       </Shell>
     </AuthGate>
