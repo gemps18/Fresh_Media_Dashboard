@@ -2,10 +2,16 @@
    index.ts plugs the real database and the real Apify API into the two interfaces below,
    which also makes this file easy to test with fakes. */
 
-import { mergePosts, normHandle, parseInstagramFiles } from "../_shared/instagram.ts";
-import type { Post } from "../_shared/instagram.ts";
-import { normTag, parseTikTokFiles, parseTikTokHashtags } from "../_shared/tiktok.ts";
-import type { HashtagPost } from "../_shared/tiktok.ts";
+import {
+  hashtagUrl,
+  mergePosts,
+  normHandle,
+  normTag,
+  parseInstagramFiles,
+  parseInstagramHashtags,
+} from "../_shared/instagram.ts";
+import type { HashtagPost, Post } from "../_shared/instagram.ts";
+import { parseTikTokFiles, parseTikTokHashtags } from "../_shared/tiktok.ts";
 
 /* ---------- Settings you may want to change ---------- */
 
@@ -18,6 +24,11 @@ export const APIFY_ACTORS = {
 export type Platform = keyof typeof APIFY_ACTORS;
 const PLATFORMS: Platform[] = ["ig", "tt"];
 
+/* Memory for each Apify run, in MB (a power of 2; the TikTok Actor needs at least 1024).
+   Left alone, the Actors ask for up to 4096 each, and one refresh with hashtags on both platforms
+   then goes just over the 16384 that Apify's free plan allows for everything running at once. */
+const RUN_MEMORY_MB: Record<JobKind, number> = { details: 256, posts: 2048, hashtags: 2048 };
+
 /* How many of an account's newest posts (or TikTok videos) each run fetches.
    The scheduled daily run needs fewer. */
 export const POSTS_LIMIT = { manual: 30, schedule: 12 } as const;
@@ -25,16 +36,27 @@ export const POSTS_LIMIT = { manual: 30, schedule: 12 } as const;
 /* Minutes before the same account can be refreshed again by hand (the schedule isn't limited) */
 export const COOLDOWN_MINUTES = { manual: 60, schedule: 0 } as const;
 
-/* TikTok hashtags for Trending Topics: videos fetched per tag, the most tags in one run,
-   and how many results each tracked tag keeps */
-export const HASHTAG_LIMIT = 30;
+/* Hashtags for Trending Topics: results fetched per tag on each platform, the most tags in one
+   run, and how many results each tracked tag keeps per platform */
+export const HASHTAG_LIMIT = { ig: 30, tt: 30 } as const;
 const MAX_HASHTAGS = 10;
+
+/* The weekdays (in Barcelona) on which the scheduled run fetches hashtags: 0 is Sunday, 1 is
+   Monday... "daily" means every day. The Refresh button always fetches them. */
+export const HASHTAG_DAYS: Record<Platform, "daily" | readonly number[]> = {
+  ig: [1],
+  tt: "daily",
+};
 const MAX_TAG_POSTS = 200;
 
 const MAX_RUN_MINUTES = 45;
 const STUCK_INGEST_MINUTES = 10;
 const MAX_UPDATE_ATTEMPTS = 3;
 const TIME_ZONE = "Europe/Madrid";
+
+/* Stands in for the Apify run id while a job waits for room on Apify. The job counts as running,
+   and each check tries to start it. */
+const WAITING = "waiting";
 
 /* ---------- Shapes ---------- */
 
@@ -70,6 +92,7 @@ export interface NewJob {
 
 export interface JobPatch {
   status?: JobStatus;
+  apify_run_id?: string;
   finished_at?: string;
   error?: string | null;
   summary?: unknown;
@@ -82,8 +105,9 @@ export interface Store {
   /* Jobs that are still active, plus jobs started at or after `since` when it is given */
   listJobs(query: { since?: string }): Promise<Job[]>;
   insertJob(job: NewJob): Promise<void>;
-  /* running -> ingesting. False when another check already took it. */
-  claimJob(id: string): Promise<boolean>;
+  /* running -> ingesting, if the job still has this run id. False when another check already
+     took it (or, for a waiting job, already started it). */
+  claimJob(id: string, runId: string): Promise<boolean>;
   patchJob(id: string, patch: JobPatch): Promise<void>;
 }
 
@@ -93,7 +117,12 @@ export interface ApifyRun {
 }
 
 export interface Apify {
-  startRun(actor: string, input: Record<string, unknown>): Promise<{ id: string }>;
+  /* Throws ApifyBusyError when the account's other runs leave no room for this one */
+  startRun(
+    actor: string,
+    input: Record<string, unknown>,
+    memoryMb: number,
+  ): Promise<{ id: string }>;
   getRun(id: string): Promise<ApifyRun | null>; // null when Apify no longer knows the run
   getItems(datasetId: string): Promise<unknown[]>;
 }
@@ -103,6 +132,9 @@ export interface Deps {
   apify: Apify;
   now?: () => Date;
 }
+
+/* Too much is running on Apify right now: the same run can start later */
+export class ApifyBusyError extends Error {}
 
 export class HttpError extends Error {
   status: number;
@@ -181,6 +213,42 @@ function runsFor(
   ];
 }
 
+/* Whether this refresh fetches a platform's hashtags */
+function hashtagsDue(platform: Platform, trigger: Trigger, now: Date): boolean {
+  const days = HASHTAG_DAYS[platform];
+  if (trigger === "manual" || days === "daily") return true;
+  return days.includes(new Date(`${localDate(now)}T00:00:00Z`).getUTCDay());
+}
+
+/* The input for one run that covers several hashtags */
+function hashtagInput(platform: Platform, tags: string[]): Record<string, unknown> {
+  if (platform === "tt") return { hashtags: tags, resultsPerPage: HASHTAG_LIMIT.tt };
+  return {
+    directUrls: tags.map(hashtagUrl),
+    resultsType: "posts",
+    resultsLimit: HASHTAG_LIMIT.ig,
+    addParentData: false,
+  };
+}
+
+/* Everything one run needs, worked out from the accounts it covers. Null when they no longer have
+   a handle or hashtag to look up. */
+function runInput(
+  platform: Platform,
+  kind: JobKind,
+  trigger: Trigger,
+  rows: AccountRow[],
+): Record<string, unknown> | null {
+  if (kind === "hashtags") {
+    const tags = [...new Set(rows.flatMap((r) => trackedTags(r.data, platform)))];
+    return tags.length > 0 ? hashtagInput(platform, tags.slice(0, MAX_HASHTAGS)) : null;
+  }
+  const handles = rows.map((r) => platformHandle(r.data, platform)).filter(Boolean);
+  if (handles.length === 0) return null;
+  const runs = runsFor(platform, handles, POSTS_LIMIT[trigger]);
+  return runs.find((r) => r.kind === kind)?.input ?? null;
+}
+
 export async function startRefresh(
   deps: Deps,
   opts: { accountId?: string; trigger: Trigger; userId: string | null },
@@ -207,8 +275,34 @@ export async function startRefresh(
     }
   }
 
+  /* Start one run and record it. When Apify has no room, the job is recorded as waiting. */
+  const launch = async (platform: Platform, kind: JobKind, targets: AccountRow[]) => {
+    const input = runInput(platform, kind, opts.trigger, targets);
+    if (!input) return;
+    const ids = targets.map((t) => t.id);
+    try {
+      let runId = WAITING;
+      try {
+        runId = (await apify.startRun(APIFY_ACTORS[platform], input, RUN_MEMORY_MB[kind])).id;
+      } catch (e) {
+        if (!(e instanceof ApifyBusyError)) throw e;
+      }
+      await store.insertJob({
+        platform,
+        kind,
+        account_ids: ids,
+        apify_run_id: runId,
+        source: opts.trigger,
+        requested_by: opts.userId,
+      });
+      result.started.push({ platform, kind, accountIds: ids });
+    } catch (e) {
+      result.errors.push(`${platform} ${kind}: ${message(e)}`);
+    }
+  };
+
   for (const platform of PLATFORMS) {
-    const targets: Array<{ id: string; handle: string }> = [];
+    const targets: AccountRow[] = [];
     for (const row of rows) {
       const handle = platformHandle(row.data, platform);
       const key = `${platform}|${row.id}`;
@@ -217,63 +311,21 @@ export async function startRefresh(
         result.skipped.push({ accountId: row.id, platform, reason: "running" });
       else if (cooling.has(key))
         result.skipped.push({ accountId: row.id, platform, reason: "cooldown" });
-      else targets.push({ id: row.id, handle });
+      else targets.push(row);
     }
-    if (targets.length === 0) continue;
-
-    const ids = targets.map((t) => t.id);
-    const runs = runsFor(
-      platform,
-      targets.map((t) => t.handle),
-      POSTS_LIMIT[opts.trigger],
-    );
-    for (const { kind, input } of runs) {
-      try {
-        const run = await apify.startRun(APIFY_ACTORS[platform], input);
-        await store.insertJob({
-          platform,
-          kind,
-          account_ids: ids,
-          apify_run_id: run.id,
-          source: opts.trigger,
-          requested_by: opts.userId,
-        });
-        result.started.push({ platform, kind, accountIds: ids });
-      } catch (e) {
-        result.errors.push(`${platform} ${kind}: ${message(e)}`);
-      }
-    }
+    /* TikTok has no separate run for "details": runInput has nothing to start there */
+    await launch(platform, "details", targets);
+    await launch(platform, "posts", targets);
   }
 
-  /* TikTok hashtags: one run for every tag tracked by the accounts being refreshed */
-  const tagTargets: Array<{ id: string; tags: string[] }> = [];
-  for (const row of rows) {
-    const tags = trackedTags(row.data, "tt");
-    const key = `tt#|${row.id}`;
-    if (tags.length > 0 && !running.has(key) && !cooling.has(key)) {
-      tagTargets.push({ id: row.id, tags });
-    }
-  }
-  const allTags = [...new Set(tagTargets.flatMap((t) => t.tags))].slice(0, MAX_HASHTAGS);
-  if (allTags.length > 0) {
-    const ids = tagTargets.map((t) => t.id);
-    try {
-      const run = await apify.startRun(APIFY_ACTORS.tt, {
-        hashtags: allTags,
-        resultsPerPage: HASHTAG_LIMIT,
-      });
-      await store.insertJob({
-        platform: "tt",
-        kind: "hashtags",
-        account_ids: ids,
-        apify_run_id: run.id,
-        source: opts.trigger,
-        requested_by: opts.userId,
-      });
-      result.started.push({ platform: "tt", kind: "hashtags", accountIds: ids });
-    } catch (e) {
-      result.errors.push(`tt hashtags: ${message(e)}`);
-    }
+  /* Hashtags: one run per platform for every tag tracked by the accounts being refreshed */
+  for (const platform of PLATFORMS) {
+    if (!hashtagsDue(platform, opts.trigger, now)) continue;
+    const targets = rows.filter((row) => {
+      const key = `${platform}#|${row.id}`;
+      return trackedTags(row.data, platform).length > 0 && !running.has(key) && !cooling.has(key);
+    });
+    await launch(platform, "hashtags", targets);
   }
   return result;
 }
@@ -394,10 +446,15 @@ function parseRun(
   return { byHandle, issues: parsed.data.issues };
 }
 
-/* New hashtag results merged into the account's tracked tags (matched by video link),
-   or null when nothing changes */
+/* What makes a hashtag result unique: its link, or its details when an import had no link */
+const hashtagKey = (p: HashtagPost) =>
+  p.url && p.url !== "#" ? p.url : `${p.platform}|${p.creator}|${p.date}|${p.views}`;
+
+/* One platform's new hashtag results merged into the account's tracked tags (matched by link),
+   or null when nothing changes. The other platform's results are kept as they are. */
 function applyHashtags(
   data: unknown,
+  platform: Platform,
   byTag: Map<string, HashtagPost[]>,
   today: string,
 ): { next: Record<string, unknown>; tags: number; added: number } | null {
@@ -406,33 +463,38 @@ function applyHashtags(
   let added = 0;
   const hashtags = data.hashtags.map((h) => {
     if (!isObject(h) || h.paused === true || typeof h.tag !== "string") return h;
-    if (!Array.isArray(h.platforms) || !h.platforms.includes("tt")) return h;
+    if (!Array.isArray(h.platforms) || !h.platforms.includes(platform)) return h;
     const fresh = byTag.get(normTag(h.tag));
     if (!fresh || fresh.length === 0) return h;
 
     const existing = Array.isArray(h.posts) ? (h.posts as HashtagPost[]) : [];
-    const byUrl = new Map(existing.map((p) => [p.url, p] as const));
+    const others = existing.filter((p) => p.platform !== platform);
+    const byKey = new Map(
+      existing.filter((p) => p.platform === platform).map((p) => [hashtagKey(p), p] as const),
+    );
     for (const p of fresh) {
-      if (!byUrl.has(p.url)) added += 1;
-      byUrl.set(p.url, p);
+      if (!byKey.has(hashtagKey(p))) added += 1;
+      byKey.set(hashtagKey(p), p);
     }
     tags += 1;
-    const posts = [...byUrl.values()]
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, MAX_TAG_POSTS);
-    return { ...h, posts };
+    const newestFirst = (a: HashtagPost, b: HashtagPost) => b.date.localeCompare(a.date);
+    const kept = [...byKey.values()].sort(newestFirst).slice(0, MAX_TAG_POSTS);
+    return { ...h, posts: [...others, ...kept].sort(newestFirst) };
   });
   if (tags === 0) return null;
   return { next: { ...data, hashtags, dataAsOf: today }, tags, added };
 }
 
 async function ingestHashtags(deps: Deps, job: Job, items: unknown[], today: string) {
-  const byTag = parseTikTokHashtags(items, today);
+  const byTag =
+    job.platform === "tt"
+      ? parseTikTokHashtags(items, today)
+      : parseInstagramHashtags(items, today);
   const accounts: AccountSummary[] = [];
   for (const row of await deps.store.listAccounts(job.account_ids)) {
     const outcome: { tags?: number; added?: number } = {};
     await changeAccount(deps.store, row.id, (data) => {
-      const applied = applyHashtags(data, byTag, today);
+      const applied = applyHashtags(data, job.platform, byTag, today);
       if (!applied) return null;
       outcome.tags = applied.tags;
       outcome.added = applied.added;
@@ -485,6 +547,28 @@ async function ingest(deps: Deps, job: Job, datasetId: string, now: Date) {
   return { accounts, issues };
 }
 
+/* Try to start a job that was waiting for room on Apify. It is claimed first, so two checks at the
+   same time can't start (and pay for) the same run twice. */
+async function startWaiting(deps: Deps, job: Job): Promise<void> {
+  const { store, apify } = deps;
+  if (!(await store.claimJob(job.id, WAITING))) return; // another check is starting it
+  const input = runInput(
+    job.platform,
+    job.kind,
+    job.source,
+    await store.listAccounts(job.account_ids),
+  );
+  if (!input) throw new Error("There is nothing left to refresh.");
+  try {
+    const actor = APIFY_ACTORS[job.platform];
+    const run = await apify.startRun(actor, input, RUN_MEMORY_MB[job.kind]);
+    await store.patchJob(job.id, { status: "running", apify_run_id: run.id });
+  } catch (e) {
+    if (!(e instanceof ApifyBusyError)) throw e;
+    await store.patchJob(job.id, { status: "running" });
+  }
+}
+
 export async function checkJobs(deps: Deps): Promise<CheckResult> {
   const { store, apify } = deps;
   const now = (deps.now ?? (() => new Date()))();
@@ -497,7 +581,9 @@ export async function checkJobs(deps: Deps): Promise<CheckResult> {
     (j) => j.status === "running" || j.status === "ingesting",
   );
 
-  for (const job of active) {
+  /* Finished runs first, so the jobs waiting for room on Apify are tried after them */
+  const isWaiting = (j: Job) => j.status === "running" && j.apify_run_id === WAITING;
+  for (const job of active.filter((j) => !isWaiting(j))) {
     const ageMinutes = (now.getTime() - Date.parse(job.started_at)) / 60_000;
     let claimed = false;
     try {
@@ -514,7 +600,7 @@ export async function checkJobs(deps: Deps): Promise<CheckResult> {
         await fail(job, "Apify no longer has this run.");
         out.failed++;
       } else if (run.status === "SUCCEEDED") {
-        claimed = await store.claimJob(job.id);
+        claimed = await store.claimJob(job.id, job.apify_run_id);
         if (!claimed) {
           out.pending++; // another check is saving it
           continue;
@@ -541,6 +627,18 @@ export async function checkJobs(deps: Deps): Promise<CheckResult> {
       } else {
         out.pending++; // a hiccup talking to Apify: look again on the next check
       }
+    }
+  }
+
+  for (const job of active.filter(isWaiting)) {
+    const ageMinutes = (now.getTime() - Date.parse(job.started_at)) / 60_000;
+    try {
+      if (ageMinutes > MAX_RUN_MINUTES) throw new Error("Apify had no room to run this.");
+      await startWaiting(deps, job);
+      out.pending++;
+    } catch (e) {
+      await fail(job, message(e));
+      out.failed++;
     }
   }
   return out;

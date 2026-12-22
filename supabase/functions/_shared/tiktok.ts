@@ -1,10 +1,10 @@
 /* TikTok scraper results (clockworks/tiktok-scraper, profile runs) turned into dashboard posts.
-   Plain TypeScript; the only import is the shared Post type and helpers from instagram.ts.
+   Plain TypeScript; the only import is the shared types and helpers from instagram.ts.
    The manual import in the dashboard (src/lib/tiktokImport.ts) has its own copy of this logic:
    when you change one, change the other. */
 
-import { normHandle } from "./instagram.ts";
-import type { Post } from "./instagram.ts";
+import { normHandle, normTag } from "./instagram.ts";
+import type { HashtagPost, Post } from "./instagram.ts";
 
 type Rec = Record<string, unknown>;
 
@@ -187,16 +187,6 @@ export function parseTikTokFiles(files: unknown[], today: string): TtParseResult
 }
 
 /* ---------- Hashtag runs (for Trending Topics) ---------- */
-
-export interface HashtagPost {
-  platform: "tt" | "ig" | "yt";
-  creator: string;
-  views: number;
-  date: string; // YYYY-MM-DD
-  url: string;
-}
-
-export const normTag = (s: string) => s.trim().replace(/^#+/, "").replace(/\s+/g, "").toLowerCase();
 
 /* Hashtag results grouped by tag. Ads are left out, like on profiles, so paid reach doesn't
    pass for a trend. */

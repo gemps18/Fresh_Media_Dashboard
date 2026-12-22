@@ -189,6 +189,7 @@ It takes a JSON `POST` with one of two actions:
 
 - **Who can call it:** a signed-in teammate (the app sends their login), or the scheduler, which sends the `CRON_SECRET` value in an `x-cron-secret` header.
 - **Limits:** a manual refresh fetches the newest 30 posts per account and can run once an hour per account. A scheduled refresh fetches 12 and has no cooldown. Each Apify run is capped at US$2.
+- **Room on Apify:** Apify's free plan allows 16,384 MB of memory for everything running at once. Each run asks for 2,048 MB at most, and a run that still doesn't fit waits and starts by itself once there is room.
 - **Safe saving:** a failed run never changes account data. Results are saved only if nobody edited the account in the meantime, and the function retries otherwise, so a teammate's edit is never overwritten.
 - **Progress:** every run is recorded in the `refresh_jobs` table (running, ingesting, ingested or failed), which signed-in users can read.
 
@@ -212,7 +213,12 @@ It takes a JSON `POST` with one of two actions:
 - **Refresh button:** Overview, Platforms and Posts show when the data was last refreshed, plus a Refresh button for accounts with an Instagram handle. While a refresh runs, the page asks the function to `check` every few seconds, so new numbers appear in a few minutes.
 - **Daily schedule:** [`supabase/schedule.sql`](supabase/schedule.sql) uses `pg_cron` and `pg_net` to start a refresh of every account at 08:00 Barcelona time, and to run `check` every 2 minutes while a job is running. Before running it, turn on both extensions and store two Vault secrets: `project_url` (the project's URL) and `refresh_cron_secret` (the same value as the function's `CRON_SECRET`).
 
-It also fetches the newest TikTok videos for every tracked hashtag that has TikTok ticked (30 per tag, up to 10 tags per run), skipping ads. Instagram hashtags still come from imports.
+It also fetches posts for every tracked hashtag that isn't paused, with one Apify run for each platform ticked (30 results per tag, up to 10 tags per run). The daily schedule fetches TikTok hashtags every day and Instagram hashtags on Mondays only, to keep Apify costs down (`HASHTAG_DAYS` in `supabase/functions/refresh/core.ts`). The Refresh button always fetches both:
+
+- **TikTok:** ads are skipped.
+- **Instagram:** the same Actor as the profile refresh reads each hashtag's page. Only reels and videos are kept, because Trending Topics ranks by views and Instagram gives no view count for photos and carousels. Paid partnerships are skipped too. Apify charges for every result it returns, including the ones left out.
+
+Each tag keeps its newest 200 results per platform.
 
 ## Project structure
 

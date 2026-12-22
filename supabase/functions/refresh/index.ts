@@ -11,7 +11,7 @@
    Secrets to set in Supabase (Edge Functions > Secrets): APIFY_TOKEN and CRON_SECRET. */
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { HttpError, checkJobs, startRefresh } from "./core.ts";
+import { ApifyBusyError, HttpError, checkJobs, startRefresh } from "./core.ts";
 import type { AccountRow, Apify, Job, JobPatch, NewJob, Store } from "./core.ts";
 
 /* The most one scraper run may cost, in US dollars: a safety net against surprises */
@@ -106,12 +106,13 @@ const store: Store = {
     if (error) throw new Error(error.message);
   },
 
-  async claimJob(id) {
+  async claimJob(id, runId) {
     const { data, error } = await admin()
       .from("refresh_jobs")
       .update({ status: "ingesting" })
       .eq("id", id)
       .eq("status", "running")
+      .eq("apify_run_id", runId)
       .select("id");
     if (error) throw new Error(error.message);
     return (data ?? []).length > 0;
@@ -125,15 +126,23 @@ const store: Store = {
 
 /* ---------- Apify ---------- */
 
-async function apifyError(res: Response): Promise<string> {
+async function apifyError(res: Response): Promise<Error> {
+  let type = "";
   let detail = "";
   try {
     const body = await res.json();
+    type = String(body?.error?.type ?? "");
     detail = String(body?.error?.message ?? "");
   } catch {
     /* not JSON */
   }
-  return `Apify answered ${res.status}${detail ? `: ${detail.slice(0, 200)}` : ""}`;
+  const text = `Apify answered ${res.status}${detail ? `: ${detail.slice(0, 200)}` : ""}`;
+  /* Other runs are using all the memory or run slots the plan allows. Running out of monthly
+     credit is also a 402, but waiting doesn't help there, so it stays a normal error. */
+  const busy =
+    res.status === 402 &&
+    (/memory-limit|concurrent/.test(type) || /memory limit|concurrent/i.test(detail));
+  return busy ? new ApifyBusyError(text) : new Error(text);
 }
 
 function makeApify(token: string): Apify {
@@ -144,13 +153,16 @@ function makeApify(token: string): Apify {
     });
 
   return {
-    async startRun(actor, input) {
-      const res = await call(`/actors/${actor}/runs?maxTotalChargeUsd=${MAX_RUN_COST_USD}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
-      });
-      if (!res.ok) throw new Error(await apifyError(res));
+    async startRun(actor, input, memoryMb) {
+      const res = await call(
+        `/actors/${actor}/runs?maxTotalChargeUsd=${MAX_RUN_COST_USD}&memory=${memoryMb}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+        },
+      );
+      if (!res.ok) throw await apifyError(res);
       const body = await res.json();
       return { id: String(body.data.id) };
     },
@@ -158,7 +170,7 @@ function makeApify(token: string): Apify {
     async getRun(id) {
       const res = await call(`/actor-runs/${encodeURIComponent(id)}`);
       if (res.status === 404) return null;
-      if (!res.ok) throw new Error(await apifyError(res));
+      if (!res.ok) throw await apifyError(res);
       const body = await res.json();
       return {
         status: String(body.data.status),
@@ -173,7 +185,7 @@ function makeApify(token: string): Apify {
         const res = await call(
           `/datasets/${encodeURIComponent(datasetId)}/items?format=json&limit=${page}&offset=${offset}`,
         );
-        if (!res.ok) throw new Error(await apifyError(res));
+        if (!res.ok) throw await apifyError(res);
         const chunk = await res.json();
         if (!Array.isArray(chunk)) throw new Error("Apify sent something unexpected.");
         items.push(...chunk);

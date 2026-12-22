@@ -235,3 +235,62 @@ export function mergePosts(existing: Post[], fresh: Post[]): Post[] {
   for (const p of fresh) byId.set(p.id, p);
   return [...byId.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
 }
+
+/* ---------- Hashtag runs (for Trending Topics) ---------- */
+
+export interface HashtagPost {
+  platform: "tt" | "ig" | "yt";
+  creator: string;
+  views: number;
+  date: string; // YYYY-MM-DD
+  url: string;
+}
+
+export const normTag = (s: string) => s.trim().replace(/^#+/, "").replace(/\s+/g, "").toLowerCase();
+
+/* The Instagram page of a hashtag, which is what the scraper is given... */
+export const hashtagUrl = (tag: string) =>
+  `https://www.instagram.com/explore/tags/${encodeURIComponent(tag)}/`;
+
+/* ...and the hashtag back from that link, or "" when it is some other link */
+function tagFromUrl(url: unknown): string {
+  if (typeof url !== "string") return "";
+  try {
+    const m = /^\/explore\/tags\/([^/]+)/.exec(new URL(url).pathname);
+    return m ? normTag(decodeURIComponent(m[1])) : "";
+  } catch {
+    return "";
+  }
+}
+
+/* Hashtag results grouped by tag. Trending Topics ranks by views and Instagram only gives a view
+   count for videos, so photos and carousels are left out. Paid partnerships are left out too,
+   like TikTok ads. */
+export function parseInstagramHashtags(
+  items: unknown[],
+  today: string,
+): Map<string, HashtagPost[]> {
+  const latest = nextDay(today);
+  const byTag = new Map<string, HashtagPost[]>();
+  const seen = new Set<string>();
+
+  for (const item of items) {
+    if (classify(item) !== "post") continue;
+    const rec = item as Rec;
+    const tag = tagFromUrl(rec.inputUrl);
+    if (!tag || rec.paidPartnership === true) continue;
+
+    const creator = normHandle(str(rec.ownerUsername));
+    const date = toDay(rec.timestamp);
+    const views = count(rec.videoPlayCount) ?? count(rec.igPlayCount);
+    const url = httpUrl(rec.url);
+    if (!creator || !date || date > latest || views === undefined || !url) continue;
+    if (seen.has(`${tag}|${url}`)) continue;
+    seen.add(`${tag}|${url}`);
+
+    const list = byTag.get(tag) ?? [];
+    list.push({ platform: "ig", creator, views, date, url });
+    byTag.set(tag, list);
+  }
+  return byTag;
+}
