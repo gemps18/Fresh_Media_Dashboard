@@ -48,6 +48,7 @@ The sidebar has fifteen sections in five groups. The account switcher at the top
 - **Multiple accounts.** Each account has its own handles, stats, ideas, research, scripts and notes.
 - **Three languages.** English, Spanish and Catalan, with numbers and dates formatted for the selected language.
 - **Light and dark mode.** Your choice is remembered on your device.
+- **Sidebar groups that open and close.** Click a group name to show or hide its pages. Your choice is remembered on your device, and opening a page opens its group.
 - **Responsive layout.** The sidebar collapses on desktop, becomes a slide-out menu on phones, and a bottom tab bar gives quick access to the main pages.
 - **Accessibility.** Keyboard navigation with visible focus, labelled controls, screen-reader text for icon-only buttons, and reduced-motion support.
 - **Safe imports.** Imported files are checked and cleaned before use. Anything skipped is listed, and no numbers are invented.

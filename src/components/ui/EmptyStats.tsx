@@ -31,7 +31,7 @@ export default function EmptyStats({ message }: { message: string }) {
         onClick={() => goTo(needsHandle ? "edit-account" : "import-stats")}
         className="mt-6 rounded-full bg-primary px-6 py-2 text-sm font-medium text-white hover:brightness-110"
       >
-        {needsHandle ? t("empty.addHandle") : t("settings.import.title")}
+        {needsHandle ? t("empty.addHandle") : t("import.title")}
       </button>
     </Card>
   );

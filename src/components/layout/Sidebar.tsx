@@ -1,8 +1,8 @@
 import clsx from "clsx";
-import { Zap } from "lucide-react";
+import { ChevronDown, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import AccountSwitcher from "./AccountSwitcher";
-import { navGroups, settingsItem, type NavItem } from "@/config/navigation";
+import { navGroups, settingsItem, type NavGroup, type NavItem } from "@/config/navigation";
 import { useUiStore } from "@/store/useUiStore";
 
 function NavButton({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
@@ -26,6 +26,42 @@ function NavButton({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
       <Icon className="h-5 w-5 shrink-0" />
       <span className={clsx(collapsed && "md:hidden")}>{t(item.labelKey)}</span>
     </button>
+  );
+}
+
+function NavSection({ group, collapsed }: { group: NavGroup; collapsed: boolean }) {
+  const { t } = useTranslation();
+  const open = useUiStore((s) => s.openNavGroups.includes(group.id));
+  const toggle = useUiStore((s) => s.toggleNavGroup);
+  const holdsActive = useUiStore((s) => group.items.some((item) => item.id === s.activeSection));
+  const listId = `nav-group-${group.id}`;
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => toggle(group.id)}
+        aria-expanded={open}
+        aria-controls={listId}
+        className={clsx(
+          "mt-2 flex min-h-10 w-full items-center gap-2 rounded-full px-3.5 py-1 text-left text-xs font-semibold tracking-wide uppercase transition-colors hover:bg-canvas/60",
+          !open && holdsActive ? "text-success" : "text-muted",
+          collapsed && "md:hidden",
+        )}
+      >
+        <span className="flex-1">{t(group.labelKey)}</span>
+        <ChevronDown
+          className={clsx("h-4 w-4 shrink-0 transition-transform", !open && "-rotate-90")}
+        />
+      </button>
+      {collapsed && <div className="mx-3 my-2 hidden border-t border-canvas md:block" />}
+      {/* The icon-only sidebar has no headings to open, so it always shows every page */}
+      <div id={listId} className={clsx("space-y-1", !open && "hidden", collapsed && "md:block")}>
+        {group.items.map((item) => (
+          <NavButton key={item.id} item={item} collapsed={collapsed} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -65,22 +101,7 @@ export default function Sidebar() {
         {/* The groups from config/navigation.ts, with Settings pinned below */}
         <nav className="flex-1 overflow-y-auto px-2 pb-2">
           {navGroups.map((group) => (
-            <div key={group.id}>
-              <p
-                className={clsx(
-                  "px-4 pt-4 pb-1 text-xs font-semibold tracking-wide text-muted uppercase",
-                  collapsed && "md:hidden",
-                )}
-              >
-                {t(group.labelKey)}
-              </p>
-              {collapsed && <div className="mx-3 my-2 hidden border-t border-canvas md:block" />}
-              <div className="space-y-1">
-                {group.items.map((item) => (
-                  <NavButton key={item.id} item={item} collapsed={collapsed} />
-                ))}
-              </div>
-            </div>
+            <NavSection key={group.id} group={group} collapsed={collapsed} />
           ))}
         </nav>
 

@@ -31,7 +31,7 @@ function IssueList({ issues }: { issues: Issue[] }) {
       {issues.map((issue) => (
         <li key={issue.code}>
           <span className="font-medium">
-            {t(`settings.import.issues.${issue.code}`, { n: issue.count })}
+            {t(`import.issues.${issue.code}`, { n: issue.count })}
           </span>
           {issue.examples.length > 0 && (
             <span className="text-muted"> · {issue.examples.map((e) => `“${e}”`).join(", ")}</span>
@@ -115,12 +115,12 @@ export default function ImportStats() {
 
   return (
     <Card>
-      <h3 className="text-xl font-semibold">{t("settings.import.title")}</h3>
-      <p className="mb-5 max-w-2xl text-sm text-muted">{t("settings.import.hint")}</p>
+      <h3 className="text-xl font-semibold">{t("import.title")}</h3>
+      <p className="mb-5 max-w-2xl text-sm text-muted">{t("import.hint")}</p>
 
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm">
-          <span className="text-muted">{t("settings.import.target")}</span>
+          <span className="text-muted">{t("import.target")}</span>
           <select
             value={target.id}
             onChange={(e) => {
@@ -144,7 +144,7 @@ export default function ImportStats() {
           className={`${button} bg-primary text-white`}
         >
           <Upload className="h-4 w-4" />
-          {t("settings.import.choose")}
+          {t("import.choose")}
         </button>
         <button
           type="button"
@@ -152,7 +152,7 @@ export default function ImportStats() {
           className={`${button} bg-canvas text-ink`}
         >
           <Download className="h-4 w-4" />
-          {t("settings.import.template")}
+          {t("import.template")}
         </button>
         <input
           ref={fileRef}
@@ -166,31 +166,29 @@ export default function ImportStats() {
       </div>
 
       <details className="mt-5 rounded-xl bg-canvas p-4">
-        <summary className="cursor-pointer text-sm font-medium">
-          {t("settings.import.promptTitle")}
-        </summary>
-        <p className="mt-3 text-sm text-muted">{t("settings.import.promptHint")}</p>
+        <summary className="cursor-pointer text-sm font-medium">{t("import.promptTitle")}</summary>
+        <p className="mt-3 text-sm text-muted">{t("import.promptHint")}</p>
         <textarea
           readOnly
           rows={10}
           value={prompt}
-          aria-label={t("settings.import.promptLabel")}
+          aria-label={t("import.promptLabel")}
           onFocus={(e) => e.currentTarget.select()}
           className="mt-3 w-full resize-y rounded-xl bg-surface p-3 font-mono text-xs text-ink outline-none"
         />
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" onClick={copy} className={`${button} bg-primary text-white`}>
             <Copy className="h-4 w-4" />
-            {t("settings.import.copy")}
+            {t("import.copy")}
           </button>
           {copied === "ok" && (
             <span role="status" className="text-sm font-medium text-success">
-              {t("settings.import.copied")}
+              {t("import.copied")}
             </span>
           )}
           {copied === "fail" && (
             <span role="alert" className="text-sm text-danger">
-              {t("settings.import.copyFail")}
+              {t("import.copyFail")}
             </span>
           )}
         </div>
@@ -198,38 +196,34 @@ export default function ImportStats() {
 
       {failure && (
         <div role="alert" className="mt-5">
-          <p className="text-sm text-danger">{t(`settings.import.errors.${failure.code}`)}</p>
+          <p className="text-sm text-danger">{t(`import.errors.${failure.code}`)}</p>
           {failure.issues.length > 0 && <IssueList issues={failure.issues} />}
         </div>
       )}
 
       {done && (
         <p role="status" className="mt-5 text-sm font-medium text-success">
-          {t("settings.import.done", done)}
+          {t("import.done", done)}
         </p>
       )}
 
       {parsed && plan && (
         <div className="mt-5 rounded-xl bg-canvas p-4">
-          <p className="font-medium">{t("settings.import.previewTitle", { name: target.name })}</p>
+          <p className="font-medium">{t("import.previewTitle", { name: target.name })}</p>
           <p className="mt-1 text-sm text-muted">
-            {t("settings.import.asOf", { date: date(plan.dataAsOf) })}
-            {plan.raised && ` · ${t("settings.import.raised")}`}
+            {t("import.asOf", { date: date(plan.dataAsOf) })}
+            {plan.raised && ` · ${t("import.raised")}`}
           </p>
 
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-surface text-left text-xs text-muted">
-                  <th className="pb-2 font-medium">{t("settings.import.colPlatform")}</th>
-                  <th className="pb-2 text-right font-medium">
-                    {t("settings.import.colFollowers")}
-                  </th>
-                  <th className="pb-2 text-right font-medium">{t("settings.import.colPosts")}</th>
-                  <th className="pb-2 text-right font-medium">
-                    {t("settings.import.colReplaces")}
-                  </th>
-                  <th className="pb-2 pl-4 font-medium">{t("settings.import.colPeriod")}</th>
+                  <th className="pb-2 font-medium">{t("import.colPlatform")}</th>
+                  <th className="pb-2 text-right font-medium">{t("import.colFollowers")}</th>
+                  <th className="pb-2 text-right font-medium">{t("import.colPosts")}</th>
+                  <th className="pb-2 text-right font-medium">{t("import.colReplaces")}</th>
+                  <th className="pb-2 pl-4 font-medium">{t("import.colPeriod")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -264,14 +258,14 @@ export default function ImportStats() {
 
           {(plan.hashtags.updated > 0 || plan.hashtags.added > 0) && (
             <p className="mt-3 text-sm">
-              {t("settings.import.hashtagsLine", {
+              {t("import.hashtagsLine", {
                 updated: plan.hashtags.updated,
                 added: plan.hashtags.added,
                 kept: plan.hashtags.kept,
               })}
             </p>
           )}
-          <p className="mt-2 text-xs text-muted">{t("settings.import.keptNote")}</p>
+          <p className="mt-2 text-xs text-muted">{t("import.keptNote")}</p>
 
           <div className="mt-3 space-y-2">
             {plan.platforms
@@ -281,19 +275,19 @@ export default function ImportStats() {
                   key={row.platform}
                   className="rounded-xl bg-warning-soft px-3 py-2 text-sm text-[#6b4f00]"
                 >
-                  {t("settings.import.noHandle", { platform: PLATFORM_META[row.platform].name })}
+                  {t("import.noHandle", { platform: PLATFORM_META[row.platform].name })}
                 </p>
               ))}
             {plan.hashtags.skippedPosts > 0 && (
               <p className="rounded-xl bg-warning-soft px-3 py-2 text-sm text-[#6b4f00]">
-                {t("settings.import.hashtagSkipped", { n: plan.hashtags.skippedPosts })}
+                {t("import.hashtagSkipped", { n: plan.hashtags.skippedPosts })}
               </p>
             )}
           </div>
 
           {parsed.issues.length > 0 && (
             <div className="mt-4">
-              <p className="text-sm font-medium">{t("settings.import.issuesTitle")}</p>
+              <p className="text-sm font-medium">{t("import.issuesTitle")}</p>
               <IssueList issues={parsed.issues} />
             </div>
           )}
@@ -304,14 +298,14 @@ export default function ImportStats() {
               onClick={confirm}
               className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white hover:brightness-110"
             >
-              {t("settings.import.confirm", { name: target.name })}
+              {t("import.confirm", { name: target.name })}
             </button>
             <button
               type="button"
               onClick={() => setParsed(null)}
               className="rounded-full bg-surface px-4 py-2 text-sm font-medium"
             >
-              {t("settings.import.cancel")}
+              {t("import.cancel")}
             </button>
           </div>
         </div>

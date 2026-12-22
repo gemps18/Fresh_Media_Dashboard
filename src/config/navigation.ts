@@ -69,6 +69,10 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
+/* The group a section belongs to; Settings has none */
+export const groupOf = (id: SectionId) =>
+  navGroups.find((group) => group.items.some((item) => item.id === id))?.id;
+
 /* Pinned at the bottom of the sidebar */
 export const settingsItem: NavItem = {
   id: "settings",
