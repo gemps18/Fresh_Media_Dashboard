@@ -21,26 +21,27 @@ The team signs in with their own logins, and everything is stored in a shared da
 
 The sidebar has fifteen sections in five groups. The account switcher at the top changes every page at once, except To-do, Ideas bank, Team calendar, Leads and Change log, which always show everything.
 
-| Group           | Section             | What it does                                                                                                                                            |
-| --------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Analytics       | **Overview**        | Followers per platform, views by week, best day to post, a posting-consistency gauge, top 5 posts and weekly notes                                      |
-| Analytics       | **Platforms**       | One tab per platform with summary cards, "what's working" and "what's not" cards that name the posts they're based on, and a top posts table            |
-| Analytics       | **Posts**           | Every post in one list with search, a platform filter, sorting by date or views, and an Audit panel that compares a post with the platform average      |
-| Content planner | **Ideas**           | Quick-add box, grid and list views, filters (platform, priority, stage, tags) and a side panel to edit each idea                                        |
-| Content planner | **Research**        | Save inspiration, competitor posts, questions, keywords and hook ideas for a chosen idea                                                                |
-| Content planner | **Develop**         | Write the hook, a three-part script (hook, main part, call to action) and the caption, with word counts and an estimated spoken length                  |
-| Content planner | **Film**            | Shot list, filming-day plan, week and month schedule, and a status tracker from Need to film to Posted                                                  |
-| Content planner | **Calendar**        | Month, board and list views by stage and due date, a count for each stage and an Open in Notion link                                                    |
-| Team            | **To-do**           | Tasks with a client, an assignee and a deadline, filtered by person and then by client, with overdue tasks highlighted                                  |
-| Team            | **Ideas bank**      | Every idea with who added it, the client, format, sound, reference link and why it would work, filtered by person and then by client                    |
-| Team            | **Team calendar**   | Weekly team meetings, meetings with a Google Meet link, client meetings, shoots, filming dates from the planner, and Philippine and Spanish holidays    |
-| Team            | **Leads**           | A pipeline of potential clients by stage, with estimated value, first contact, last update and next action, and a button to make a signed lead a client |
-| Team            | **Change log**      | Who added, edited or deleted what across the dashboard, and when, filtered by person and by type                                                        |
-| Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                        |
-| Settings        | **Settings**        | Add, edit and remove accounts, change your own password, import stats or Apify scraper results, and export or import a full backup                      |
+| Group           | Section             | What it does                                                                                                                                                                       |
+| --------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Analytics       | **Overview**        | Followers per platform, views by week, best day to post, a posting-consistency gauge, top 5 posts and weekly notes                                                                 |
+| Analytics       | **Platforms**       | One tab per platform with summary cards, "what's working" and "what's not" cards that name the posts they're based on, and a top posts table                                       |
+| Analytics       | **Posts**           | Every post in one list with search, a platform filter, sorting by date or views, and an Audit panel that compares a post with the platform average                                 |
+| Content planner | **Ideas**           | Quick-add box, grid and list views, filters (platform, priority, stage, tags) and a side panel to edit each idea                                                                   |
+| Content planner | **Research**        | Save inspiration, competitor posts, questions, keywords and hook ideas for a chosen idea                                                                                           |
+| Content planner | **Develop**         | Write the hook, a three-part script (hook, main part, call to action) and the caption, with word counts and an estimated spoken length                                             |
+| Content planner | **Film**            | Shot list, filming-day plan, week and month schedule, and a status tracker from Need to film to Posted                                                                             |
+| Content planner | **Calendar**        | Month, board and list views by stage and due date, a count for each stage and an Open in Notion link                                                                               |
+| Team            | **To-do**           | Tasks with a client, an assignee and a deadline, filtered by person and then by client, with overdue tasks highlighted                                                             |
+| Team            | **Ideas bank**      | Every idea with who added it, the client, format, sound, reference link and why it would work, filtered by person and then by client                                               |
+| Team            | **Team calendar**   | Weekly team meetings, meetings with a Google Meet link, client meetings, shoots, filming dates from the planner, and Philippine and Spanish holidays                               |
+| Team            | **Leads**           | A pipeline of potential clients by stage, with estimated value, first contact, last update and next action, and a button to make a signed lead a client                            |
+| Team            | **Change log**      | Who added, edited or deleted what across the dashboard, and when, filtered by person and by type                                                                                   |
+| Trends          | **Trending Topics** | A card per tracked hashtag, top posts and top creators, filters for platform and the last 7, 30 or 90 days, and a hashtag editor                                                   |
+| Settings        | **Settings**        | Add, edit and remove accounts, change your own password, choose the sections in your phone's bottom bar, import stats or Apify scraper results, and export or import a full backup |
 
 ### Across the whole app
 
+- **Tour and help.** A short tour starts by itself the first time each person signs in, and can be left at any step. The question mark in the top bar opens a guide for the page on screen, with a search across all the guides and a button to take the tour again.
 - **Team sign-in.** Only people you create in the database can sign in. Public sign-ups are switched off. Each person can change their own password in **Settings → Your password**, or ask for a reset link by email from the sign-in screen.
 - **Shared workspace.** Accounts, ideas, research, scripts and notes are stored in the database and shared by everyone on the team.
 - **Notifications.** A bell in the top bar shows tasks a teammate assigned to you, plus your task deadlines and the leads' next actions that are overdue or due in the next 3 days.
@@ -49,7 +50,7 @@ The sidebar has fifteen sections in five groups. The account switcher at the top
 - **Three languages.** English, Spanish and Catalan, with numbers and dates formatted for the selected language.
 - **Light and dark mode.** Your choice is remembered on your device.
 - **Sidebar groups that open and close.** Click a group name to show or hide its pages. Your choice is remembered on your device, and opening a page opens its group.
-- **Responsive layout.** The sidebar collapses on desktop, becomes a slide-out menu on phones, and a bottom tab bar gives quick access to the main pages.
+- **Responsive layout.** The sidebar collapses on desktop, becomes a slide-out menu on phones, and a bottom tab bar gives quick access to four sections. Each person chooses theirs in **Settings → Your phone's bottom bar**, and the choice is saved with their login.
 - **Accessibility.** Keyboard navigation with visible focus, labelled controls, screen-reader text for icon-only buttons, and reduced-motion support.
 - **Safe imports.** Imported files are checked and cleaned before use. Anything skipped is listed, and no numbers are invented.
 
@@ -235,9 +236,10 @@ The cover links from the scrapers stop working after a few days, so a second Edg
 src/
 ├── components/
 │   ├── auth/        Sign-in screen, sign-in gate and workspace loader
+│   ├── help/        First sign-in tour, help button and help panel
 │   ├── layout/      Shell, sidebar, top bar, sync status, account switcher, bottom tab bar
 │   └── ui/          Cards, tables, badges, modals, side panels, charts
-├── config/          Sidebar navigation
+├── config/          Sidebar navigation, help topics and tour steps
 ├── data/            Starting account (and an unused demo file with sample accounts)
 ├── i18n/            i18next setup and the en, es and ca translation files
 ├── lib/             Stats, insights, planner, trends, dates, backup and import logic,
@@ -282,6 +284,7 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Insights are rule-based.** The "what's working" and "what's not" cards come from simple calculations on your imported posts, such as best weekday and best format. They need at least five posts to say anything.
 - **Ideas and Ideas bank share the same ideas.** The bank covers every client at once. An idea counts as started when its stage moves past Idea in the content planner.
 - **Team calendar times have a time zone.** Each event is saved in the zone it was planned in and shown in the time of whoever is looking, so a weekly 10:00 in Spain stays at 10:00 there when the clocks change.
+- **Help texts are part of the translations.** They are under `help` and `tour` in the three locale files, and button names in them are filled in from the real buttons. When you add or change a section, update its guide there and its entry in `src/config/help.ts`. Whether someone has seen the tour is saved with their login.
 - **Notifications stay inside the dashboard.** Nothing is sent by email or to phones. Leads have no owner, so everyone is notified about their next actions. What each person has already seen is saved with their login.
 - **Leads and clients are separate.** Moving a signed lead to clients creates an account and keeps the lead. Deleting one doesn't delete the other. A lead's last update is set automatically whenever someone changes it, and values are in euros.
 - **The change log is written by the database.** It starts when `supabase/changes.sql` is run and can't be edited from the dashboard. Edits by the same person to the same item within 10 minutes become one entry. Scraper refreshes and changes made in the Supabase SQL Editor aren't recorded. For long texts, contact details and lists it says that they changed, not what they said. A new table needs its own trigger there.

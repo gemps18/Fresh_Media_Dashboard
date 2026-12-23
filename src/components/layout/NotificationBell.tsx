@@ -162,6 +162,7 @@ export default function NotificationBell({ userId }: { userId: string }) {
     <>
       <button
         type="button"
+        data-tour="notifications"
         onClick={onOpen}
         aria-haspopup="dialog"
         aria-label={

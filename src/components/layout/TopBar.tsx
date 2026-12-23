@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import NotificationBell from "./NotificationBell";
 import ThemeToggle from "./ThemeToggle";
+import HelpButton from "@/components/help/HelpButton";
 import { supabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useUiStore } from "@/store/useUiStore";
@@ -31,7 +32,7 @@ export default function TopBar() {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 bg-surface px-4 sm:gap-4">
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-2 bg-surface px-4 sm:gap-4">
       <button
         type="button"
         onClick={onMenu}
@@ -55,6 +56,7 @@ export default function TopBar() {
 
       <SyncStatus />
       {session && <NotificationBell userId={session.user.id} />}
+      <HelpButton />
       <LanguageSwitcher />
       <ThemeToggle />
       {session && (
@@ -73,7 +75,7 @@ export default function TopBar() {
       <img
         src="/assets/profile-1.jpg"
         alt=""
-        className="h-9 w-9 rounded-full bg-canvas object-cover"
+        className="h-9 w-9 rounded-full bg-canvas object-cover max-sm:hidden"
       />
     </header>
   );

@@ -830,5 +830,505 @@
     },
     "setupTitle": "The change log isn't set up yet",
     "setupHint": "Run supabase/changes.sql once in the Supabase SQL Editor, then reload this page. Changes are recorded from that moment on."
+  },
+  "tour": {
+    "progress": "{{step}} of {{total}}",
+    "exit": "Exit tour",
+    "back": "Back",
+    "next": "Next",
+    "start": "Start",
+    "finish": "Finish",
+    "steps": {
+      "welcome": {
+        "title": "Welcome to the dashboard",
+        "text": "This short tour shows you where everything is. You can exit whenever you like and take it again later from the help button."
+      },
+      "clients": {
+        "title": "Choose a client",
+        "text": "Pick the client or brand you want to work on here. The analytics, content planner and trends pages all switch to it. The Team pages always show every client."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "text": "See how the client is doing. $t(nav.overview) sums everything up, $t(nav.platforms) looks at one social network at a time, and $t(nav.posts) lists every post with its numbers."
+      },
+      "planner": {
+        "title": "Content planner",
+        "text": "Take an idea from first thought to published post: save it in $t(nav.ideas), collect material in $t(nav.research), write the script in $t(nav.develop), plan the shoot in $t(nav.film) and check the dates in $t(nav.calendar)."
+      },
+      "team": {
+        "title": "Team",
+        "text": "Your shared workspace: tasks, a bank of ideas for every client, meetings and shoots, potential clients, and a log of who changed what."
+      },
+      "trends": {
+        "title": "Trends",
+        "text": "See how the hashtags you follow are doing, with the top posts and creators for each client's niche."
+      },
+      "settings": {
+        "title": "Settings",
+        "text": "Add or edit clients, change the names your team sees, and choose your own password. If someone else created your login, changing the password is a good first step."
+      },
+      "saving": {
+        "title": "Everything saves by itself",
+        "text": "There's no save button for your daily work. This label tells you when your changes are stored, and your teammates see them shortly after."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "text": "The bell shows tasks assigned to you and deadlines that are coming up. A red number means there's something new."
+      },
+      "help": {
+        "title": "Help is always here",
+        "text": "Click this button on any page to see how that page works. From there you can also search every guide or take this tour again."
+      },
+      "mobileTabs": {
+        "title": "Your shortcuts on the phone",
+        "text": "On your phone, a bar at the bottom keeps four sections one tap away. Choose which four in $t(nav.settings). $t(topbar.more) opens the full menu."
+      }
+    }
+  },
+  "help": {
+    "title": "Help",
+    "tour": "Take the tour",
+    "tourHint": "A quick look at where everything is",
+    "search": "Search help...",
+    "noResults": "Nothing matches your search. Try another word.",
+    "allTopics": "All topics",
+    "open": "Open {{page}}",
+    "general": "Around the dashboard",
+    "topics": {
+      "clients": {
+        "title": "Switching clients",
+        "intro": "The dashboard keeps each client or brand separate. You choose which one you're looking at.",
+        "items": [
+          {
+            "title": "Switch client",
+            "text": "Click the name at the top of the sidebar and pick another one. Your choice only affects your own screen."
+          },
+          {
+            "title": "Know which pages change",
+            "text": "The analytics, content planner and trends pages follow the client you choose. The pages under $t(nav.groups.team) always show every client and have their own filters."
+          },
+          {
+            "title": "Add a client",
+            "text": "Go to $t(nav.settings) and fill in $t(settings.addTitle). A signed lead can also become a client from the $t(nav.leads) page."
+          }
+        ]
+      },
+      "saving": {
+        "title": "Saving and sharing",
+        "intro": "Your work is stored in a database the whole team shares.",
+        "items": [
+          {
+            "title": "Check that it's saved",
+            "text": "The label at the top shows $t(sync.saved) when everything is stored. If it says $t(sync.error), keep the page open: the dashboard keeps trying."
+          },
+          {
+            "title": "See your teammates' work",
+            "text": "Changes from other people appear by themselves within about half a minute."
+          },
+          {
+            "title": "Avoid overwriting each other",
+            "text": "You can work on different things at the same time. If two people edit the same item at the same moment, the last change is the one that stays."
+          }
+        ]
+      },
+      "notifications": {
+        "title": "Notifications",
+        "intro": "The bell at the top tells you what needs your attention.",
+        "items": [
+          {
+            "title": "What you'll see",
+            "text": "Tasks a teammate assigned to you, your own task deadlines, and next actions for leads. Deadlines appear from 3 days ahead and stay while they're overdue."
+          },
+          {
+            "title": "Open an item",
+            "text": "Click a notification to go straight to that task or lead."
+          },
+          {
+            "title": "Clear the red number",
+            "text": "Opening the bell marks everything as seen. A deadline leaves the list when the task is done or its date changes."
+          },
+          {
+            "title": "Where they appear",
+            "text": "Only inside the dashboard. Nothing is sent to your email or phone."
+          }
+        ]
+      },
+      "display": {
+        "title": "Language and appearance",
+        "intro": "Set the dashboard up the way you like it. This only changes your own device.",
+        "items": [
+          {
+            "title": "Change the language",
+            "text": "Use the EN, ES or CA menu at the top. What your team has written stays in its original language."
+          },
+          {
+            "title": "Light or dark",
+            "text": "Click the moon or sun at the top."
+          },
+          {
+            "title": "Make room on screen",
+            "text": "The menu button at the top left shrinks the sidebar to icons. Click a group name in the sidebar to open or close it."
+          }
+        ]
+      },
+      "password": {
+        "title": "Your login and password",
+        "intro": "Your login is personal, so choose a password only you know.",
+        "items": [
+          {
+            "title": "Change your password",
+            "text": "Go to $t(nav.settings), find $t(password.title), and enter your current password and the new one twice."
+          },
+          {
+            "title": "If you forget it",
+            "text": "On the sign-in screen, click $t(reset.forgot) and follow the link you get by email."
+          },
+          {
+            "title": "Sign out",
+            "text": "Click the door icon at the top right. Do this on computers you share."
+          }
+        ]
+      },
+      "overview": {
+        "intro": "A summary of how the chosen client is doing across all its platforms.",
+        "items": [
+          {
+            "title": "Read the main numbers",
+            "text": "The cards show the followers on each platform and the views of posts from the last 30 days. The chart shows views week by week."
+          },
+          {
+            "title": "Decide when to post",
+            "text": "$t(overview.bestDay) shows which weekday gets the most views on average. $t(overview.consistency) compares the last 7 days with the weekly goal, which you can change in $t(nav.settings)."
+          },
+          {
+            "title": "Leave notes for the team",
+            "text": "Write in $t(overview.notes) at the bottom. Each client has its own notes, and the whole team can read and edit them."
+          },
+          {
+            "title": "Get newer numbers",
+            "text": "The blue label shows the date of the numbers. $t(refresh.button) fetches new ones from Instagram and TikTok. Each refresh uses up part of a limited allowance, so check the date first."
+          },
+          {
+            "title": "If the page is empty",
+            "text": "The client has no social media handles or no stats yet. The button on the page takes you to the right place in $t(nav.settings)."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "A closer look at one social network at a time.",
+        "items": [
+          {
+            "title": "Choose a platform",
+            "text": "Click a tab at the top. Only the platforms this client uses appear."
+          },
+          {
+            "title": "Understand the averages",
+            "text": "$t(platforms.avgEngagement) is the share of views that turned into likes, comments, shares or saves. Posts without a view count are left out."
+          },
+          {
+            "title": "Learn from past posts",
+            "text": "$t(platforms.working) and $t(platforms.notWorking) are worked out from the client's own posts, such as the best weekday or format. They need at least five posts to say anything."
+          },
+          {
+            "title": "See the best posts",
+            "text": "The table lists up to 10 posts with the most views on that platform."
+          }
+        ]
+      },
+      "posts": {
+        "intro": "Every post of the chosen client in one list.",
+        "items": [
+          {
+            "title": "Find a post",
+            "text": "Type part of its caption in the search box, or click a platform to see only its posts. The search box at the top of the dashboard brings you here too."
+          },
+          {
+            "title": "Sort the list",
+            "text": "Click the date or views heading. Click it again to reverse the order."
+          },
+          {
+            "title": "Compare a post with the average",
+            "text": "Click $t(posts.audit) next to a post to see whether it did better or worse than similar posts, number by number."
+          },
+          {
+            "title": "Why some views are missing",
+            "text": "Instagram doesn't show view counts for photos and carousels, so they appear as a dash."
+          }
+        ]
+      },
+      "ideas": {
+        "intro": "Where every piece of content starts, for the chosen client.",
+        "items": [
+          {
+            "title": "Save an idea",
+            "text": "Type it in the box at the top and click $t(planner.addIdea). The hook, its opening line, is optional."
+          },
+          {
+            "title": "Add the details",
+            "text": "Click an idea to set its platforms, priority, stage, due date and tags, or to delete it."
+          },
+          {
+            "title": "Find an idea",
+            "text": "Search, or filter by platform, priority, stage or tag. The two buttons at the top right switch between cards and a list."
+          },
+          {
+            "title": "Move it forward",
+            "text": "Open the idea and use the buttons under $t(planner.workOn) to continue in $t(nav.research), $t(nav.develop) or $t(nav.film)."
+          }
+        ]
+      },
+      "research": {
+        "intro": "Collect everything that will help you make one idea.",
+        "items": [
+          {
+            "title": "Choose the idea",
+            "text": "Pick it from the list at the top. $t(nav.develop) and $t(nav.film) will show the same one."
+          },
+          {
+            "title": "Save what you find",
+            "text": "Choose a type, such as $t(research.kinds.inspiration) or $t(research.kinds.keyword), write it down and click $t(research.save). Inspiration and competitor posts can include a link."
+          },
+          {
+            "title": "Try out hooks",
+            "text": "Save several under $t(research.kinds.hook), then click $t(research.useAsHook) on the best one to make it the idea's hook."
+          }
+        ]
+      },
+      "develop": {
+        "intro": "Write the hook, script and caption for one idea.",
+        "items": [
+          {
+            "title": "Write the script",
+            "text": "Choose the idea at the top, then fill in the three parts: the hook, the main part and the call to action."
+          },
+          {
+            "title": "Reuse your research",
+            "text": "The hook ideas you saved in $t(nav.research) appear under the hook. Click one to use it."
+          },
+          {
+            "title": "Check the length",
+            "text": "$t(develop.summary) estimates how long the script takes to say out loud."
+          },
+          {
+            "title": "Move to the next stage",
+            "text": "Click $t(develop.startScripting) when you begin and $t(develop.readyToFilm) when the script is finished."
+          }
+        ]
+      },
+      "film": {
+        "intro": "Plan the shoot and follow each video until it's posted.",
+        "items": [
+          {
+            "title": "List your shots",
+            "text": "Choose the idea at the top and add each shot. Tick them off as you film, and use the arrows to change the order."
+          },
+          {
+            "title": "Set the dates",
+            "text": "Choose a filming date and a posting date. The filming date also appears in the $t(nav.schedule)."
+          },
+          {
+            "title": "Plan a filming day",
+            "text": "$t(film.dayPlan) shows everything planned for one day. Go to a day and add the idea you're working on to it."
+          },
+          {
+            "title": "Follow the progress",
+            "text": "In $t(film.tracker), use the arrows to move a video from $t(planner.stages.needToFilm) to $t(planner.stages.posted)."
+          }
+        ]
+      },
+      "calendar": {
+        "intro": "The chosen client's ideas, by due date and stage.",
+        "items": [
+          {
+            "title": "Change the view",
+            "text": "Use the buttons at the top right: a month, a board with one column per stage, or a list."
+          },
+          {
+            "title": "Filter by stage",
+            "text": "Click a stage to see only its ideas. The number shows how many there are."
+          },
+          {
+            "title": "Edit an idea",
+            "text": "Click it to change its due date, stage or details. Ideas without a due date are listed separately."
+          },
+          {
+            "title": "Meetings and shoots",
+            "text": "Those are in the $t(nav.schedule), under $t(nav.groups.team)."
+          }
+        ]
+      },
+      "todo": {
+        "intro": "The whole team's tasks, for every client.",
+        "items": [
+          {
+            "title": "Add a task",
+            "text": "Write what needs doing, choose who does it, the client and a deadline, and click $t(tasks.add). The person gets a notification."
+          },
+          {
+            "title": "See only your tasks",
+            "text": "Click your name in the first row of filters. The second row filters by client."
+          },
+          {
+            "title": "Finish a task",
+            "text": "Tick the box next to it. Finished tasks move to $t(tasks.done), where you can reopen them."
+          },
+          {
+            "title": "Change a task",
+            "text": "Click it to edit it, add details or links, give it to someone else, or delete it."
+          }
+        ]
+      },
+      "bank": {
+        "intro": "Ideas from the whole team, for every client in one place.",
+        "items": [
+          {
+            "title": "Share an idea",
+            "text": "Write it and choose the client. If you can, add the format, the song or sound, a reference link and why it would work."
+          },
+          {
+            "title": "Browse the ideas",
+            "text": "Filter by who added them, by client, or by whether work has started."
+          },
+          {
+            "title": "Turn it into content",
+            "text": "Open an idea and click $t(bank.openPlanner). These are the same ideas you see in $t(nav.ideas), so nothing has to be copied."
+          }
+        ]
+      },
+      "schedule": {
+        "intro": "Meetings, shoots and holidays for the whole team.",
+        "items": [
+          {
+            "title": "Add an event",
+            "text": "Give it a name, a type and a date, then click $t(events.add). It opens so you can add the client, the people and a Google Meet link."
+          },
+          {
+            "title": "Weekly meetings",
+            "text": "Events of the type $t(events.kind.team) repeat every week. Open one to skip a single date or choose when it stops."
+          },
+          {
+            "title": "Add a video call",
+            "text": "Open the event and click $t(events.createMeet). Copy the link Google gives you and paste it into the event. Invitations aren't sent, so tell the people who are going."
+          },
+          {
+            "title": "Time zones",
+            "text": "Times appear in your own time zone. Open an event to see it in both Spain and the Philippines."
+          },
+          {
+            "title": "Holidays",
+            "text": "Philippine holidays are yellow and Spanish ones are red. Use the checkboxes to hide them."
+          }
+        ]
+      },
+      "leads": {
+        "intro": "Follow potential clients from the first message to the signature.",
+        "items": [
+          {
+            "title": "Add a lead",
+            "text": "Enter the name and anything else you know: contact, estimated value in euros, first contact and next action."
+          },
+          {
+            "title": "Move it along",
+            "text": "Choose the new stage on its card. The total at the top adds up the leads that are still open."
+          },
+          {
+            "title": "Never miss a follow-up",
+            "text": "Click $t(leads.edit) and set a next action with a date. Everyone on the team is notified when it's close."
+          },
+          {
+            "title": "Turn it into a client",
+            "text": "When a lead is under $t(leads.stages.signed), click $t(leads.move). Then add its social media handles in $t(nav.settings)."
+          }
+        ]
+      },
+      "changes": {
+        "intro": "Who added, edited or deleted something, and when.",
+        "items": [
+          {
+            "title": "Look something up",
+            "text": "Filter by person or by type. The newest changes are at the top, and $t(changes.older) goes further back."
+          },
+          {
+            "title": "What it records",
+            "text": "Changes to tasks, ideas, events, leads, accounts, weekly notes and team names. Several edits by the same person to the same item within 10 minutes count as one."
+          },
+          {
+            "title": "What it can't do",
+            "text": "It only shows what happened. You can't undo a change from here."
+          }
+        ]
+      },
+      "trends": {
+        "intro": "What's getting attention in the chosen client's niche.",
+        "items": [
+          {
+            "title": "Read the cards",
+            "text": "Each card is a hashtag you follow, with the views and number of posts found for it. Below are the top posts and creators."
+          },
+          {
+            "title": "Narrow it down",
+            "text": "Search for a hashtag or creator, choose a platform, or change the period."
+          },
+          {
+            "title": "Choose your hashtags",
+            "text": "Click $t(trends.manage) to add, pause or remove them. A new hashtag stays empty until the next time results are collected."
+          }
+        ]
+      },
+      "settings": {
+        "intro": "Clients, team, passwords and data. Most changes here affect everyone.",
+        "items": [
+          {
+            "title": "Edit a client",
+            "text": "Switch to it under $t(settings.accounts), then change its name, handles, weekly posting goal or Notion link."
+          },
+          {
+            "title": "Remove a client carefully",
+            "text": "This also deletes its ideas, tasks and events for the whole team, and it can't be undone."
+          },
+          {
+            "title": "Change team names",
+            "text": "Under $t(team.title) you can correct the name shown when a task is assigned."
+          },
+          {
+            "title": "Import stats",
+            "text": "$t(scraper.title) and $t(import.title) load numbers from files. You only need them if you've been given a file to load."
+          },
+          {
+            "title": "Back up and restore",
+            "text": "$t(settings.backup.export) saves a copy of the team's work. $t(settings.backup.import) replaces everything for everyone, so agree on it with your team first."
+          }
+        ]
+      },
+      "mobileTabs": {
+        "title": "Your phone's bottom bar",
+        "intro": "On a phone, the bar at the bottom keeps four sections one tap away. You decide which ones.",
+        "items": [
+          {
+            "title": "Choose your four sections",
+            "text": "Go to $t(nav.settings), find $t(mobileTabs.title) and pick a section for each place. You can do this on your computer too."
+          },
+          {
+            "title": "Change the order",
+            "text": "Pick a section that's already in the bar, and the two swap places."
+          },
+          {
+            "title": "Reach everything else",
+            "text": "$t(topbar.more) always stays at the end of the bar and opens the full menu."
+          },
+          {
+            "title": "Only yours",
+            "text": "Your choice is saved with your login, so it follows you to any phone and nobody else's bar changes."
+          }
+        ]
+      }
+    }
+  },
+  "mobileTabs": {
+    "title": "Your phone's bottom bar",
+    "hint": "Choose the four sections you want at the bottom of the screen on your phone. Only your own login changes. More always stays, so you can reach everything else.",
+    "place": "Place {{place}}",
+    "reset": "Back to the usual four",
+    "error": "Your choice couldn't be saved."
   }
 }

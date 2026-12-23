@@ -831,5 +831,505 @@
     },
     "setupTitle": "El registre de canvis encara no està configurat",
     "setupHint": "Executa supabase/changes.sql una vegada al SQL Editor de Supabase i torna a carregar aquesta pàgina. Els canvis es registren a partir d'aquell moment."
+  },
+  "tour": {
+    "progress": "{{step}} de {{total}}",
+    "exit": "Surt del recorregut",
+    "back": "Enrere",
+    "next": "Següent",
+    "start": "Comença",
+    "finish": "Acaba",
+    "steps": {
+      "welcome": {
+        "title": "Et donem la benvinguda al tauler",
+        "text": "Aquest breu recorregut t'ensenya on és cada cosa. Pots sortir quan vulguis i repetir-lo més tard des del botó d'ajuda."
+      },
+      "clients": {
+        "title": "Tria un client",
+        "text": "Tria aquí el client o la marca amb què vols treballar. Les pàgines d'analítica, planificador de contingut i tendències canvien a aquest client. Les d'Equip mostren sempre tots els clients."
+      },
+      "analytics": {
+        "title": "Analítica",
+        "text": "Mira com li va al client. $t(nav.overview) ho reuneix tot, $t(nav.platforms) analitza una xarxa social cada vegada i $t(nav.posts) mostra totes les publicacions amb les seves xifres."
+      },
+      "planner": {
+        "title": "Planificador de contingut",
+        "text": "Porta una idea des del principi fins a la publicació: desa-la a $t(nav.ideas), reuneix material a $t(nav.research), escriu el guió a $t(nav.develop), planifica la gravació a $t(nav.film) i consulta les dates a $t(nav.calendar)."
+      },
+      "team": {
+        "title": "Equip",
+        "text": "El vostre espai comú: tasques, un banc d'idees per a tots els clients, reunions i rodatges, clients potencials i un registre de qui ha canviat què."
+      },
+      "trends": {
+        "title": "Tendències",
+        "text": "Mira com funcionen els hashtags que segueixes, amb les millors publicacions i creadors del nínxol de cada client."
+      },
+      "settings": {
+        "title": "Configuració",
+        "text": "Afegeix o edita clients, canvia els noms que veu l'equip i tria la teva pròpia contrasenya. Si una altra persona va crear el teu accés, canviar la contrasenya és un bon primer pas."
+      },
+      "saving": {
+        "title": "Tot es desa sol",
+        "text": "No hi ha cap botó de desar per a la feina diària. Aquesta etiqueta t'indica quan s'han desat els teus canvis, i l'equip els veu poc després."
+      },
+      "notifications": {
+        "title": "Notificacions",
+        "text": "La campana mostra les tasques que t'han assignat i les dates límit que s'acosten. Un número vermell indica que hi ha alguna cosa nova."
+      },
+      "help": {
+        "title": "L'ajuda sempre és aquí",
+        "text": "Fes clic en aquest botó a qualsevol pàgina per veure com funciona. Des d'allà també pots cercar a totes les guies o repetir aquest recorregut."
+      },
+      "mobileTabs": {
+        "title": "Les teves dreceres al telèfon",
+        "text": "Al telèfon, una barra inferior et deixa quatre seccions a un toc. Tria quines a $t(nav.settings). $t(topbar.more) obre el menú complet."
+      }
+    }
+  },
+  "help": {
+    "title": "Ajuda",
+    "tour": "Fes el recorregut",
+    "tourHint": "Una ullada ràpida a on és cada cosa",
+    "search": "Cerca a l'ajuda...",
+    "noResults": "No hi ha resultats. Prova amb una altra paraula.",
+    "allTopics": "Tots els temes",
+    "open": "Obre {{page}}",
+    "general": "El tauler en general",
+    "topics": {
+      "clients": {
+        "title": "Canviar de client",
+        "intro": "El tauler manté separats els clients i les marques. Tu tries quin vols veure.",
+        "items": [
+          {
+            "title": "Canviar de client",
+            "text": "Fes clic al nom que apareix a dalt del menú lateral i tria'n un altre. La teva tria només afecta la teva pantalla."
+          },
+          {
+            "title": "Saber quines pàgines canvien",
+            "text": "Les pàgines d'analítica, planificador de contingut i tendències segueixen el client que triïs. Les del grup $t(nav.groups.team) mostren sempre tots els clients i tenen els seus propis filtres."
+          },
+          {
+            "title": "Afegir un client",
+            "text": "Ves a $t(nav.settings) i omple $t(settings.addTitle). Un client potencial signat també pot passar a client des de la pàgina $t(nav.leads)."
+          }
+        ]
+      },
+      "saving": {
+        "title": "Desar i compartir",
+        "intro": "La teva feina es desa en una base de dades que comparteix tot l'equip.",
+        "items": [
+          {
+            "title": "Comprovar que s'ha desat",
+            "text": "L'etiqueta de dalt mostra $t(sync.saved) quan tot està desat. Si hi diu $t(sync.error), deixa la pàgina oberta: el tauler ho continua intentant."
+          },
+          {
+            "title": "Veure la feina de l'equip",
+            "text": "Els canvis d'altres persones apareixen sols en aproximadament mig minut."
+          },
+          {
+            "title": "Evitar trepitjar-vos la feina",
+            "text": "Podeu treballar en coses diferents alhora. Si dues persones editen el mateix al mateix moment, es queda l'últim canvi."
+          }
+        ]
+      },
+      "notifications": {
+        "title": "Notificacions",
+        "intro": "La campana de dalt t'avisa del que necessita la teva atenció.",
+        "items": [
+          {
+            "title": "Què hi veuràs",
+            "text": "Les tasques que t'assigna algú de l'equip, les dates límit de les teves tasques i les properes accions amb clients potencials. Les dates apareixen amb 3 dies d'antelació i hi continuen mentre estiguin vençudes."
+          },
+          {
+            "title": "Obrir un avís",
+            "text": "Fes clic en una notificació per anar directament a aquella tasca o a aquell client potencial."
+          },
+          {
+            "title": "Treure el número vermell",
+            "text": "En obrir la campana, tot queda com a vist. Una data límit surt de la llista quan es fa la tasca o se'n canvia la data."
+          },
+          {
+            "title": "On apareixen",
+            "text": "Només dins del tauler. No s'envia res al teu correu ni al teu telèfon."
+          }
+        ]
+      },
+      "display": {
+        "title": "Idioma i aparença",
+        "intro": "Adapta el tauler al teu gust. Això només canvia al teu dispositiu.",
+        "items": [
+          {
+            "title": "Canviar l'idioma",
+            "text": "Fes servir el menú EN, ES o CA de dalt. El que ha escrit l'equip es queda en el seu idioma original."
+          },
+          {
+            "title": "Mode clar o fosc",
+            "text": "Fes clic a la lluna o al sol de dalt."
+          },
+          {
+            "title": "Guanyar espai a la pantalla",
+            "text": "El botó de menú de dalt a l'esquerra redueix el menú lateral a icones. Fes clic al nom d'un grup del menú per obrir-lo o tancar-lo."
+          }
+        ]
+      },
+      "password": {
+        "title": "El teu accés i la contrasenya",
+        "intro": "El teu accés és personal, així que tria una contrasenya que només sàpigues tu.",
+        "items": [
+          {
+            "title": "Canviar la contrasenya",
+            "text": "Ves a $t(nav.settings), busca $t(password.title) i escriu la contrasenya actual i, dues vegades, la nova."
+          },
+          {
+            "title": "Si l'oblides",
+            "text": "A la pantalla d'inici de sessió, fes clic a $t(reset.forgot) i segueix l'enllaç que rebràs per correu."
+          },
+          {
+            "title": "Tancar la sessió",
+            "text": "Fes clic a la icona de la porta, a dalt a la dreta. Fes-ho en ordinadors compartits."
+          }
+        ]
+      },
+      "overview": {
+        "intro": "Un resum de com li va al client triat a totes les seves plataformes.",
+        "items": [
+          {
+            "title": "Llegir les xifres principals",
+            "text": "Les targetes mostren els seguidors de cada plataforma i les visualitzacions de les publicacions dels últims 30 dies. El gràfic mostra les visualitzacions setmana a setmana."
+          },
+          {
+            "title": "Decidir quan publicar",
+            "text": "$t(overview.bestDay) mostra quin dia de la setmana aconsegueix més visualitzacions de mitjana. $t(overview.consistency) compara els últims 7 dies amb l'objectiu setmanal, que pots canviar a $t(nav.settings)."
+          },
+          {
+            "title": "Deixar notes a l'equip",
+            "text": "Escriu a $t(overview.notes), al final de la pàgina. Cada client té les seves pròpies notes, i tot l'equip les pot llegir i editar."
+          },
+          {
+            "title": "Obtenir xifres més recents",
+            "text": "L'etiqueta blava mostra la data de les dades. $t(refresh.button) porta dades noves d'Instagram i TikTok. Cada actualització gasta part d'un límit d'ús, així que mira abans la data."
+          },
+          {
+            "title": "Si la pàgina és buida",
+            "text": "El client encara no té usuaris de xarxes socials o estadístiques. El botó de la pàgina et porta al lloc indicat de $t(nav.settings)."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "Una mirada més detallada a cada xarxa social.",
+        "items": [
+          {
+            "title": "Triar una plataforma",
+            "text": "Fes clic en una pestanya de dalt. Només apareixen les plataformes que fa servir aquest client."
+          },
+          {
+            "title": "Entendre les mitjanes",
+            "text": "$t(platforms.avgEngagement) és la part de les visualitzacions que va acabar en m'agrada, comentaris, compartits o desats. No hi compten les publicacions sense número de visualitzacions."
+          },
+          {
+            "title": "Aprendre del que s'ha publicat",
+            "text": "$t(platforms.working) i $t(platforms.notWorking) es calculen amb les publicacions del mateix client, com ara el millor dia o el millor format. Calen almenys cinc publicacions."
+          },
+          {
+            "title": "Veure les millors publicacions",
+            "text": "La taula mostra fins a 10 publicacions amb més visualitzacions en aquella plataforma."
+          }
+        ]
+      },
+      "posts": {
+        "intro": "Totes les publicacions del client triat en una sola llista.",
+        "items": [
+          {
+            "title": "Trobar una publicació",
+            "text": "Escriu part de la descripció al cercador o fes clic en una plataforma per veure només les seves. El cercador de la part superior del tauler també et porta aquí."
+          },
+          {
+            "title": "Ordenar la llista",
+            "text": "Fes clic a la columna de data o de visualitzacions. Fes-hi clic un altre cop per invertir l'ordre."
+          },
+          {
+            "title": "Comparar amb la mitjana",
+            "text": "Fes clic a $t(posts.audit) al costat d'una publicació per veure, xifra a xifra, si va funcionar millor o pitjor que altres de semblants."
+          },
+          {
+            "title": "Per què falten visualitzacions",
+            "text": "Instagram no mostra les visualitzacions de fotos i carrusels, així que apareixen amb un guionet."
+          }
+        ]
+      },
+      "ideas": {
+        "intro": "On comença cada contingut del client triat.",
+        "items": [
+          {
+            "title": "Desar una idea",
+            "text": "Escriu-la al quadre de dalt i fes clic a $t(planner.addIdea). El ganxo, la frase inicial, és opcional."
+          },
+          {
+            "title": "Afegir els detalls",
+            "text": "Fes clic en una idea per triar plataformes, prioritat, etapa, data límit i etiquetes, o per eliminar-la."
+          },
+          {
+            "title": "Trobar una idea",
+            "text": "Cerca o filtra per plataforma, prioritat, etapa o etiqueta. Els dos botons de dalt a la dreta canvien entre targetes i llista."
+          },
+          {
+            "title": "Fer-la avançar",
+            "text": "Obre la idea i fes servir els botons de $t(planner.workOn) per continuar a $t(nav.research), $t(nav.develop) o $t(nav.film)."
+          }
+        ]
+      },
+      "research": {
+        "intro": "Reuneix tot el que t'ajudi a crear una idea.",
+        "items": [
+          {
+            "title": "Triar la idea",
+            "text": "Selecciona-la a la llista de dalt. $t(nav.develop) i $t(nav.film) mostraran la mateixa."
+          },
+          {
+            "title": "Desar el que trobis",
+            "text": "Tria un tipus, com ara $t(research.kinds.inspiration) o $t(research.kinds.keyword), escriu-ho i fes clic a $t(research.save). La inspiració i les publicacions de la competència poden portar un enllaç."
+          },
+          {
+            "title": "Provar ganxos",
+            "text": "Desa'n uns quants a $t(research.kinds.hook) i fes clic a $t(research.useAsHook) en el millor perquè sigui el ganxo de la idea."
+          }
+        ]
+      },
+      "develop": {
+        "intro": "Escriu el ganxo, el guió i la descripció d'una idea.",
+        "items": [
+          {
+            "title": "Escriure el guió",
+            "text": "Tria la idea a dalt i omple les tres parts: el ganxo, la part principal i la crida a l'acció."
+          },
+          {
+            "title": "Aprofitar la recerca",
+            "text": "Les idees de ganxo que vas desar a $t(nav.research) apareixen sota el ganxo. Fes clic en una per fer-la servir."
+          },
+          {
+            "title": "Comprovar la durada",
+            "text": "$t(develop.summary) calcula quant es triga a dir el guió en veu alta."
+          },
+          {
+            "title": "Passar a l'etapa següent",
+            "text": "Fes clic a $t(develop.startScripting) quan comencis i a $t(develop.readyToFilm) quan el guió estigui acabat."
+          }
+        ]
+      },
+      "film": {
+        "intro": "Planifica la gravació i segueix cada vídeo fins que es publiqui.",
+        "items": [
+          {
+            "title": "Fer la llista de plans",
+            "text": "Tria la idea a dalt i afegeix cada pla. Marca'ls a mesura que gravis i fes servir les fletxes per canviar l'ordre."
+          },
+          {
+            "title": "Fixar les dates",
+            "text": "Tria una data de gravació i una de publicació. La de gravació també apareix a $t(nav.schedule)."
+          },
+          {
+            "title": "Planificar un dia de gravació",
+            "text": "$t(film.dayPlan) mostra tot el que hi ha previst per a un dia. Ves a un dia i afegeix-hi la idea en què treballes."
+          },
+          {
+            "title": "Seguir el progrés",
+            "text": "A $t(film.tracker), fes servir les fletxes per portar un vídeo de $t(planner.stages.needToFilm) a $t(planner.stages.posted)."
+          }
+        ]
+      },
+      "calendar": {
+        "intro": "Les idees del client triat, per data límit i etapa.",
+        "items": [
+          {
+            "title": "Canviar la vista",
+            "text": "Fes servir els botons de dalt a la dreta: un mes, un tauler amb una columna per etapa o una llista."
+          },
+          {
+            "title": "Filtrar per etapa",
+            "text": "Fes clic en una etapa per veure només les seves idees. El número indica quantes n'hi ha."
+          },
+          {
+            "title": "Editar una idea",
+            "text": "Fes-hi clic per canviar-ne la data límit, l'etapa o els detalls. Les idees sense data límit apareixen a part."
+          },
+          {
+            "title": "Reunions i rodatges",
+            "text": "Són a $t(nav.schedule), dins de $t(nav.groups.team)."
+          }
+        ]
+      },
+      "todo": {
+        "intro": "Les tasques de tot l'equip, per a tots els clients.",
+        "items": [
+          {
+            "title": "Afegir una tasca",
+            "text": "Escriu què cal fer, tria qui ho fa, el client i una data límit, i fes clic a $t(tasks.add). La persona rep una notificació."
+          },
+          {
+            "title": "Veure només les teves tasques",
+            "text": "Fes clic al teu nom a la primera fila de filtres. La segona fila filtra per client."
+          },
+          {
+            "title": "Acabar una tasca",
+            "text": "Marca la casella que té al costat. Les tasques acabades passen a $t(tasks.done), on les pots reobrir."
+          },
+          {
+            "title": "Canviar una tasca",
+            "text": "Fes-hi clic per editar-la, afegir-hi detalls o enllaços, assignar-la a una altra persona o eliminar-la."
+          }
+        ]
+      },
+      "bank": {
+        "intro": "Les idees de tot l'equip, per a tots els clients, en un sol lloc.",
+        "items": [
+          {
+            "title": "Compartir una idea",
+            "text": "Escriu-la i tria el client. Si pots, afegeix-hi el format, la cançó o el so, un enllaç de referència i per què funcionaria."
+          },
+          {
+            "title": "Explorar les idees",
+            "text": "Filtra per qui les va afegir, per client o per si ja s'hi ha començat a treballar."
+          },
+          {
+            "title": "Convertir-la en contingut",
+            "text": "Obre una idea i fes clic a $t(bank.openPlanner). Són les mateixes idees que veus a $t(nav.ideas), així que no cal copiar res."
+          }
+        ]
+      },
+      "schedule": {
+        "intro": "Reunions, rodatges i festius de tot l'equip.",
+        "items": [
+          {
+            "title": "Afegir un esdeveniment",
+            "text": "Posa-li un nom, un tipus i una data, i fes clic a $t(events.add). S'obrirà perquè hi afegeixis el client, les persones i un enllaç de Google Meet."
+          },
+          {
+            "title": "Reunions setmanals",
+            "text": "Els esdeveniments de tipus $t(events.kind.team) es repeteixen cada setmana. Obre'n un per ometre una sola data o triar quan s'acaba."
+          },
+          {
+            "title": "Afegir una videotrucada",
+            "text": "Obre l'esdeveniment i fes clic a $t(events.createMeet). Copia l'enllaç que et dona Google i enganxa'l a l'esdeveniment. No s'envien invitacions, així que avisa qui hi vagi."
+          },
+          {
+            "title": "Zones horàries",
+            "text": "Les hores apareixen en la teva zona horària. Obre un esdeveniment per veure'l a Espanya i a les Filipines."
+          },
+          {
+            "title": "Festius",
+            "text": "Els festius filipins són en groc i els espanyols en vermell. Fes servir les caselles per amagar-los."
+          }
+        ]
+      },
+      "leads": {
+        "intro": "Segueix els possibles clients des del primer missatge fins a la signatura.",
+        "items": [
+          {
+            "title": "Afegir un client potencial",
+            "text": "Escriu el nom i el que ja sàpigues: contacte, valor estimat en euros, primer contacte i propera acció."
+          },
+          {
+            "title": "Fer-lo avançar",
+            "text": "Tria la nova fase a la seva targeta. El total de dalt suma els que continuen oberts."
+          },
+          {
+            "title": "No perdre cap seguiment",
+            "text": "Fes clic a $t(leads.edit) i posa una propera acció amb data. Tot l'equip rep un avís quan s'acosta."
+          },
+          {
+            "title": "Convertir-lo en client",
+            "text": "Quan estigui a $t(leads.stages.signed), fes clic a $t(leads.move). Després afegeix els seus usuaris de xarxes socials a $t(nav.settings)."
+          }
+        ]
+      },
+      "changes": {
+        "intro": "Qui ha afegit, editat o eliminat alguna cosa, i quan.",
+        "items": [
+          {
+            "title": "Buscar un canvi",
+            "text": "Filtra per persona o per tipus. Els canvis més recents són a dalt, i $t(changes.older) va més enrere."
+          },
+          {
+            "title": "Què s'hi registra",
+            "text": "Els canvis en tasques, idees, esdeveniments, clients potencials, comptes, notes setmanals i noms de l'equip. Diverses edicions de la mateixa persona en el mateix element en menys de 10 minuts compten com una."
+          },
+          {
+            "title": "Què no pot fer",
+            "text": "Només mostra el que ha passat. Des d'aquí no es pot desfer cap canvi."
+          }
+        ]
+      },
+      "trends": {
+        "intro": "El que crida l'atenció en el nínxol del client triat.",
+        "items": [
+          {
+            "title": "Llegir les targetes",
+            "text": "Cada targeta és un hashtag que segueixes, amb les visualitzacions i el nombre de publicacions trobades. A sota hi ha les millors publicacions i creadors."
+          },
+          {
+            "title": "Acotar els resultats",
+            "text": "Cerca un hashtag o un creador, tria una plataforma o canvia el període."
+          },
+          {
+            "title": "Triar els hashtags",
+            "text": "Fes clic a $t(trends.manage) per afegir-los, pausar-los o treure'ls. Un hashtag nou serà buit fins al proper cop que es recullin resultats."
+          }
+        ]
+      },
+      "settings": {
+        "intro": "Clients, equip, contrasenyes i dades. Gairebé tot el que canviïs aquí afecta tot l'equip.",
+        "items": [
+          {
+            "title": "Editar un client",
+            "text": "Tria'l a $t(settings.accounts) i canvia'n el nom, els usuaris, l'objectiu setmanal de publicacions o l'enllaç de Notion."
+          },
+          {
+            "title": "Treure un client amb compte",
+            "text": "També s'eliminen les seves idees, tasques i esdeveniments per a tot l'equip, i no es pot desfer."
+          },
+          {
+            "title": "Canviar els noms de l'equip",
+            "text": "A $t(team.title) pots corregir el nom que apareix en assignar una tasca."
+          },
+          {
+            "title": "Importar estadístiques",
+            "text": "$t(scraper.title) i $t(import.title) carreguen xifres des de fitxers. Només els necessites si t'han donat un fitxer per carregar."
+          },
+          {
+            "title": "Còpies de seguretat",
+            "text": "$t(settings.backup.export) desa una còpia de la feina de l'equip. $t(settings.backup.import) ho substitueix tot per a tot l'equip, així que acordeu-ho abans."
+          }
+        ]
+      },
+      "mobileTabs": {
+        "title": "La barra inferior del teu telèfon",
+        "intro": "Al telèfon, la barra de baix et deixa quatre seccions a un toc. Tu decideixes quines.",
+        "items": [
+          {
+            "title": "Triar les teves quatre seccions",
+            "text": "Ves a $t(nav.settings), busca $t(mobileTabs.title) i tria una secció per a cada posició. També ho pots fer des de l'ordinador."
+          },
+          {
+            "title": "Canviar l'ordre",
+            "text": "Tria una secció que ja sigui a la barra i totes dues s'intercanviaran."
+          },
+          {
+            "title": "Arribar a tota la resta",
+            "text": "$t(topbar.more) es queda sempre al final de la barra i obre el menú complet."
+          },
+          {
+            "title": "Només per a tu",
+            "text": "La teva tria es desa amb el teu accés, així que la tindràs a qualsevol telèfon i la barra dels altres no canvia."
+          }
+        ]
+      }
+    }
+  },
+  "mobileTabs": {
+    "title": "La barra inferior del teu telèfon",
+    "hint": "Tria les quatre seccions que vols tenir a la part inferior de la pantalla del teu telèfon. Només canvia el teu propi accés. Més s'hi queda sempre, perquè puguis arribar a tota la resta.",
+    "place": "Posició {{place}}",
+    "reset": "Torna a les quatre habituals",
+    "error": "No s'ha pogut desar la teva tria."
   }
 }

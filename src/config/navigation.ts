@@ -80,11 +80,19 @@ export const settingsItem: NavItem = {
   icon: Settings,
 };
 
-/* The four shortcuts in the phone's bottom bar; a fifth "More" button opens the full menu.
-   Change the ids here to pick different shortcuts. */
-export const mobileTabs: NavItem[] = [
-  { id: "overview", labelKey: "nav.overview", icon: LayoutDashboard },
-  { id: "posts", labelKey: "nav.posts", icon: ListVideo },
-  { id: "trends", labelKey: "nav.groups.trends", icon: TrendingUp },
-  { id: "ideas", labelKey: "nav.ideas", icon: Lightbulb },
-];
+/* Every section by its id */
+export const sectionItems = Object.fromEntries(
+  [...navGroups.flatMap((group) => group.items), settingsItem].map((item) => [item.id, item]),
+) as Record<SectionId, NavItem>;
+
+/* The four sections in the phone's bottom bar until someone chooses their own in Settings.
+   A fifth "More" button always opens the full menu. */
+export const defaultMobileTabs: SectionId[] = ["overview", "posts", "trends", "ideas"];
+
+/* A saved choice may be missing, or name a section that no longer exists: the defaults fill the gaps */
+export function cleanMobileTabs(saved: unknown): SectionId[] {
+  const chosen = (Array.isArray(saved) ? saved : []).filter(
+    (id): id is SectionId => typeof id === "string" && Object.hasOwn(sectionItems, id),
+  );
+  return [...new Set([...chosen, ...defaultMobileTabs])].slice(0, defaultMobileTabs.length);
+}

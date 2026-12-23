@@ -831,5 +831,505 @@
     },
     "setupTitle": "El registro de cambios aún no está configurado",
     "setupHint": "Ejecuta supabase/changes.sql una vez en el SQL Editor de Supabase y recarga esta página. Los cambios se registran a partir de ese momento."
+  },
+  "tour": {
+    "progress": "{{step}} de {{total}}",
+    "exit": "Salir del recorrido",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "start": "Empezar",
+    "finish": "Terminar",
+    "steps": {
+      "welcome": {
+        "title": "Te damos la bienvenida al panel",
+        "text": "Este breve recorrido te enseña dónde está cada cosa. Puedes salir cuando quieras y repetirlo más tarde desde el botón de ayuda."
+      },
+      "clients": {
+        "title": "Elige un cliente",
+        "text": "Elige aquí el cliente o la marca con la que quieres trabajar. Las páginas de analítica, planificador de contenido y tendencias cambian a ese cliente. Las de Equipo muestran siempre todos los clientes."
+      },
+      "analytics": {
+        "title": "Analítica",
+        "text": "Mira cómo le va al cliente. $t(nav.overview) lo reúne todo, $t(nav.platforms) analiza una red social cada vez y $t(nav.posts) muestra todas las publicaciones con sus cifras."
+      },
+      "planner": {
+        "title": "Planificador de contenido",
+        "text": "Lleva una idea desde el principio hasta su publicación: guárdala en $t(nav.ideas), reúne material en $t(nav.research), escribe el guion en $t(nav.develop), planifica el rodaje en $t(nav.film) y consulta las fechas en $t(nav.calendar)."
+      },
+      "team": {
+        "title": "Equipo",
+        "text": "Vuestro espacio común: tareas, un banco de ideas para todos los clientes, reuniones y rodajes, clientes potenciales y un registro de quién ha cambiado qué."
+      },
+      "trends": {
+        "title": "Tendencias",
+        "text": "Mira cómo funcionan los hashtags que sigues, con las mejores publicaciones y creadores del nicho de cada cliente."
+      },
+      "settings": {
+        "title": "Ajustes",
+        "text": "Añade o edita clientes, cambia los nombres que ve el equipo y elige tu propia contraseña. Si otra persona creó tu acceso, cambiar la contraseña es un buen primer paso."
+      },
+      "saving": {
+        "title": "Todo se guarda solo",
+        "text": "No hay botón de guardar para el trabajo diario. Esta etiqueta te indica cuándo se han guardado tus cambios, y el equipo los ve poco después."
+      },
+      "notifications": {
+        "title": "Notificaciones",
+        "text": "La campana muestra las tareas que te han asignado y las fechas límite que se acercan. Un número rojo indica que hay algo nuevo."
+      },
+      "help": {
+        "title": "La ayuda siempre está aquí",
+        "text": "Haz clic en este botón en cualquier página para ver cómo funciona. Desde ahí también puedes buscar en todas las guías o repetir este recorrido."
+      },
+      "mobileTabs": {
+        "title": "Tus accesos rápidos en el teléfono",
+        "text": "En el teléfono, una barra inferior te deja cuatro secciones a un toque. Elige cuáles en $t(nav.settings). $t(topbar.more) abre el menú completo."
+      }
+    }
+  },
+  "help": {
+    "title": "Ayuda",
+    "tour": "Hacer el recorrido",
+    "tourHint": "Un vistazo rápido a dónde está cada cosa",
+    "search": "Buscar en la ayuda...",
+    "noResults": "No hay resultados. Prueba con otra palabra.",
+    "allTopics": "Todos los temas",
+    "open": "Abrir {{page}}",
+    "general": "El panel en general",
+    "topics": {
+      "clients": {
+        "title": "Cambiar de cliente",
+        "intro": "El panel mantiene separados los clientes y las marcas. Tú eliges cuál quieres ver.",
+        "items": [
+          {
+            "title": "Cambiar de cliente",
+            "text": "Haz clic en el nombre que aparece arriba en el menú lateral y elige otro. Tu elección solo afecta a tu pantalla."
+          },
+          {
+            "title": "Saber qué páginas cambian",
+            "text": "Las páginas de analítica, planificador de contenido y tendencias siguen al cliente que elijas. Las de $t(nav.groups.team) muestran siempre todos los clientes y tienen sus propios filtros."
+          },
+          {
+            "title": "Añadir un cliente",
+            "text": "Ve a $t(nav.settings) y rellena $t(settings.addTitle). Un cliente potencial firmado también puede pasar a cliente desde la página $t(nav.leads)."
+          }
+        ]
+      },
+      "saving": {
+        "title": "Guardar y compartir",
+        "intro": "Tu trabajo se guarda en una base de datos que comparte todo el equipo.",
+        "items": [
+          {
+            "title": "Comprobar que se ha guardado",
+            "text": "La etiqueta de arriba muestra $t(sync.saved) cuando todo está guardado. Si pone $t(sync.error), deja la página abierta: el panel lo sigue intentando."
+          },
+          {
+            "title": "Ver el trabajo del equipo",
+            "text": "Los cambios de otras personas aparecen solos en aproximadamente medio minuto."
+          },
+          {
+            "title": "Evitar pisaros el trabajo",
+            "text": "Podéis trabajar en cosas distintas a la vez. Si dos personas editan lo mismo en el mismo momento, se queda el último cambio."
+          }
+        ]
+      },
+      "notifications": {
+        "title": "Notificaciones",
+        "intro": "La campana de arriba te avisa de lo que necesita tu atención.",
+        "items": [
+          {
+            "title": "Qué verás",
+            "text": "Las tareas que te asigna alguien del equipo, las fechas límite de tus tareas y las próximas acciones con clientes potenciales. Las fechas aparecen con 3 días de antelación y siguen ahí mientras estén vencidas."
+          },
+          {
+            "title": "Abrir un aviso",
+            "text": "Haz clic en una notificación para ir directamente a esa tarea o a ese cliente potencial."
+          },
+          {
+            "title": "Quitar el número rojo",
+            "text": "Al abrir la campana, todo queda como visto. Una fecha límite sale de la lista cuando se hace la tarea o se cambia la fecha."
+          },
+          {
+            "title": "Dónde aparecen",
+            "text": "Solo dentro del panel. No se envía nada a tu correo ni a tu teléfono."
+          }
+        ]
+      },
+      "display": {
+        "title": "Idioma y apariencia",
+        "intro": "Adapta el panel a tu gusto. Esto solo cambia en tu dispositivo.",
+        "items": [
+          {
+            "title": "Cambiar el idioma",
+            "text": "Usa el menú EN, ES o CA de arriba. Lo que ha escrito el equipo se queda en su idioma original."
+          },
+          {
+            "title": "Modo claro u oscuro",
+            "text": "Haz clic en la luna o el sol de arriba."
+          },
+          {
+            "title": "Ganar espacio en la pantalla",
+            "text": "El botón de menú de arriba a la izquierda reduce el menú lateral a iconos. Haz clic en el nombre de un grupo del menú para abrirlo o cerrarlo."
+          }
+        ]
+      },
+      "password": {
+        "title": "Tu acceso y tu contraseña",
+        "intro": "Tu acceso es personal, así que elige una contraseña que solo sepas tú.",
+        "items": [
+          {
+            "title": "Cambiar la contraseña",
+            "text": "Ve a $t(nav.settings), busca $t(password.title) y escribe la contraseña actual y, dos veces, la nueva."
+          },
+          {
+            "title": "Si la olvidas",
+            "text": "En la pantalla de inicio de sesión, haz clic en $t(reset.forgot) y sigue el enlace que recibirás por correo."
+          },
+          {
+            "title": "Cerrar sesión",
+            "text": "Haz clic en el icono de la puerta, arriba a la derecha. Hazlo en ordenadores compartidos."
+          }
+        ]
+      },
+      "overview": {
+        "intro": "Un resumen de cómo le va al cliente elegido en todas sus plataformas.",
+        "items": [
+          {
+            "title": "Leer las cifras principales",
+            "text": "Las tarjetas muestran los seguidores de cada plataforma y las visualizaciones de las publicaciones de los últimos 30 días. El gráfico muestra las visualizaciones semana a semana."
+          },
+          {
+            "title": "Decidir cuándo publicar",
+            "text": "$t(overview.bestDay) muestra qué día de la semana consigue más visualizaciones de media. $t(overview.consistency) compara los últimos 7 días con el objetivo semanal, que puedes cambiar en $t(nav.settings)."
+          },
+          {
+            "title": "Dejar notas al equipo",
+            "text": "Escribe en $t(overview.notes), al final de la página. Cada cliente tiene sus propias notas, y todo el equipo puede leerlas y editarlas."
+          },
+          {
+            "title": "Obtener cifras más recientes",
+            "text": "La etiqueta azul muestra la fecha de los datos. $t(refresh.button) trae datos nuevos de Instagram y TikTok. Cada actualización gasta parte de un cupo limitado, así que mira antes la fecha."
+          },
+          {
+            "title": "Si la página está vacía",
+            "text": "El cliente aún no tiene usuarios de redes sociales o estadísticas. El botón de la página te lleva al lugar indicado en $t(nav.settings)."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "Una mirada más detallada a cada red social.",
+        "items": [
+          {
+            "title": "Elegir una plataforma",
+            "text": "Haz clic en una pestaña de arriba. Solo aparecen las plataformas que usa este cliente."
+          },
+          {
+            "title": "Entender las medias",
+            "text": "$t(platforms.avgEngagement) es la parte de las visualizaciones que acabó en me gusta, comentarios, compartidos o guardados. No cuentan las publicaciones sin número de visualizaciones."
+          },
+          {
+            "title": "Aprender de lo publicado",
+            "text": "$t(platforms.working) y $t(platforms.notWorking) se calculan con las publicaciones del propio cliente, como el mejor día o el mejor formato. Hacen falta al menos cinco publicaciones."
+          },
+          {
+            "title": "Ver las mejores publicaciones",
+            "text": "La tabla muestra hasta 10 publicaciones con más visualizaciones en esa plataforma."
+          }
+        ]
+      },
+      "posts": {
+        "intro": "Todas las publicaciones del cliente elegido en una sola lista.",
+        "items": [
+          {
+            "title": "Encontrar una publicación",
+            "text": "Escribe parte de su descripción en el buscador o haz clic en una plataforma para ver solo las suyas. El buscador de la parte superior del panel también te trae aquí."
+          },
+          {
+            "title": "Ordenar la lista",
+            "text": "Haz clic en la columna de fecha o de visualizaciones. Haz clic otra vez para invertir el orden."
+          },
+          {
+            "title": "Comparar con la media",
+            "text": "Haz clic en $t(posts.audit) junto a una publicación para ver, cifra a cifra, si funcionó mejor o peor que otras parecidas."
+          },
+          {
+            "title": "Por qué faltan visualizaciones",
+            "text": "Instagram no muestra las visualizaciones de fotos y carruseles, así que aparecen con un guion."
+          }
+        ]
+      },
+      "ideas": {
+        "intro": "Donde empieza cada contenido del cliente elegido.",
+        "items": [
+          {
+            "title": "Guardar una idea",
+            "text": "Escríbela en el cuadro de arriba y haz clic en $t(planner.addIdea). El gancho, su frase inicial, es opcional."
+          },
+          {
+            "title": "Añadir los detalles",
+            "text": "Haz clic en una idea para elegir plataformas, prioridad, etapa, fecha límite y etiquetas, o para eliminarla."
+          },
+          {
+            "title": "Encontrar una idea",
+            "text": "Busca o filtra por plataforma, prioridad, etapa o etiqueta. Los dos botones de arriba a la derecha cambian entre tarjetas y lista."
+          },
+          {
+            "title": "Hacerla avanzar",
+            "text": "Abre la idea y usa los botones de $t(planner.workOn) para continuar en $t(nav.research), $t(nav.develop) o $t(nav.film)."
+          }
+        ]
+      },
+      "research": {
+        "intro": "Reúne todo lo que te ayude a crear una idea.",
+        "items": [
+          {
+            "title": "Elegir la idea",
+            "text": "Selecciónala en la lista de arriba. $t(nav.develop) y $t(nav.film) mostrarán la misma."
+          },
+          {
+            "title": "Guardar lo que encuentres",
+            "text": "Elige un tipo, como $t(research.kinds.inspiration) o $t(research.kinds.keyword), escríbelo y haz clic en $t(research.save). La inspiración y las publicaciones de la competencia pueden llevar un enlace."
+          },
+          {
+            "title": "Probar ganchos",
+            "text": "Guarda varios en $t(research.kinds.hook) y haz clic en $t(research.useAsHook) en el mejor para que sea el gancho de la idea."
+          }
+        ]
+      },
+      "develop": {
+        "intro": "Escribe el gancho, el guion y la descripción de una idea.",
+        "items": [
+          {
+            "title": "Escribir el guion",
+            "text": "Elige la idea arriba y rellena las tres partes: el gancho, la parte principal y la llamada a la acción."
+          },
+          {
+            "title": "Aprovechar la investigación",
+            "text": "Las ideas de gancho que guardaste en $t(nav.research) aparecen debajo del gancho. Haz clic en una para usarla."
+          },
+          {
+            "title": "Comprobar la duración",
+            "text": "$t(develop.summary) calcula cuánto se tarda en decir el guion en voz alta."
+          },
+          {
+            "title": "Pasar a la siguiente etapa",
+            "text": "Haz clic en $t(develop.startScripting) al empezar y en $t(develop.readyToFilm) cuando el guion esté terminado."
+          }
+        ]
+      },
+      "film": {
+        "intro": "Planifica el rodaje y sigue cada vídeo hasta su publicación.",
+        "items": [
+          {
+            "title": "Hacer la lista de planos",
+            "text": "Elige la idea arriba y añade cada plano. Márcalos a medida que grabes y usa las flechas para cambiar el orden."
+          },
+          {
+            "title": "Fijar las fechas",
+            "text": "Elige una fecha de grabación y una de publicación. La de grabación también aparece en $t(nav.schedule)."
+          },
+          {
+            "title": "Planificar un día de grabación",
+            "text": "$t(film.dayPlan) muestra todo lo previsto para un día. Ve a un día y añádele la idea en la que estás trabajando."
+          },
+          {
+            "title": "Seguir el progreso",
+            "text": "En $t(film.tracker), usa las flechas para llevar un vídeo de $t(planner.stages.needToFilm) a $t(planner.stages.posted)."
+          }
+        ]
+      },
+      "calendar": {
+        "intro": "Las ideas del cliente elegido, por fecha límite y etapa.",
+        "items": [
+          {
+            "title": "Cambiar la vista",
+            "text": "Usa los botones de arriba a la derecha: un mes, un tablero con una columna por etapa o una lista."
+          },
+          {
+            "title": "Filtrar por etapa",
+            "text": "Haz clic en una etapa para ver solo sus ideas. El número indica cuántas hay."
+          },
+          {
+            "title": "Editar una idea",
+            "text": "Haz clic en ella para cambiar su fecha límite, su etapa o sus detalles. Las ideas sin fecha límite aparecen aparte."
+          },
+          {
+            "title": "Reuniones y rodajes",
+            "text": "Están en $t(nav.schedule), dentro de $t(nav.groups.team)."
+          }
+        ]
+      },
+      "todo": {
+        "intro": "Las tareas de todo el equipo, para todos los clientes.",
+        "items": [
+          {
+            "title": "Añadir una tarea",
+            "text": "Escribe qué hay que hacer, elige quién lo hace, el cliente y una fecha límite, y haz clic en $t(tasks.add). La persona recibe una notificación."
+          },
+          {
+            "title": "Ver solo tus tareas",
+            "text": "Haz clic en tu nombre en la primera fila de filtros. La segunda fila filtra por cliente."
+          },
+          {
+            "title": "Terminar una tarea",
+            "text": "Marca la casilla que tiene al lado. Las tareas terminadas pasan a $t(tasks.done), donde puedes reabrirlas."
+          },
+          {
+            "title": "Cambiar una tarea",
+            "text": "Haz clic en ella para editarla, añadir detalles o enlaces, asignarla a otra persona o eliminarla."
+          }
+        ]
+      },
+      "bank": {
+        "intro": "Las ideas de todo el equipo, para todos los clientes, en un solo lugar.",
+        "items": [
+          {
+            "title": "Compartir una idea",
+            "text": "Escríbela y elige el cliente. Si puedes, añade el formato, la canción o el sonido, un enlace de referencia y por qué funcionaría."
+          },
+          {
+            "title": "Explorar las ideas",
+            "text": "Filtra por quién las añadió, por cliente o por si ya se ha empezado a trabajar en ellas."
+          },
+          {
+            "title": "Convertirla en contenido",
+            "text": "Abre una idea y haz clic en $t(bank.openPlanner). Son las mismas ideas que ves en $t(nav.ideas), así que no hay que copiar nada."
+          }
+        ]
+      },
+      "schedule": {
+        "intro": "Reuniones, rodajes y festivos de todo el equipo.",
+        "items": [
+          {
+            "title": "Añadir un evento",
+            "text": "Ponle un nombre, un tipo y una fecha, y haz clic en $t(events.add). Se abrirá para que añadas el cliente, las personas y un enlace de Google Meet."
+          },
+          {
+            "title": "Reuniones semanales",
+            "text": "Los eventos de tipo $t(events.kind.team) se repiten cada semana. Abre uno para omitir una sola fecha o elegir cuándo termina."
+          },
+          {
+            "title": "Añadir una videollamada",
+            "text": "Abre el evento y haz clic en $t(events.createMeet). Copia el enlace que te da Google y pégalo en el evento. No se envían invitaciones, así que avisa a quienes asistan."
+          },
+          {
+            "title": "Zonas horarias",
+            "text": "Las horas aparecen en tu zona horaria. Abre un evento para verlo en España y en Filipinas."
+          },
+          {
+            "title": "Festivos",
+            "text": "Los festivos filipinos están en amarillo y los españoles en rojo. Usa las casillas para ocultarlos."
+          }
+        ]
+      },
+      "leads": {
+        "intro": "Sigue a los posibles clientes desde el primer mensaje hasta la firma.",
+        "items": [
+          {
+            "title": "Añadir un cliente potencial",
+            "text": "Escribe el nombre y lo que ya sepas: contacto, valor estimado en euros, primer contacto y próxima acción."
+          },
+          {
+            "title": "Hacerlo avanzar",
+            "text": "Elige la nueva fase en su tarjeta. El total de arriba suma los que siguen abiertos."
+          },
+          {
+            "title": "No perder ningún seguimiento",
+            "text": "Haz clic en $t(leads.edit) y pon una próxima acción con fecha. Todo el equipo recibe un aviso cuando se acerca."
+          },
+          {
+            "title": "Convertirlo en cliente",
+            "text": "Cuando esté en $t(leads.stages.signed), haz clic en $t(leads.move). Después añade sus usuarios de redes sociales en $t(nav.settings)."
+          }
+        ]
+      },
+      "changes": {
+        "intro": "Quién ha añadido, editado o eliminado algo, y cuándo.",
+        "items": [
+          {
+            "title": "Buscar un cambio",
+            "text": "Filtra por persona o por tipo. Los cambios más recientes están arriba, y $t(changes.older) va más atrás."
+          },
+          {
+            "title": "Qué se registra",
+            "text": "Los cambios en tareas, ideas, eventos, clientes potenciales, cuentas, notas semanales y nombres del equipo. Varias ediciones de la misma persona en lo mismo en menos de 10 minutos cuentan como una."
+          },
+          {
+            "title": "Qué no puede hacer",
+            "text": "Solo muestra lo que ha pasado. Desde aquí no se puede deshacer un cambio."
+          }
+        ]
+      },
+      "trends": {
+        "intro": "Lo que llama la atención en el nicho del cliente elegido.",
+        "items": [
+          {
+            "title": "Leer las tarjetas",
+            "text": "Cada tarjeta es un hashtag que sigues, con las visualizaciones y el número de publicaciones encontradas. Debajo están las mejores publicaciones y creadores."
+          },
+          {
+            "title": "Acotar los resultados",
+            "text": "Busca un hashtag o un creador, elige una plataforma o cambia el periodo."
+          },
+          {
+            "title": "Elegir los hashtags",
+            "text": "Haz clic en $t(trends.manage) para añadirlos, pausarlos o quitarlos. Un hashtag nuevo estará vacío hasta la próxima vez que se recojan resultados."
+          }
+        ]
+      },
+      "settings": {
+        "intro": "Clientes, equipo, contraseñas y datos. Casi todo lo que cambies aquí afecta a todo el equipo.",
+        "items": [
+          {
+            "title": "Editar un cliente",
+            "text": "Elígelo en $t(settings.accounts) y cambia su nombre, sus usuarios, el objetivo semanal de publicaciones o el enlace de Notion."
+          },
+          {
+            "title": "Quitar un cliente con cuidado",
+            "text": "También se eliminan sus ideas, tareas y eventos para todo el equipo, y no se puede deshacer."
+          },
+          {
+            "title": "Cambiar los nombres del equipo",
+            "text": "En $t(team.title) puedes corregir el nombre que aparece al asignar una tarea."
+          },
+          {
+            "title": "Importar estadísticas",
+            "text": "$t(scraper.title) e $t(import.title) cargan cifras desde archivos. Solo los necesitas si te han dado un archivo para cargar."
+          },
+          {
+            "title": "Copias de seguridad",
+            "text": "$t(settings.backup.export) guarda una copia del trabajo del equipo. $t(settings.backup.import) lo sustituye todo para todo el equipo, así que acordadlo antes."
+          }
+        ]
+      },
+      "mobileTabs": {
+        "title": "La barra inferior de tu teléfono",
+        "intro": "En el teléfono, la barra de abajo te deja cuatro secciones a un toque. Tú decides cuáles.",
+        "items": [
+          {
+            "title": "Elegir tus cuatro secciones",
+            "text": "Ve a $t(nav.settings), busca $t(mobileTabs.title) y elige una sección para cada posición. También puedes hacerlo desde el ordenador."
+          },
+          {
+            "title": "Cambiar el orden",
+            "text": "Elige una sección que ya esté en la barra y las dos se intercambiarán."
+          },
+          {
+            "title": "Llegar a todo lo demás",
+            "text": "$t(topbar.more) se queda siempre al final de la barra y abre el menú completo."
+          },
+          {
+            "title": "Solo para ti",
+            "text": "Tu elección se guarda con tu acceso, así que la tendrás en cualquier teléfono y la barra de los demás no cambia."
+          }
+        ]
+      }
+    }
+  },
+  "mobileTabs": {
+    "title": "La barra inferior de tu teléfono",
+    "hint": "Elige las cuatro secciones que quieres tener en la parte inferior de la pantalla de tu teléfono. Solo cambia tu propio acceso. Más se queda siempre, para que puedas llegar a todo lo demás.",
+    "place": "Posición {{place}}",
+    "reset": "Volver a las cuatro habituales",
+    "error": "No se ha podido guardar tu elección."
   }
 }

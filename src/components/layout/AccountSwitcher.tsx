@@ -11,7 +11,7 @@ export default function AccountSwitcher({ collapsed }: { collapsed: boolean }) {
   const active = accounts.find((a) => a.id === activeId) ?? accounts[0];
 
   return (
-    <div className="px-2 pb-2">
+    <div data-tour="clients" className="px-2 pb-2">
       <label className="relative block rounded-full has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary">
         <span className="sr-only">{t("account.switch")}</span>
         <div

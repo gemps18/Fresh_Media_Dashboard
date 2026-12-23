@@ -12,6 +12,7 @@ export default function SyncStatus() {
   return (
     <span
       role="status"
+      data-tour="saving"
       title={status === "error" ? message : undefined}
       className={clsx(
         "flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-medium",

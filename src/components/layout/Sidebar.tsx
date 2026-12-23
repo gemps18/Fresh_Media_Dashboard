@@ -37,7 +37,7 @@ function NavSection({ group, collapsed }: { group: NavGroup; collapsed: boolean 
   const listId = `nav-group-${group.id}`;
 
   return (
-    <div>
+    <div data-tour={`group-${group.id}`}>
       <button
         type="button"
         onClick={() => toggle(group.id)}
@@ -105,7 +105,7 @@ export default function Sidebar() {
           ))}
         </nav>
 
-        <div className="shrink-0 px-2 pb-4">
+        <div data-tour="settings" className="shrink-0 px-2 pb-4">
           <NavButton item={settingsItem} collapsed={collapsed} />
         </div>
       </aside>
