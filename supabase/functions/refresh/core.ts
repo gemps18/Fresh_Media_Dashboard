@@ -4,6 +4,7 @@
 
 import {
   hashtagUrl,
+  isPostUrl,
   mergePosts,
   normHandle,
   normTag,
@@ -48,6 +49,21 @@ export const HASHTAG_DAYS: Record<Platform, "daily" | readonly number[]> = {
   tt: "daily",
 };
 const MAX_TAG_POSTS = 200;
+
+/* Thumbnails: how many are made per check, and how they are split into calls to the thumbnails
+   function. Supabase stops a function from calling others more than 30 times a minute. Whatever
+   is left over gets another chance at the next refresh. */
+const MAX_THUMBNAILS = 150;
+
+/* A refresh by hand also looks up an Instagram account's most viewed posts that are too old for
+   the newest ones above, if they have no thumbnail yet. Apify charges one result for each, and
+   normally only once, because they then keep their thumbnail. */
+const TOP_POSTS = 10;
+
+const THUMBNAIL_BATCH = 6;
+const THUMBNAIL_CALLS_AT_ONCE = 3;
+const MAX_THUMBNAIL_CALLS = 28;
+const MAX_THUMBNAIL_TRIES = 3; // for one batch
 
 const MAX_RUN_MINUTES = 45;
 const STUCK_INGEST_MINUTES = 10;
@@ -127,9 +143,18 @@ export interface Apify {
   getItems(datasetId: string): Promise<unknown[]>;
 }
 
+export interface CoverSource {
+  id: string; // the post's id
+  urls: string[]; // where its cover can be downloaded, best first
+}
+
 export interface Deps {
   store: Store;
   apify: Apify;
+  /* Copies covers to our own storage and returns the lasting link of each one that worked */
+  saveCovers?: (items: CoverSource[]) => Promise<Record<string, string>>;
+  /* Lets work continue after the answer has been sent */
+  later?: (work: Promise<void>) => void;
   now?: () => Date;
 }
 
@@ -220,6 +245,41 @@ function hashtagsDue(platform: Platform, trigger: Trigger, now: Date): boolean {
   return days.includes(new Date(`${localDate(now)}T00:00:00Z`).getUTCDay());
 }
 
+/* Whether a post's cover is our own copy, and not a scraper link that stops working */
+const hasThumbnail = (p: Post) =>
+  Boolean(p.cover?.includes("/storage/v1/object/public/thumbnails/"));
+
+/* A scraper's Instagram cover link that still works. Its "oe" part is the moment it expires. */
+function workingCover(p: Post, now: Date): string | null {
+  if (!p.cover || hasThumbnail(p)) return null;
+  try {
+    const expires = parseInt(new URL(p.cover).searchParams.get("oe") ?? "", 16) * 1000;
+    return expires > now.getTime() ? p.cover : null;
+  } catch {
+    return null;
+  }
+}
+
+/* Links to the account's top Instagram posts that need a thumbnail and can only get one by being
+   looked up. The newest posts are left out, since the run fetches those anyway. */
+function topPostsToLookUp(data: unknown, newest: number, now: Date): string[] {
+  if (!isObject(data) || !isObject(data.posts) || !Array.isArray(data.posts.ig)) return [];
+  const posts = data.posts.ig as Post[];
+  const recent = new Set(
+    [...posts]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, newest)
+      .map((p) => p.id),
+  );
+  return [...posts]
+    .filter((p) => p.views !== undefined)
+    .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
+    .slice(0, TOP_POSTS)
+    .filter((p) => !recent.has(p.id) && !hasThumbnail(p) && !workingCover(p, now))
+    .map((p) => p.url)
+    .filter(isPostUrl);
+}
+
 /* The input for one run that covers several hashtags */
 function hashtagInput(platform: Platform, tags: string[]): Record<string, unknown> {
   if (platform === "tt") return { hashtags: tags, resultsPerPage: HASHTAG_LIMIT.tt };
@@ -238,6 +298,7 @@ function runInput(
   kind: JobKind,
   trigger: Trigger,
   rows: AccountRow[],
+  now: Date,
 ): Record<string, unknown> | null {
   if (kind === "hashtags") {
     const tags = [...new Set(rows.flatMap((r) => trackedTags(r.data, platform)))];
@@ -246,7 +307,12 @@ function runInput(
   const handles = rows.map((r) => platformHandle(r.data, platform)).filter(Boolean);
   if (handles.length === 0) return null;
   const runs = runsFor(platform, handles, POSTS_LIMIT[trigger]);
-  return runs.find((r) => r.kind === kind)?.input ?? null;
+  const input = runs.find((r) => r.kind === kind)?.input ?? null;
+  if (input && platform === "ig" && kind === "posts" && trigger === "manual") {
+    const older = rows.flatMap((r) => topPostsToLookUp(r.data, POSTS_LIMIT.manual, now));
+    return { ...input, directUrls: [...(input.directUrls as string[]), ...new Set(older)] };
+  }
+  return input;
 }
 
 export async function startRefresh(
@@ -277,7 +343,7 @@ export async function startRefresh(
 
   /* Start one run and record it. When Apify has no room, the job is recorded as waiting. */
   const launch = async (platform: Platform, kind: JobKind, targets: AccountRow[]) => {
-    const input = runInput(platform, kind, opts.trigger, targets);
+    const input = runInput(platform, kind, opts.trigger, targets, now);
     if (!input) return;
     const ids = targets.map((t) => t.id);
     try {
@@ -327,6 +393,15 @@ export async function startRefresh(
     });
     await launch(platform, "hashtags", targets);
   }
+
+  /* Cover links from earlier file imports are copied even when Apify can't run anything */
+  const thumbnails = addThumbnails(
+    deps,
+    rows.map((r) => ({ accountId: r.id, platform: "ig", covers: new Map() })),
+    now,
+  ).catch((e) => console.error(`Thumbnails: ${message(e)}`));
+  if (deps.later) deps.later(thumbnails);
+  else await thumbnails;
   return result;
 }
 
@@ -365,6 +440,7 @@ export interface CheckResult {
 interface Found {
   followers?: number;
   own: Post[]; // only the account's own posts: no Instagram collabs, no TikTok ads
+  covers: Map<string, string[]>; // links to the posts' covers, by post id
 }
 
 /* The account with the new numbers in it, or null when the results change nothing */
@@ -430,7 +506,7 @@ function parseRun(
     const parsed = parseTikTokFiles([items], today);
     if (parsed.kind === "error") throw new Error("The scraper returned nothing readable.");
     for (const h of parsed.data.handles) {
-      byHandle.set(h.handle, { followers: h.followers, own: h.own });
+      byHandle.set(h.handle, { followers: h.followers, own: h.own, covers: h.covers });
     }
     return { byHandle, issues: parsed.data.issues };
   }
@@ -440,6 +516,7 @@ function parseRun(
     byHandle.set(h.handle, {
       followers: h.followers,
       own: h.own,
+      covers: h.covers,
       noPosts: h.sawNoItems && h.own.length === 0 && h.collabs.length === 0 ? true : undefined,
     });
   }
@@ -512,7 +589,115 @@ async function ingestHashtags(deps: Deps, job: Job, items: unknown[], today: str
   return { accounts, issues: { tags: [...byTag.keys()] } };
 }
 
-async function ingest(deps: Deps, job: Job, datasetId: string, now: Date) {
+/* ---------- Thumbnails ---------- */
+
+/* Covers found while saving results, for one account and platform */
+interface FoundCovers {
+  accountId: string;
+  platform: Platform;
+  covers: Map<string, string[]>;
+}
+
+/* The account's posts on a platform that have no thumbnail yet but do have a cover link: a new
+   one, or one saved by an earlier file import that still works */
+function postsToCover(
+  data: unknown,
+  found: FoundCovers,
+  now: Date,
+): Array<{ post: Post; urls: string[] }> {
+  if (!isObject(data) || !isObject(data.posts)) return [];
+  const posts = data.posts[found.platform];
+  if (!Array.isArray(posts)) return [];
+  return (
+    (posts as Post[])
+      .filter((p) => !hasThumbnail(p))
+      .map((post) => {
+        const old = workingCover(post, now);
+        return { post, urls: found.covers.get(post.id) ?? (old ? [old] : []) };
+      })
+      /* With an expired link there may still be a copy in storage that was never linked */
+      .filter(({ post, urls }) => urls.length > 0 || Boolean(post.cover))
+  );
+}
+
+/* Runs after the numbers are saved, so a problem here never costs any data: the posts simply
+   stay without a thumbnail until the next refresh. */
+async function addThumbnails(deps: Deps, all: FoundCovers[], now: Date): Promise<void> {
+  const { store, saveCovers } = deps;
+  if (!saveCovers || all.length === 0) return;
+
+  const rows = await store.listAccounts([...new Set(all.map((f) => f.accountId))]);
+  const dataOf = new Map(rows.map((r) => [r.id, r.data] as const));
+  const wanted = new Map<string, CoverSource & { date: string }>();
+  for (const found of all) {
+    for (const { post, urls } of postsToCover(dataOf.get(found.accountId), found, now)) {
+      wanted.set(post.id, { id: post.id, urls, date: post.date });
+    }
+  }
+  const items = [...wanted.values()]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, MAX_THUMBNAILS)
+    .map(({ id, urls }) => ({ id, urls }));
+  if (items.length === 0) return;
+
+  const batches: Array<{ items: CoverSource[]; tries: number }> = [];
+  for (let i = 0; i < items.length; i += THUMBNAIL_BATCH) {
+    batches.push({ items: items.slice(i, i + THUMBNAIL_BATCH), tries: 0 });
+  }
+  const saved = new Map<string, string>();
+  let calls = 0;
+  const worker = async () => {
+    while (calls < MAX_THUMBNAIL_CALLS) {
+      const batch = batches.shift();
+      if (!batch) return;
+      calls += 1;
+      try {
+        for (const [id, url] of Object.entries(await saveCovers(batch.items))) saved.set(id, url);
+      } catch (e) {
+        /* Supabase stops a function that has used up its processing time, even when some images of
+           the batch are already stored. Trying again picks those up and makes the rest. */
+        console.error(`Thumbnails: ${message(e)}`);
+        batch.tries += 1;
+        if (batch.tries < MAX_THUMBNAIL_TRIES) batches.push(batch);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: THUMBNAIL_CALLS_AT_ONCE }, worker));
+  console.log(`Thumbnails: ${saved.size} of ${items.length} saved.`);
+  if (saved.size === 0) return;
+
+  /* One save per account, even when several of its platforms got thumbnails */
+  for (const id of dataOf.keys()) {
+    const mine = all.filter((f) => f.accountId === id);
+    try {
+      await changeAccount(store, id, (data) => {
+        const ready = new Set(
+          mine
+            .flatMap((f) => postsToCover(data, f, now).map(({ post }) => post.id))
+            .filter((id) => saved.has(id)),
+        );
+        if (ready.size === 0 || !isObject(data) || !isObject(data.posts)) return null;
+        const posts = { ...data.posts };
+        for (const { platform } of mine) {
+          posts[platform] = (posts[platform] as Post[]).map((p) =>
+            ready.has(p.id) ? { ...p, cover: saved.get(p.id) } : p,
+          );
+        }
+        return { ...data, posts };
+      });
+    } catch (e) {
+      console.error(`Thumbnails: ${message(e)}`);
+    }
+  }
+}
+
+async function ingest(
+  deps: Deps,
+  job: Job,
+  datasetId: string,
+  now: Date,
+  foundCovers: FoundCovers[],
+) {
   const { store, apify } = deps;
   const today = localDate(now);
 
@@ -534,6 +719,9 @@ async function ingest(deps: Deps, job: Job, datasetId: string, now: Date) {
       outcome.updated = applied.updated;
       return applied.next;
     });
+    if (d.covers.size > 0) {
+      foundCovers.push({ accountId: row.id, platform: job.platform, covers: d.covers });
+    }
 
     accounts.push({
       accountId: row.id,
@@ -549,7 +737,7 @@ async function ingest(deps: Deps, job: Job, datasetId: string, now: Date) {
 
 /* Try to start a job that was waiting for room on Apify. It is claimed first, so two checks at the
    same time can't start (and pay for) the same run twice. */
-async function startWaiting(deps: Deps, job: Job): Promise<void> {
+async function startWaiting(deps: Deps, job: Job, now: Date): Promise<void> {
   const { store, apify } = deps;
   if (!(await store.claimJob(job.id, WAITING))) return; // another check is starting it
   const input = runInput(
@@ -557,6 +745,7 @@ async function startWaiting(deps: Deps, job: Job): Promise<void> {
     job.kind,
     job.source,
     await store.listAccounts(job.account_ids),
+    now,
   );
   if (!input) throw new Error("There is nothing left to refresh.");
   try {
@@ -573,6 +762,7 @@ export async function checkJobs(deps: Deps): Promise<CheckResult> {
   const { store, apify } = deps;
   const now = (deps.now ?? (() => new Date()))();
   const out: CheckResult = { pending: 0, ingested: 0, failed: 0 };
+  const foundCovers: FoundCovers[] = [];
 
   const fail = (job: Job, reason: string) =>
     store.patchJob(job.id, { status: "failed", finished_at: now.toISOString(), error: reason });
@@ -605,7 +795,7 @@ export async function checkJobs(deps: Deps): Promise<CheckResult> {
           out.pending++; // another check is saving it
           continue;
         }
-        const summary = await ingest(deps, job, run.defaultDatasetId, now);
+        const summary = await ingest(deps, job, run.defaultDatasetId, now, foundCovers);
         await store.patchJob(job.id, {
           status: "ingested",
           finished_at: now.toISOString(),
@@ -634,12 +824,18 @@ export async function checkJobs(deps: Deps): Promise<CheckResult> {
     const ageMinutes = (now.getTime() - Date.parse(job.started_at)) / 60_000;
     try {
       if (ageMinutes > MAX_RUN_MINUTES) throw new Error("Apify had no room to run this.");
-      await startWaiting(deps, job);
+      await startWaiting(deps, job, now);
       out.pending++;
     } catch (e) {
       await fail(job, message(e));
       out.failed++;
     }
   }
+
+  const thumbnails = addThumbnails(deps, foundCovers, now).catch((e) =>
+    console.error(`Thumbnails: ${message(e)}`),
+  );
+  if (deps.later) deps.later(thumbnails);
+  else await thumbnails;
   return out;
 }

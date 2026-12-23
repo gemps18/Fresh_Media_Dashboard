@@ -220,6 +220,15 @@ It also fetches posts for every tracked hashtag that isn't paused, with one Apif
 
 Each tag keeps its newest 200 results per platform.
 
+### Post thumbnails
+
+The cover links from the scrapers stop working after a few days, so a second Edge Function, `thumbnails`, keeps a small copy (240 pixels wide, about 10 to 20 KB) of each new post's cover. The `refresh` function calls it after saving the numbers, so a failed image never affects the stats. A cover that fails is tried again at the next refresh.
+
+- **Where they are:** a public Supabase Storage bucket called `thumbnails`, which the function creates the first time. The images are covers of public posts. Anyone with an image's link can open it, but nobody can list the bucket.
+- **Cost:** the first refresh by hand looks up an account's most viewed Instagram posts that are too old for the normal run. Apify charges up to 10 extra results for that (about US$0.03 on its free plan), normally once per account. Supabase's free plan includes 1 GB of storage, which is room for more than 50,000 thumbnails.
+- **Setup:** it uses the same `CRON_SECRET` as `refresh`. Deploy it with `npx supabase functions deploy thumbnails`.
+- **If images are missing:** the logs of both functions in Supabase say why.
+
 ## Project structure
 
 ```
@@ -245,6 +254,7 @@ supabase/
 ├── config.jsonc     Supabase CLI settings (local development, function options)
 └── functions/
     ├── refresh/     The refresh Edge Function: index.ts (server entry) and core.ts (logic)
+    ├── thumbnails/  The thumbnails Edge Function: shrinks and stores post covers
     └── _shared/     Instagram conversion shared by functions (a copy lives in src/lib/instagramImport.ts)
 ```
 
@@ -278,5 +288,5 @@ The page itself is reachable by anyone who knows the address, but without a logi
 - **Holidays are worked out in the app** (`src/lib/holidays.ts`). Philippine dates without a fixed rule, such as Eid and Chinese New Year, are proclaimed each year and must be added to the list in that file. Catalonia's own holidays are marked separately from the national ones; local city holidays aren't included.
 - **Google Meet is a link.** The dashboard opens Google Meet for you to create the meeting, and you paste its link into the event. It doesn't send invitations or read Google Calendar.
 - **Notion is a link only.** The Calendar shows the ideas planned in this app. The Open in Notion button links to your database, but nothing is read from Notion.
-- **Post thumbnails aren't shown yet.** Cover image links are stored on imported posts, but no page displays them.
+- **Thumbnails come from the automatic refresh.** Posts brought in from a scraper file get theirs at the next refresh, if they are still among the newest ones it fetches. A refresh by hand also covers an Instagram account's 10 most viewed posts, whatever their age. Other older posts show a plain placeholder. Deleting an account leaves its images in the `thumbnails` bucket, where they can be deleted by hand.
 - **Scraped data is public data only.** Check each platform's terms before using scraped numbers for client work.

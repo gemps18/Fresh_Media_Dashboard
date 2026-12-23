@@ -225,10 +225,11 @@ export function parseInstagramFiles(files: unknown[]): IgParseResult {
 /* ---------- Planning and applying ---------- */
 
 /* New and changed posts are merged into what the account already holds, matched by post id.
-   Posts that aren't in the file stay, so a short refresh never erases older history. */
+   Posts that aren't in the file stay, so a short refresh never erases older history.
+   Thumbnails saved by the automatic refresh are kept too: the file never carries one. */
 export function mergePosts(existing: Post[], fresh: Post[]): Post[] {
   const byId = new Map(existing.map((p) => [p.id, p] as const));
-  for (const p of fresh) byId.set(p.id, p);
+  for (const p of fresh) byId.set(p.id, { ...p, cover: p.cover ?? byId.get(p.id)?.cover });
   return [...byId.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
 }
 

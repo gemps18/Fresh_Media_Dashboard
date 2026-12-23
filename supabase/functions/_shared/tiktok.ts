@@ -65,6 +65,7 @@ export interface TtHandleData {
   followers?: number;
   own: Post[]; // the account's normal videos
   ads: Post[]; // videos TikTok flags as ads (isAd); left out of the numbers by default
+  covers: Map<string, string[]>; // links to each video's cover; they expire after a few days
 }
 
 export interface TtParsed {
@@ -90,7 +91,7 @@ export function parseTikTokFiles(files: unknown[], today: string): TtParseResult
   const get = (handle: string) => {
     let entry = byHandle.get(handle);
     if (!entry) {
-      entry = { handle, own: [], ads: [] };
+      entry = { handle, own: [], ads: [], covers: new Map() };
       byHandle.set(handle, entry);
     }
     return entry;
@@ -167,6 +168,11 @@ export function parseTikTokFiles(files: unknown[], today: string): TtParseResult
         entry.followers = fans;
         entry.followersAt = date;
       }
+      const video = isRec(rec.videoMeta) ? rec.videoMeta : {};
+      const covers = [httpUrl(video.coverUrl), httpUrl(video.originalCoverUrl)].filter(
+        (link): link is string => link !== undefined,
+      );
+      if (covers.length > 0) entry.covers.set(id, covers);
       (rec.isAd === true ? entry.ads : entry.own).push(post);
       recognised += 1;
     }
@@ -176,11 +182,12 @@ export function parseTikTokFiles(files: unknown[], today: string): TtParseResult
 
   const newestFirst = (a: Post, b: Post) => b.date.localeCompare(a.date);
   const handles = [...byHandle.values()]
-    .map(({ handle, followers, own, ads }) => ({
+    .map(({ handle, followers, own, ads, covers }) => ({
       handle,
       followers,
       own: own.sort(newestFirst),
       ads: ads.sort(newestFirst),
+      covers,
     }))
     .sort((a, b) => a.handle.localeCompare(b.handle));
   return { kind: "ok", data: { handles, issues } };

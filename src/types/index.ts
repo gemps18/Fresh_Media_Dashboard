@@ -29,7 +29,7 @@ export interface Post {
   shares?: number;
   saves?: number;
   type?: string; // Reel, carousel, photo...
-  cover?: string;
+  cover?: string; // link to a small image, filled in by the automatic refresh or a stats file
   url: string;
 }
 

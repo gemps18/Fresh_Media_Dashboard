@@ -470,6 +470,10 @@
       // The function checks logins itself: a signed-in teammate, or the scheduler's secret
       "verify_jwt": false,
     },
+    "thumbnails": {
+      // Only the refresh function calls it, with the scheduler's secret
+      "verify_jwt": false,
+    },
   },
 
   "analytics": {

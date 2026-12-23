@@ -63,6 +63,10 @@ function handleFromUrl(url: unknown): string {
   }
 }
 
+/* A link to one post, such as "https://www.instagram.com/p/ABC123/", instead of a profile */
+export const isPostUrl = (url: unknown): url is string =>
+  typeof url === "string" && /^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[\w-]+\/?$/.test(url);
+
 /* The scraper's names for post types, in the dashboard's words */
 const TYPE_LABEL: Record<string, string> = { Video: "Reel", Sidecar: "Carousel", Image: "Photo" };
 
@@ -76,6 +80,7 @@ export interface IgHandleData {
   own: Post[]; // posted by the account itself
   collabs: Post[]; // posted by someone else, with the account as co-author
   hiddenIds: Set<string>; // posts whose like count is hidden
+  covers: Map<string, string[]>; // links to each post's cover; they expire after a few days
   sawNoItems: boolean; // the scraper reported no posts for this profile
 }
 
@@ -116,7 +121,14 @@ export function parseInstagramFiles(files: unknown[], today: string): IgParseRes
   const get = (handle: string) => {
     let entry = byHandle.get(handle);
     if (!entry) {
-      entry = { handle, own: [], collabs: [], hiddenIds: new Set(), sawNoItems: false };
+      entry = {
+        handle,
+        own: [],
+        collabs: [],
+        hiddenIds: new Set(),
+        covers: new Map(),
+        sawNoItems: false,
+      };
       byHandle.set(handle, entry);
     }
     return entry;
@@ -138,7 +150,7 @@ export function parseInstagramFiles(files: unknown[], today: string): IgParseRes
       const rec = item as Rec;
 
       if (kind === "error") {
-        const handle = handleFromUrl(rec.inputUrl);
+        const handle = isPostUrl(rec.inputUrl) ? "" : handleFromUrl(rec.inputUrl);
         if (!handle) {
           bump("unrecognized");
           continue;
@@ -161,7 +173,8 @@ export function parseInstagramFiles(files: unknown[], today: string): IgParseRes
 
       /* A post: a reel, a photo or a carousel */
       const owner = normHandle(str(rec.ownerUsername));
-      const handle = handleFromUrl(rec.inputUrl) || owner;
+      /* A post looked up by its own link has no profile in the link: it belongs to its owner */
+      const handle = isPostUrl(rec.inputUrl) ? owner : handleFromUrl(rec.inputUrl) || owner;
       if (!handle) {
         bump("unrecognized");
         continue;
@@ -206,6 +219,8 @@ export function parseInstagramFiles(files: unknown[], today: string): IgParseRes
 
       const entry = get(handle);
       if (likes === undefined) entry.hiddenIds.add(id);
+      const cover = httpUrl(rec.displayUrl);
+      if (cover) entry.covers.set(id, [cover]);
       (owner === handle ? entry.own : entry.collabs).push(post);
       recognised += 1;
     }
@@ -229,10 +244,11 @@ function nextDay(iso: string): string {
 }
 
 /* New and changed posts are merged into what the account already holds, matched by post id.
-   Posts that aren't in the results stay, so a short refresh never erases older history. */
+   Posts that aren't in the results stay, so a short refresh never erases older history.
+   Thumbnails already saved are kept too: the results never carry one. */
 export function mergePosts(existing: Post[], fresh: Post[]): Post[] {
   const byId = new Map(existing.map((p) => [p.id, p] as const));
-  for (const p of fresh) byId.set(p.id, p);
+  for (const p of fresh) byId.set(p.id, { ...p, cover: p.cover ?? byId.get(p.id)?.cover });
   return [...byId.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
 }
 

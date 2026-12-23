@@ -12,7 +12,10 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { ApifyBusyError, HttpError, checkJobs, startRefresh } from "./core.ts";
-import type { AccountRow, Apify, Job, JobPatch, NewJob, Store } from "./core.ts";
+import type { AccountRow, Apify, CoverSource, Job, JobPatch, NewJob, Store } from "./core.ts";
+
+/* Supabase's own global: keeps the function alive until the work is done */
+declare const EdgeRuntime: { waitUntil(work: Promise<unknown>): void } | undefined;
 
 /* The most one scraper run may cost, in US dollars: a safety net against surprises */
 const MAX_RUN_COST_USD = 2;
@@ -196,6 +199,31 @@ function makeApify(token: string): Apify {
   };
 }
 
+/* ---------- Thumbnails ---------- */
+
+/* Hands covers to the thumbnails function, which shrinks and stores them */
+async function saveCovers(items: CoverSource[]): Promise<Record<string, string>> {
+  const res = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/thumbnails`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-cron-secret": Deno.env.get("CRON_SECRET") ?? "",
+    },
+    body: JSON.stringify({ items }),
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!res.ok) throw new Error(`the thumbnails function answered ${res.status}`);
+  const body = await res.json();
+  for (const [id, reason] of Object.entries(body.errors ?? {})) {
+    console.error(`Thumbnails: ${id}: ${reason}`);
+  }
+  return body.covers ?? {};
+}
+
+const later = (work: Promise<void>) => {
+  if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(work);
+};
+
 /* ---------- Who is calling ---------- */
 
 function safeEqual(a: string, b: string): boolean {
@@ -240,7 +268,7 @@ Deno.serve(async (req) => {
       /* an empty body is fine */
     }
     const input = isRecord(body) ? body : {};
-    const deps = { store, apify: makeApify(token) };
+    const deps = { store, apify: makeApify(token), saveCovers, later };
 
     if (input.action === "start") {
       const accountId = typeof input.accountId === "string" ? input.accountId : undefined;

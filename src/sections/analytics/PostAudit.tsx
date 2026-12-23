@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { ArrowDown, ArrowUp, ExternalLink, Percent } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SidePanel from "@/components/ui/SidePanel";
+import PostThumb from "@/components/ui/PostThumb";
 import MetricLabel, { type Metric } from "@/components/ui/MetricLabel";
 import { useFormat } from "@/lib/format";
 import { PLATFORM_META } from "@/lib/platforms";
@@ -64,27 +65,30 @@ function AuditBody({ post, peers }: { post: PostWithPlatform; peers: Post[] }) {
 
   return (
     <div className="space-y-5">
-      <div>
-        <div className="mb-2 flex items-center gap-2 text-sm text-muted">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: meta.color }} />
-          {meta.name}
-          {post.type && (
-            <span className="rounded-full bg-canvas px-2 py-0.5 text-xs">{post.type}</span>
+      <div className="flex items-start gap-4">
+        <PostThumb post={post} className="h-[120px] w-24 rounded-xl" />
+        <div className="min-w-0">
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: meta.color }} />
+            {meta.name}
+            {post.type && (
+              <span className="rounded-full bg-canvas px-2 py-0.5 text-xs">{post.type}</span>
+            )}
+            <span>· {date(post.date)}</span>
+          </div>
+          <p className="leading-snug font-medium">{post.caption}</p>
+          {post.url !== "#" && (
+            <a
+              href={post.url}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-sm text-primary hover:underline"
+            >
+              <ExternalLink className="h-4 w-4" />
+              {t("posts.openPost")}
+            </a>
           )}
-          <span>· {date(post.date)}</span>
         </div>
-        <p className="leading-snug font-medium">{post.caption}</p>
-        {post.url !== "#" && (
-          <a
-            href={post.url}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1 text-sm text-primary hover:underline"
-          >
-            <ExternalLink className="h-4 w-4" />
-            {t("posts.openPost")}
-          </a>
-        )}
       </div>
 
       <p className="rounded-xl bg-canvas px-4 py-3 text-sm leading-relaxed">
